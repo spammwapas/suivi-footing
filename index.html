@@ -16,7 +16,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Suivi Footing v39 — mes analyses de course à pied</title>
+<title>Suivi Footing v40 — mes analyses de course à pied</title>
 <meta name="description" content="Tableau de bord personnel pour analyser ses footings : import Strava, Garmin, Mi Fitness, fichiers FIT, TCX et GPX, graphiques, records, fusion automatique des doublons. 100 % local.">
 <style>
 :root {
@@ -577,6 +577,7 @@ table.tbl.stack, .tbl.stack tbody { display: block; width: 100%; min-width: 0; b
 .nv-mn button { display: block; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; background: none; font: inherit; font-size: 14.5px; text-align: left; border-radius: 8px; cursor: pointer; color: inherit; } .nv-mn button:hover, .nv-mn button:focus-visible { background: #eef4fc; }
 .nv-ln { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 0 0 12px; } .nv-lb { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; } .nv-ln .btn { min-height: 40px; } .nv-ln label { flex: 1 1 100%; } .nv .nv-ln input { width: 86px; font-size: 16px; min-height: 44px; } .nv-ln p:last-child { margin: 0; } .nv-ln p:empty { display: none; }
 .nv-act:empty { display: none; }
+.ir-mg summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; } .ir-mg ul { margin: 0; padding-left: 20px; max-height: 300px; overflow: auto; font-size: 14px; }
 .s-parts { display: flex; flex-wrap: wrap; gap: 10px 32px; margin: 0 0 6px; }
 .s-parts dt { font-size: 12px; color: var(--muted); }
 .s-parts dd { margin: 2px 0 0; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -928,14 +929,14 @@ svg [data-id], svg [data-ids] { cursor: pointer; }
   <span id="count-pill" class="pill">vide</span>
 </header>
 
-<nav class="tabs" role="tablist">
-  <button class="tab" data-view="dashboard" role="tab"><span class="t-l">Tableau de bord</span><span class="t-s">Accueil</span></button>
-  <button class="tab" data-view="sessions" role="tab">Séances</button>
-  <button class="tab" data-view="analysis" role="tab">Analyses</button>
-  <button class="tab" data-view="map" role="tab">Carte</button>
-  <button class="tab" data-view="goal" role="tab">Objectif</button>
-  <button class="tab" data-view="import" role="tab"><span class="t-l">Importer</span><span class="t-s">Import</span></button>
-  <button class="tab" data-view="help" role="tab">Aide</button>
+<nav class="tabs" aria-label="Rubriques">
+  <button class="tab" data-view="dashboard"><span class="t-l">Tableau de bord</span><span class="t-s">Accueil</span></button>
+  <button class="tab" data-view="sessions">Séances</button>
+  <button class="tab" data-view="analysis">Analyses</button>
+  <button class="tab" data-view="map">Carte</button>
+  <button class="tab" data-view="goal">Objectif</button>
+  <button class="tab" data-view="import"><span class="t-l">Importer</span><span class="t-s">Import</span></button>
+  <button class="tab" data-view="help">Aide</button>
 </nav>
 
 <button type="button" class="btn tb-t" id="tb-t" aria-expanded="false" aria-controls="toolbar">Filtres et sauvegarde</button>
@@ -969,7 +970,7 @@ svg [data-id], svg [data-ids] { cursor: pointer; }
 <main id="content" class="content"></main>
 
 <footer class="foot">
-  <p><b>Version 39</b> · Données stockées uniquement dans ce navigateur. Aucune connexion Internet requise, sauf pour les fonds de carte, le relief et la recherche de trajets (IGN) et la récupération des tracés Mi Fitness. Sauvegarde régulière conseillée (bouton <b>Sauvegarde</b>).</p>
+  <p><b>Version 40</b> · Données stockées uniquement dans ce navigateur. Aucune connexion Internet requise, sauf pour les fonds de carte, le relief et la recherche de trajets (IGN) et la récupération des tracés Mi Fitness. Sauvegarde régulière conseillée (bouton <b>Sauvegarde</b>).</p>
   <p>Logiciel libre, fourni sans garantie, sous licence <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3</a>. Cartes, routes et altitudes : © IGN – Géoplateforme.</p>
 </footer>
 
@@ -999,7 +1000,7 @@ svg [data-id], svg [data-ids] { cursor: pointer; }
 
 <div class="toast-slot"></div>
 <script>
-/* Suivi Footing — version 39 (31/12/2026) */
+/* Suivi Footing — version 40 (31/12/2026) */
 /* Suivi Footing — noyau partagé Node / navigateur.
    Aucune dépendance externe. Tout se passe en local. */
 (function (g) {
@@ -1288,6 +1289,9 @@ function parseSmartDate(raw) {
   if (/^\d{13}$/.test(s)) return { ms: +s, epoch: 'ms' };
   if (/^\d{10}$/.test(s)) return { ms: +s * 1000, epoch: 's' };
   let m = s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})(?:[T ](\d{1,2}):(\d{2})(?::(\d{2}))?(?:[.,](\d+))?)?/);
+  if (m && m[4] && /^\s*[+-]\d{2}:?\d{2}$/.test(s.slice(m[0].length))) { // décalage horaire écrit : c'est un instant précis
+    const o = s.slice(m[0].length).trim(), sg = o[0] === '-' ? -1 : 1; return { ms: Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)) - sg * (+o.slice(1, 3) * 60 + +o.slice(-2)) * 60000 };
+  }
   if (m) return { ms: fromParts(+m[1], +m[2], +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)) };
   // "Mar 3, 2025, 6:47:00 PM" / "3 janv. 2025, 18:47:00" / "7 janvier 2025 à 18 h 47"
   const tokens = s.split(/[\s,]+/).filter(Boolean);
@@ -1565,7 +1569,7 @@ function parseMiCsv(text) {
     let v = null;
     try { v = JSON.parse(r[cValue]); } catch (e) { bad++; continue; }
     if (!v || typeof v !== 'object') { bad++; continue; }
-    const st = num(v.start_time != null ? v.start_time : v.time);
+    let st = num(v.start_time != null ? v.start_time : v.time); if (st > 1e11) st = Math.round(st / 1000); // millisecondes
     const dur = num(v.duration != null ? v.duration : (v.valid_duration != null ? v.valid_duration : null));
     if (st == null || dur == null || !dur) { bad++; continue; }
     // epoch UTC + timezone (quarts d'heure) -> heure locale "murale"
@@ -1678,10 +1682,10 @@ function parseGpx(xml) {
 }
 
 /* ---- 3d. TCX ---- */
-function parseTcx(xml) {
+function parseTcxAll(xml) { // un fichier peut contenir plusieurs séances
   if (!/TrainingCenterDatabase/i.test(xml)) return null;
   const actRe = /<Activity\b([^>]*)>([\s\S]*?)<\/Activity>/g;
-  let am, out = null;
+  let am; const list = [];
   while ((am = actRe.exec(xml))) {
     const sport = (am[1].match(/Sport="(\w+)"/) || [])[1] || 'Running';
     const body = am[2];
@@ -1714,7 +1718,7 @@ function parseTcx(xml) {
       if (tt) tps.push({ t: Date.parse(tt.trim()), lat: tag(q, 'LatitudeDegrees'), lon: tag(q, 'LongitudeDegrees'), ele: tag(q, 'AltitudeMeters'), d: tag(q, 'DistanceMeters'), hr: tag(q, 'HeartRateBpm'), cad: tag(q, 'RunCadence') || tag(q, 'Cadence') });
     }
     for (const q of body.match(/<Lap\b[^>]*StartTime="[^"]+"/g) || []) lapT.push(Date.parse(q.match(/StartTime="([^"]+)"/)[1]));
-    out = mkAct({
+    const out = mkAct({
       source: 'tcx', srcId: idM ? idM[1] : '', date: dateMs,
       name: nameM ? nameM[1].trim() : (isRun ? 'Footing (TCX)' : 'Séance (TCX)'),
       type: isRun ? 'run' : 'other', typeLabel: isRun ? 'Footing' : sport,
@@ -1723,9 +1727,11 @@ function parseTcx(xml) {
     });
     out._track = mkTrack(tps, lapT);
     out._mi = /creator="Mi Fitness"/i.test(xml.slice(0, 600)); out._sport = sportFrom((am[1].match(/Sport="(\w+)"/) || [])[1], nameM ? nameM[1] : '');
+    list.push(out);
   }
-  return out;
+  return list.length ? list : null;
 }
+const parseTcx = (xml) => { const l = parseTcxAll(xml); return l && l[l.length - 1]; };
 
 /* ===================================================================== *
  * 4. FUSION / DÉDOUBLONNAGE
@@ -1804,7 +1810,10 @@ function sameWorkoutTime(a, b) {
   return Math.abs(a.date - b.date) <= 20 * 60 * 1000; // même séance si départ à moins de 20 min
 }
 function sameWorkoutDist(a, b) {
-  if (a.dist == null || b.dist == null || !a.dist || !b.dist) return true;
+  if (!a.dist || !b.dist) { // distance inconnue : même départ, ou horaires qui se recouvrent ; sinon un échauffement serait avalé par la séance suivante
+    const la = Math.max(a.elapsed || 0, a.moving || 0) * 1000, lb = Math.max(b.elapsed || 0, b.moving || 0) * 1000;
+    return !la || !lb || Math.abs(a.date - b.date) <= 180000 || Math.min(a.date + la, b.date + lb) - Math.max(a.date, b.date) >= .5 * Math.min(la, lb);
+  }
   const diff = Math.abs(a.dist - b.dist);
   return diff <= Math.max(300, 0.25 * Math.min(a.dist, b.dist));
 }
@@ -1874,7 +1883,7 @@ function overlapping(a, b) {
 function mergeAll(acts) {
   const sorted = acts.slice().sort((x, y) => (x.date - y.date) || (x.prio - y.prio) || (x.dist || 0) - (y.dist || 0));
   const accepted = [];
-  let mergedCount = 0;
+  let mergedCount = 0; const merges = [];
   for (const a of sorted) {
     if (a.date == null || !isFinite(a.date)) continue;
     let target = null;
@@ -1889,12 +1898,12 @@ function mergeAll(acts) {
       if (!sameWorkoutTime(a, b)) continue;
       if (sameWorkoutDist(a, b)) { target = b; break; }
     }
-    if (target) { mergeInto(target, a); mergedCount++; }
+    if (target) { const id = a.srcIds.some(q => strongId(q) && target.srcIds.indexOf(q) >= 0); if (!id) merges.push({ date: target.date, name: target.name, dist: [target.dist, a.dist], src: [target.sources.slice(), a.sources.slice()], gap: Math.abs(a.date - target.date) }); mergeInto(target, a); mergedCount++; }
     else accepted.push(a);
   }
   accepted.sort((x, y) => x.date - y.date);
   accepted.forEach((a, i) => { a.id = i + 1; });
-  return { acts: accepted, mergedCount };
+  return { acts: accepted, mergedCount, merges };
 }
 
 /* ===================================================================== *
@@ -1941,7 +1950,7 @@ function importFiles(files, prevActs) {
 
   const res = mergeAll(raw);
   totalMerged = res.mergedCount;
-  return { acts: res.acts, report: report, jobs: jobs, traces: traces.sort((p, q) => p.date - q.date), mergedCount: totalMerged };
+  return { acts: res.acts, report: report, jobs: jobs, traces: traces.sort((p, q) => p.date - q.date), mergedCount: totalMerged, merges: res.merges };
 }
 
 function handleZip(u8, r, raw, depth0) {
@@ -2084,9 +2093,8 @@ function handleSingle(u8, name, r, raw) {
   const head = u8.length ? (u8[h0] === 0x3c || (u8[0] === 0xef && u8[3] === 0x3c) ? 0x3c : u8[0]) : 0;
   if (head === 0x3c) { // '<' XML
     const s = txt(u8, 0, u8.length);
-    let act = /<gpx/i.test(s.slice(0, 2000)) ? parseGpx(s) : null;
-    if (!act) act = parseTcx(s);
-    if (act) { r.format = r.format === 'gzip' ? 'GPX/TCX (gz)' : (/<gpx/i.test(s.slice(0, 500)) ? 'GPX' : 'TCX'); raw.push(act); r.added++; return true; }
+    const one = /<gpx/i.test(s.slice(0, 2000)) ? parseGpx(s) : null, acts = one ? [one] : parseTcxAll(s);
+    if (acts) { r.format = r.format === 'gzip' ? 'GPX/TCX (gz)' : (/<gpx/i.test(s.slice(0, 500)) ? 'GPX' : 'TCX'); acts.forEach(a => raw.push(a)); r.added += acts.length; return true; }
     r.notes.push('XML non reconnu');
     return false;
   }
@@ -2111,7 +2119,7 @@ function handleSingle(u8, name, r, raw) {
       if (p) { r.format = r.format === 'gzip' ? 'Strava CSV (gz)' : 'Strava CSV'; r.added += p.acts.length; if (p.bad) r.notes.push(p.bad + ' ligne(s) sans date'); p.acts.forEach(a => raw.push(a)); return true; }
     }
     const gm = parseGarminCsv(s);
-    if (gm) { r.format = 'Garmin CSV'; r.added += gm.acts.length; if (gm.bad) r.notes.push(gm.bad + ' ligne(s) sans date'); gm.acts.forEach(a => raw.push(a)); return true; }
+    if (gm) { r.format = 'Garmin CSV'; r.added += gm.acts.length; r.notes.push('distances lues en kilomètres : si votre compte Garmin est en miles, réglez-le en kilomètres et refaites l’export'); if (gm.bad) r.notes.push(gm.bad + ' ligne(s) sans date'); gm.acts.forEach(a => raw.push(a)); return true; }
     // CSV "hlth_center_sport_record" de Mi Fitness (Uid,Sid,Key,Time,Category,Value…)
     if (/^[\s\ufeff"]*(uid|sid|key),/i.test(s) && /start_time/.test(s)) {
       const p = parseMiCsv(s);
@@ -2792,7 +2800,7 @@ const SFCore = {
   inflateRaw, gunzip, zipList, zipRead, crc32,
   parseCsv, parseSmartDate, num, norm, haversine,
   metrics, riegel, makeSegment, segPasses, sigCovers, portion, routeSig, routeLike, alignRuns, buildSeries, speedOf, detectIntervals, lapSteps, detectBlocks, sessionSteps, describeSteps, parsePlan, applyPlan, mkStep, parseTrackBytes, parseFit, miSampleTime, miSampleValue,
-  parseStravaCsv, parseGarminCsv, parseMiJson, parseMiCsv, parseGpx, parseTcx,
+  parseStravaCsv, parseGarminCsv, parseMiJson, parseMiCsv, parseGpx, parseTcx, parseTcxAll,
   importFiles, mergeAll, mergeInto, sumOf, srcOf, classify, overlapping, isStray, matchTrace, traceInfo, strayInfo, sportFrom,
   statsFor, weekly, cumulative, detectBreaks, paceHrPairs, weekStartMs,
   fmt, MI_TYPES,
@@ -4211,8 +4219,9 @@ async function doImport(files, reportEl) {
       ${r.notes.length ? `<div class="ir-notes">${r.notes.map(n => '· ' + esc(n)).join('<br>')}</div>` : ''}
     </div>`).join(''));
   const delta = state.acts.length - before;
-  const mergedNote = res.mergedCount ? ` ${res.mergedCount} séance(s) en double entre sources ont été fusionnée(s).` : '';
-  html.push(`<p class="ir-sum">${delta >= 0 ? '+' + delta + ' nouvelle(s) séance(s) au total.' : -delta + ' séance(s) en double supprimée(s).'}${mergedNote} Total : <b>${state.acts.length}</b>.</p></div>`);
+  const mg = res.merges, known = res.mergedCount - mg.length;
+  const mergedNote = (known > 0 ? ` ${known} séance(s) déjà présente(s), mise(s) à jour.` : '') + (mg.length ? ` ${mg.length} double(s) réuni(s).` : '');
+  html.push(`<p class="ir-sum">${delta >= 0 ? '+' + delta + ' nouvelle(s) séance(s) au total.' : -delta + ' séance(s) en double supprimée(s).'}${mergedNote} Total : <b>${state.acts.length}</b>.</p>${mg.length ? `<details class="ir-mg"><summary>Voir les doubles réunis (${mg.length})</summary><ul>${mg.slice(0, 300).map(q => `<li><b>${esc(F.dateTime(q.date))}</b> ${esc(q.name || '')} : ${q.src.map((l, i) => `${esc(l.map(srcName).join(' et '))}${q.dist[i] ? ' ' + F.km(q.dist[i], 2) + ' km' : ''}`).join(' + ')}</li>`).join('')}</ul><p class="muted">Chaque ligne montre ce que chaque appareil avait mesuré : une grande différence mérite un coup d’œil.</p></details>` : ''}</div>`);
   const bits = [jr.gps ? `<b>${jr.gps}</b> trace(s) GPS` : '', jr.hr ? `<b>${jr.hr}</b> séance(s) avec FC ou cadence par minute` : '', jr.links ? `<b>${jr.links}</b> lien(s) de trace Mi Fitness` : '', jr.bad ? `${jr.bad} trace(s) illisible(s)` : ''].filter(Boolean);
   if (bits.length) html.push(`<p class="ir-sum">Détail des séances : ${bits.join(' · ')}. ${state.acts.filter(a => a.intv).length} séance(s) structurée(s) reconnue(s) (fractionné ou bloc d’allure). Ouvrez une séance pour voir ses courbes.</p>`);
   if (state.memOnly) html.push('<p class="ir-sum"><b>Ce navigateur refuse de stocker les traces :</b> elles disparaîtront à la fermeture de la page.</p>');
@@ -4307,7 +4316,7 @@ async function runJobs(res, progress) {
     } catch (e) { out.bad++; }
   }
   // les heures étant maintenant exactes, on repasse la fusion Strava / Mi
-  const again = C.mergeAll(state.acts); state.acts = again.acts; res.mergedCount += again.mergedCount;
+  const again = C.mergeAll(state.acts); state.acts = again.acts; res.mergedCount += again.mergedCount; res.merges = res.merges.concat(again.merges);
   await joinRecs();
   await placeTraces(res.traces, out);
   for (const a of state.acts) if (a.alt === 2) await settle(a);
@@ -6067,7 +6076,7 @@ async function renderSession(root, a) {
   const body = $('#s-body', w), rec = a.uid ? await TR.get(a.uid) : null, two = a.alt || a.snap ? await sidesOf(a) : [];
   if (tok !== sessTok || !body.isConnected) return;
   if (two.length > 1) {
-    const p = document.createElement('p'); p.className = 'stray-n'; p.innerHTML = `<span>${a.cmp ? '<b>Deux relevés différents pour cette course.</b> ' : 'Deux relevés pour cette course : '}${two.slice(0, 2).map(q => `${srcName(q.src)} ${q.s.dist ? F.km(q.s.dist, 2) + ' km' : ''}${q.cur ? ' (affiché)' : ''}`).join(', ')}.</span> <button type="button" class="btn sm">Comparer les relevés</button>`;
+    const p = document.createElement('p'); p.className = 'stray-n'; p.innerHTML = `<span>${a.cmp ? '<b>Deux relevés différents pour cette course.</b> ' : 'Deux relevés pour cette course : '}${two.slice(0, 2).map(q => `${esc(srcName(q.src))} ${q.s.dist ? F.km(q.s.dist, 2) + ' km' : ''}${q.cur ? ' (affiché)' : ''}`).join(', ')}.</span> <button type="button" class="btn sm">Comparer les relevés</button>`;
     $('button', p).addEventListener('click', () => openActSides(a)); body.before(p);
   }
   const S = rec && C.buildSeries(rec, a);
@@ -6537,6 +6546,7 @@ function vmaFromHr(a, max, rest) {
   const v = 3600 / p / f; return v >= 6 && v <= 26 ? v : null;
 }
 /* VMA minimale prouvée par un passage : part de VO2max tenable selon la durée (Daniels et Gilbert) */
+// Constantes publiées de Daniels et Gilbert (−0,012778 et −0,1932605), contrôlées sur leurs tables : 1500 m en 5:24 et marathon en 3:10:49 donnent tous deux VDOT 50.
 function vmaFromPerf(sec, dist) {
   const t = sec / 60; if (!(t >= 4 && t <= 300)) return null;
   return dist / sec * 3.6 / (.8 + .1894393 * Math.exp(-.012778 * t) + .2989558 * Math.exp(-.1932605 * t));
@@ -7085,7 +7095,7 @@ function updateFilterOptions() {
 function render() {
   const content = $('#content');
   content.innerHTML = '';
-  $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.view === state.view));
+  $$('.tab').forEach(t => { const on = t.dataset.view === state.view; t.classList.toggle('on', on); if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
   document.body.classList.toggle('in-session', state.view === 'sessions' && !!state.detail);
   document.body.classList.toggle('in-nav', state.view === 'map'); document.body.classList.toggle('in-list', state.view === 'sessions' && !state.detail && !state.compare);
   if (state.view === 'dashboard') renderDashboard(content);
