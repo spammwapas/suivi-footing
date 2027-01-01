@@ -13,7 +13,7 @@ Analysez vos séances de course à pied dans une simple page web. Pas de compte,
 - **Analyses** : progression, records, charge, estimation de la VMA et de la VO2max, parcours habituels.
 - **Carte** : tous vos circuits, et comparaison des passages.
 - **Créer un trajet** : des boucles de la distance voulue, en évitant les grands axes en campagne. Vous pouvez autoriser une route sur la carte.
-- **Objectif** : préparation d'une course et prochaines sorties.
+- **Objectif** : préparation d'une course, prochaines sorties et coach (facultatif) qui propose le contenu des séances : endurance, sortie longue, fractionné, seuil, côtes, sprints, allure de course.
 
 ## Utilisation
 

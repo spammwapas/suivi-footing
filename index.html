@@ -15,8 +15,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<!-- La page ne peut joindre que l'IGN (cartes, trajets, altitude) et Xiaomi (vos tracés Mi Fitness) : tout autre site est bloqué par le navigateur. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob: https://data.geopf.fr; connect-src https://data.geopf.fr https://xiaomi.com https://*.xiaomi.com https://mi.com https://*.mi.com https://miui.com https://*.miui.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Suivi Footing v44 — mes analyses de course à pied</title>
+<title>Suivi Footing v46 — mes analyses de course à pied</title>
 <meta name="description" content="Tableau de bord personnel pour analyser ses footings : import Strava, Garmin, Mi Fitness, fichiers FIT, TCX et GPX, graphiques, records, fusion automatique des doublons. 100 % local.">
 <style>
 :root {
@@ -939,6 +941,12 @@ svg [data-id], svg [data-ids] { cursor: pointer; }
 @media (min-width: 641px) and (max-width: 999px) { .s-list .tbl.sessions tr[data-id] { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .map-pick .btn.on { background: #e6ebf1; border-color: #1d2733; } @media (max-width: 420px) { .nv-grid > .map-pv { gap: 8px 6px; } .nv-grid > .map-pv .btn { padding-left: 9px; padding-right: 9px; } } .pv-e { flex: 1 1 100%; min-width: 0; font-weight: 400; } .pv-e[hidden] { display: none; } .pv-e p { margin: 0 0 6px; font-size: 13.5px; } .pv-e .pf { margin: 0; } .pv-e .pv-u { font-size: 14.5px; }
 .map > .map-pv, .map > .map-en { max-width: 440px; max-height: calc(100% - 76px); overflow-y: auto; }
+.co-p { margin: 0 0 12px; } .co-c { border: 1px solid var(--line); border-radius: 12px; padding: 16px; } .co-h { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; } .co-h > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; } .co-h b { font-size: 21px; line-height: 1.25; }
+.co-t { flex: none; font-size: 12.5px; font-weight: 600; border-radius: 6px; padding: 2px 8px; } .co-g { background: none; } .co-t.co-g { background: #e2f3e8; color: #1c6339; } .co-t.co-l { background: #ece7fb; color: #5d4a9e; } .co-t.co-q { background: #fdf0d9; color: #85550f; } .co-t.co-s { background: #fde8e8; color: #a33f44; }
+.co p.co-g { margin: 8px 0 0; } .co-s { margin: 12px 0; } .co-s > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 2px 12px; padding: 8px 0; border-top: 1px solid var(--line); } .co-s dt { color: var(--muted); } .co-s dd { margin: 0; } .co h4 { margin: 20px 0 6px; }
+.co-n { border-top: 1px solid var(--line); padding: 10px 0; } .co-n summary { cursor: pointer; display: grid; grid-template-columns: 96px minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; list-style: none; } .co-n summary::-webkit-details-marker { display: none; } .co-n summary b { font-size: 15px; } .co-n[open] summary b { text-decoration: underline; text-underline-offset: 4px; }
+.co-d { list-style: none; margin: 0; padding: 0; } .co-d li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14.5px; } .co-d .wk-a { text-align: left; align-self: start; } .co .nx-w .tbl-wrap { max-width: 820px; }
+@media (max-width: 640px) { .co-c { padding: 12px; } .co-h b { font-size: 18px; } .co-s > div { grid-template-columns: minmax(0, 1fr); } .co-n summary { grid-template-columns: 82px minmax(0, 1fr) auto; } .co-n summary .muted { display: none; } .co-n summary .co-t { padding: 2px 6px; } .co-d li { grid-template-columns: 82px minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -994,7 +1002,7 @@ svg [data-id], svg [data-ids] { cursor: pointer; }
 <main id="content" class="content"></main>
 
 <footer class="foot">
-  <p><b>Version 44</b> · Données stockées uniquement dans ce navigateur. Aucune connexion Internet requise, sauf pour les fonds de carte, le relief et la recherche de trajets (IGN) et la récupération des tracés Mi Fitness. Sauvegarde régulière conseillée (bouton <b>Sauvegarde</b>).</p>
+  <p><b>Version 46</b> · Données stockées uniquement dans ce navigateur. Aucune connexion Internet requise, sauf pour les fonds de carte, le relief et la recherche de trajets (IGN) et la récupération des tracés Mi Fitness. Sauvegarde régulière conseillée (bouton <b>Sauvegarde</b>).</p>
   <p>Logiciel libre, fourni sans garantie, sous licence <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3</a>. Cartes, routes et altitudes : © IGN – Géoplateforme.</p>
 </footer>
 
@@ -1024,7 +1032,7 @@ svg [data-id], svg [data-ids] { cursor: pointer; }
 
 <div class="toast-slot"></div>
 <script>
-/* Suivi Footing — version 44 (01/01/2027) */
+/* Suivi Footing — version 46 (01/01/2027) */
 /* Suivi Footing — noyau partagé Node / navigateur.
    Aucune dépendance externe. Tout se passe en local. */
 (function (g) {
@@ -1034,12 +1042,14 @@ svg [data-id], svg [data-ids] { cursor: pointer; }
  * 1. DEFLATE / GZIP / ZIP (lecture seule)
  * ===================================================================== */
 
+const MAX_OUT = 300e6; // au-delà, un fichier compressé est refusé : aucun export de séance n'approche cette taille
 function inflateRaw(u8, start, expectedLen) {
   // Décodeur "puff" (RFC 1951) : bit à bit, suffisant pour nos tailles.
   const outCap = Math.max(4096, Math.min(expectedLen || 0, u8.length * 4) || u8.length * 4);
   let out = new Uint8Array(outCap), outLen = 0;
   function ensure(n) {
     if (outLen + n <= out.length) return;
+    if (outLen + n > MAX_OUT) throw new Error('fichier trop volumineux une fois décompressé');
     let cap = out.length * 2 || 1024;
     while (cap < outLen + n) cap *= 2;
     const nb = new Uint8Array(cap);
@@ -1644,26 +1654,28 @@ function haversine(lat1, lon1, lat2, lon2) {
   return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
+/* coupe après la dernière balise fermante : sans elle, chaque balise ouverte ferait relire tout le reste du fichier */
+const closed = (x, t) => { const k = Math.max(x.lastIndexOf('</' + t + '>'), x.lastIndexOf('</' + t.toUpperCase() + '>')); return k < 0 ? '' : x.slice(0, k + t.length + 3); };
+
 function parseGpx(xml) {
   if (!/<gpx/i.test(xml)) return null;
-  if (!/<trkpt\b/i.test(xml) && /<rtept\b/i.test(xml)) xml = xml.replace(/<(\/?)rtept\b/gi, '<$1trkpt').replace(/<rte\b[^>]*>([\s\S]*?)<\/rte>/gi, (m, b) => { const k = b.search(/<trkpt\b/i); return k < 0 ? '' : '<trk>' + b.slice(0, k) + '<trkseg>' + b.slice(k) + '</trkseg></trk>'; });
-  xml = xml.replace(/(<trkpt\b[^>]*?)\s*\/>/gi, '$1></trkpt>');
+  if (!/<trkpt\b/i.test(xml) && /<rtept\b/i.test(xml)) xml = closed(xml, 'rte').replace(/<(\/?)rtept\b/gi, '<$1trkpt').replace(/<rte\b[^<>]*>([\s\S]*?)<\/rte>/gi, (m, b) => { const k = b.search(/<trkpt\b/i); return k < 0 ? '' : '<trk>' + b.slice(0, k) + '<trkseg>' + b.slice(k) + '</trkseg></trk>'; });
+  xml = xml.replace(/<trkpt\b([^<>]*)\/>/gi, '<trkpt$1></trkpt>');
   if (!/<trk\b/i.test(xml)) return null;
   const segs = [];
-  const segRe = /<trkseg\b[^>]*>([\s\S]*?)<\/trkseg>/g;
+  const segRe = /<trkseg\b[^<>]*>([\s\S]*?)<\/trkseg>/g; xml = closed(xml, 'trkseg');
   let sm, segCount = 0;
   while ((sm = segRe.exec(xml)) && segCount < 500) {
     const body = sm[1];
     const pts = [];
-    const ptRe = /<trkpt\b([^>]*)>/g;
+    const ptRe = /<trkpt\b([^<>]*)>/g;
     let pm;
     while ((pm = ptRe.exec(body))) {
       const attrs = pm[1];
       const lat = num((attrs.match(/lat=["']([-\d.]+)["']/) || [])[1]);
       const lon = num((attrs.match(/lon=["']([-\d.]+)["']/) || [])[1]);
       if (lat == null || lon == null) continue;
-      let after = body.slice(pm.index + pm[0].length, body.indexOf('</trkpt>', pm.index));
-      if (after.length > 3000) after = after.slice(0, 3000);
+      let after = body.substr(pm.index + pm[0].length, 3000); const ce = after.indexOf('</trkpt>'); if (ce >= 0) after = after.slice(0, ce);
       const tmatch = after.match(/<time>([^<]+)<\/time>/);
       const tms = tmatch ? parseSmartDate(tmatch[1].replace(/(\d)\s(\d)/, '$1T$2')) : null;
       const tUtc = tms && tmatch[1].endsWith('Z') ? Date.parse(tmatch[1]) : null;
@@ -1708,23 +1720,23 @@ function parseGpx(xml) {
 /* ---- 3d. TCX ---- */
 function parseTcxAll(xml) { // un fichier peut contenir plusieurs séances
   if (!/TrainingCenterDatabase/i.test(xml)) return null;
-  const actRe = /<Activity\b([^>]*)>([\s\S]*?)<\/Activity>/g;
+  const actRe = /<Activity\b([^<>]*)>([\s\S]*?)<\/Activity>/g, T3 = /<Trackpoint>[\s\S]*?<\/Trackpoint>/g; xml = closed(xml, 'Activity');
   let am; const list = [];
   while ((am = actRe.exec(xml))) {
     const sport = (am[1].match(/Sport="(\w+)"/) || [])[1] || 'Running';
-    const body = am[2];
+    const body = am[2], lapB = closed(body, 'Lap');
     const idM = body.match(/<Id>([^<]+)<\/Id>/);
     const d = idM ? (/Z\s*$/.test(idM[1]) && isFinite(Date.parse(idM[1].trim())) ? { ms: Date.parse(idM[1].trim()) } : parseSmartDate(idM[1])) : null;
     let dist = 0, time = 0, kcal = 0, hrSum = 0, hrW = 0, hrMax = null;
-    const lapRe = /<Lap\b([^>]*)>([\s\S]*?)<\/Lap>/g;
+    const lapRe = /<Lap\b([^<>]*)>([\s\S]*?)<\/Lap>/g;
     let lm, laps = 0;
-    while ((lm = lapRe.exec(body)) && laps < 200) {
+    while ((lm = lapRe.exec(lapB)) && laps < 200) {
       const lb = lm[2];
       const t = num((lb.match(/<TotalTimeSeconds>([\d.]+)<\/TotalTimeSeconds>/) || [])[1]) || 0;
       const dd = num((lb.match(/<DistanceMeters>([\d.]+)<\/DistanceMeters>/) || [])[1]) || 0;
       const kc = num((lb.match(/<Calories>([\d.]+)<\/Calories>/) || [])[1]) || 0;
       const hA = num((lb.match(/<AverageHeartRateBpm>\s*<Value>(\d+)<\/Value>/) || [])[1]);
-      const hB = hA == null ? num((lb.replace(/<Trackpoint>[\s\S]*?<\/Trackpoint>/g, '').match(/<HeartRateBpm>\s*(?:<Value>)?(\d+)/) || [])[1]) : hA;
+      const hB = hA == null ? num(((q => q.replace(T3, '') + lb.slice(q.length))(closed(lb, 'Trackpoint')).match(/<HeartRateBpm>\s*(?:<Value>)?(\d+)/) || [])[1]) : hA;
       const hM = num((lb.match(/<MaximumHeartRateBpm>\s*<Value>(\d+)<\/Value>/) || [])[1]);
       time += t; dist += dd; kcal += kc;
       if (hB != null) { hrSum += hB * (t || 1); hrW += (t || 1); }
@@ -1737,11 +1749,11 @@ function parseTcxAll(xml) { // un fichier peut contenir plusieurs séances
     const isRun = /run/i.test(sport);
     const nameM = body.match(/<Name>([^<]*)<\/Name>/);
     const tps = [], lapT = [], tag = (x, n) => num((x.match(new RegExp('<(?:[\\w-]+:)?' + n + '>\\s*(?:<Value>)?([-\\d.]+)')) || [])[1]);
-    for (const q of body.match(/<Trackpoint>[\s\S]*?<\/Trackpoint>/g) || []) {
+    for (const q of closed(body, 'Trackpoint').match(T3) || []) {
       const tt = (q.match(/<Time>([^<]+)</) || [])[1];
       if (tt) tps.push({ t: Date.parse(tt.trim()), lat: tag(q, 'LatitudeDegrees'), lon: tag(q, 'LongitudeDegrees'), ele: tag(q, 'AltitudeMeters'), d: tag(q, 'DistanceMeters'), hr: tag(q, 'HeartRateBpm'), cad: tag(q, 'RunCadence') || tag(q, 'Cadence') });
     }
-    for (const q of body.match(/<Lap\b[^>]*StartTime="[^"]+"/g) || []) lapT.push(Date.parse(q.match(/StartTime="([^"]+)"/)[1]));
+    for (const q of body.match(/<Lap\b[^<>]*>/g) || []) if (/StartTime="[^"]+"/.test(q)) lapT.push(Date.parse(q.match(/StartTime="([^"]+)"/)[1]));
     const out = mkAct({
       source: 'tcx', srcId: idM ? idM[1] : '', date: dateMs,
       name: nameM ? nameM[1].trim() : (isRun ? 'Footing (TCX)' : 'Séance (TCX)'),
@@ -2684,11 +2696,11 @@ function miSampleValue(line, key) {
   const f = (k) => { const m = new RegExp('"' + k + '"+\\s*:\\s*"*([\\d.]+)').exec(line); return m ? +m[1] : null; };
   return key === 'heart_rate' ? f('bpm') : [f('steps'), f('distance')];
 }
+const okUrl = (u) => { try { const x = new URL(u); return x.protocol === 'https:' && /(^|\.)(xiaomi|mi|miui)\.com$/.test(x.hostname); } catch (e) { return false; } };
 /* liens GPX de hlth_center_sport_track_data.csv */
 function parseMiLinks(text) {
   const { rows } = parseCsv(text), h = rows[0].map(norm), cT = h.indexOf('time'), cG = h.indexOf('gpx');
   if (cT < 0 || cG < 0) return null;
-  const okUrl = (u) => { try { const x = new URL(u); return x.protocol === 'https:' && /(^|\.)(xiaomi|mi|miui)\.com$/.test(x.hostname); } catch (e) { return false; } };
   return rows.slice(1).map(r => ({ t: num(r[cT]), url: (r[cG] || '').trim() })).filter(x => x.t && okUrl(x.url));
 }
 
@@ -2838,6 +2850,7 @@ const fmt = {
  * ===================================================================== */
 
 const SFCore = {
+  okUrl, MAX_OUT,
   inflateRaw, gunzip, zipList, zipRead, crc32,
   parseCsv, parseSmartDate, num, norm, haversine,
   metrics, riegel, makeSegment, segPasses, sigCovers, portion, routeSig, routeLike, alignRuns, buildSeries, speedOf, steadyOf, detectIntervals, lapSteps, detectBlocks, sessionSteps, describeSteps, parsePlan, applyPlan, mkStep, parseTrackBytes, parseFit, miSampleTime, miSampleValue,
@@ -3651,7 +3664,7 @@ const state = {
   sort: { key: 'date', dir: -1 },
   view: 'dashboard',
   editing: null,
-  goal: null, segs: [], vma: [], ask: [], okr: [], plans: [], week: null, hr: null, curve: null,
+  goal: null, segs: [], vma: [], ask: [], okr: [], plans: [], week: null, hr: null, curve: null, coach: null,
 };
 
 /* ---------- persistance ---------- */
@@ -3664,7 +3677,7 @@ function save() {
         kcal: a.kcal, elev: a.elev, cad: a.cad, sources: a.sources, srcIds: a.srcIds, edited: a.edited,
         uid: a.uid, has: a.has, plan: a.plan, planOff: a.planOff, intv: a.intv, noIntv: a.noIntv, gpxUrl: a.gpxUrl, sig: a.sig, sels: a.sels, rname: a.rname, m: a.m, vo2: a.vo2, sep: a.sep || undefined, mvx: a.mvx, rpe: a.rpe || undefined, note: a.note || undefined, join: a.join, hok: a.hok, snap: a.snap, alt: a.alt || undefined, cmp: a.cmp || undefined,
       })),
-      goal: state.goal, segs: state.segs, vma: state.vma, okr: state.okr, plans: state.plans, week: state.week, hr: state.hr, curve: state.curve,
+      goal: state.goal, segs: state.segs, vma: state.vma, okr: state.okr, plans: state.plans, week: state.week, hr: state.hr, curve: state.curve, coach: state.coach,
       savedAt: Date.now(),
     }));
   } catch (e) { if (!state.quota) { state.quota = true; toast('Mémoire du navigateur pleine : faites une sauvegarde.'); } }
@@ -3677,7 +3690,7 @@ function load() {
     if (!raw) return false;
     const obj = JSON.parse(raw);
     if (!obj || !Array.isArray(obj.acts)) return false;
-    state.acts = obj.acts; state.goal = obj.goal || null; state.segs = Array.isArray(obj.segs) ? obj.segs : []; state.vma = Array.isArray(obj.vma) ? obj.vma : []; state.okr = okrOk(obj.okr); state.plans = Array.isArray(obj.plans) ? obj.plans : []; state.week = weekOk(obj.week); state.hr = hrOk(obj.hr); state.curve = curveOk(obj.curve);
+    state.acts = obj.acts.filter(a => a && typeof a === 'object').map(a => scrubRec(a)); state.goal = obj.goal && ISO.test(obj.goal.date) && +obj.goal.dist > 0 ? { date: obj.goal.date, dist: +obj.goal.dist, time: +obj.goal.time || null } : null; state.segs = (Array.isArray(obj.segs) ? obj.segs : []).map(segOk).filter(Boolean); state.vma = Array.isArray(obj.vma) ? obj.vma : []; state.okr = okrOk(obj.okr); state.plans = Array.isArray(obj.plans) ? obj.plans : []; state.week = weekOk(obj.week); state.hr = hrOk(obj.hr); state.curve = curveOk(obj.curve); state.coach = coachOk(obj.coach);
     state.acts.forEach((a, i) => { if (a.id == null) a.id = i + 1; a.prio = 0; });
     const m = C.mergeAll(state.acts);
     if (m.mergedCount) { state.acts = m.acts; state.mergedAtLoad = m.mergedCount; }
@@ -3752,7 +3765,7 @@ function kindBadge(a) {
 }
 function srcBadge(a) {
   const icons = { strava: 'Str', garmin: 'Gar', mi: 'Mi', gpx: 'GPX', tcx: 'TCX', fit: 'FIT', manual: '✎' };
-  return a.sources.map(s => `<span class="src src-${s}" title="Source : ${s}">${icons[s] || s}</span>`).join('') + (a.has && a.has.gps ? '<span class="src src-gpx" title="Trace GPS disponible">GPS</span>' : '');
+  return a.sources.map(s => `<span class="src src-${esc(s)}" title="Source : ${esc(s)}">${icons[s] || esc(s)}</span>`).join('') + (a.has && a.has.gps ? '<span class="src src-gpx" title="Trace GPS disponible">GPS</span>' : '');
 }
 function distOf(a) { return a.dist != null ? F.km(a.dist, 2) + ' km' : '—'; }
 function paceStr(a) { const p = paceOf(a); return p ? F.pace(p) : '—'; }
@@ -3796,7 +3809,7 @@ function renderDashboard(root) {
     cardHTML('c-long', 'Plus longue sortie', st.distMax ? F.km(st.distMax, 1) + ' km' : '—', st.elev ? 'D+ total ' + F.int(st.elev) + ' m' : '') +
     cardHTML('c-kcal', 'Calories', st.kcal ? F.int(st.kcal) + ' kcal' : '—', 'cumulées en course');
   root.appendChild(cards);
-  if (state.acts.filter(a => a.type === 'run').length >= 3) root.appendChild(nextSection(true));
+  if (state.acts.filter(a => a.type === 'run').length >= 3) root.appendChild(coachOn() && runSlots().length ? coachSection(true) : nextSection(true));
   if (state.week) root.appendChild(weekSection(true));
   const grid = document.createElement('div');
   grid.className = 'charts-grid';
@@ -4225,11 +4238,11 @@ async function fetchAll(list) {
     if (!msg.isConnected) return; // l'utilisateur a changé d'onglet
     msg.textContent = `Téléchargement ${i + 1} / ${list.length}…`;
     try {
-      const rp = await fetch(a.gpxUrl, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' });
+      const rp = await fetchIn(a.gpxUrl, 30000, { cache: 'no-store' }, async x => ({ ok: x.ok, status: x.status, b: x.ok ? await x.arrayBuffer() : null }));
       if (!rp.ok) { fail.push({ a, why: 'erreur ' + rp.status }); if (i === 2 && !files.length && fail.length === 3) break; continue; }
-      files.push(new File([await rp.arrayBuffer()], traceName(a)));
+      files.push(new File([rp.b], traceName(a)));
     } catch (e) {
-      fail.push({ a, why: 'bloqué' });
+      fail.push({ a, why: e.name === 'AbortError' ? 'pas de réponse en 30 s' : 'bloqué' });
       if (!files.length) { // refus d'accès depuis une page web : inutile d'insister sur les autres
         msg.innerHTML = navigator.onLine === false ? '<b>Pas de connexion Internet.</b>' : '<b>Le navigateur n’a pas pu lire les fichiers chez Xiaomi</b> (accès refusé aux pages web, ou problème de connexion).';
         return fallback(list);
@@ -4319,7 +4332,13 @@ const uidOf = (a) => a.uid || (a.uid = 'u' + Math.round(a.date) + '-' + Math.ran
 async function unpack(bytes, comp) {
   if (comp === 'none') return bytes;
   if (typeof DecompressionStream !== 'undefined') {
-    try { return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream(comp))).arrayBuffer()); } catch (e) { /* repli ci-dessous */ }
+    let n = 0;
+    try {
+      const rd = new Blob([bytes]).stream().pipeThrough(new DecompressionStream(comp)).getReader(), L = [];
+      for (;;) { const { done, value } = await rd.read(); if (done) break; n += value.length; if (n > C.MAX_OUT) { rd.cancel().catch(() => {}); break; } L.push(value); }
+      if (n <= C.MAX_OUT) { const u = new Uint8Array(n); let p = 0; L.forEach(b => { u.set(b, p); p += b.length; }); return u; }
+    } catch (e) { /* repli ci-dessous */ }
+    if (n > C.MAX_OUT) throw new Error('fichier trop volumineux une fois décompressé');
   }
   const r = comp === 'gzip' ? C.gunzip(bytes) : C.inflateRaw(bytes, 0, 0);
   if (!r.ok) throw new Error(r.error);
@@ -4393,7 +4412,7 @@ async function runJobs(res, progress) {
       if (done) break;
       got += value.length; rest += value;
       const k = rest.lastIndexOf('\n');
-      if (k >= 0) { rest.slice(0, k).split('\n').forEach(line); rest = rest.slice(k + 1); }
+      if (k >= 0) { rest.slice(0, k).split('\n').forEach(line); rest = rest.slice(k + 1); } else if (rest.length > 5e6) rest = ''; // une « ligne » aussi longue n'est pas une mesure
       if (Date.now() - tick > 150) { progress(`Lecture de la fréquence cardiaque Mi Fitness : ${Math.round(got / 1e6)} Mo`); await new Promise(r => setTimeout(r)); tick = Date.now(); }
     }
     if (rest) line(rest);
@@ -4673,6 +4692,8 @@ async function readPlans(files) {
 const nf = { open: false, km: null, from: 'home', start: null, to: '', end: null, via: [], rel: 'any', road: (() => { try { return localStorage.getItem('suivi-footing-axes') === 'any' ? 'any' : 'quiet'; } catch (e) { return 'quiet'; } })(), noRd: false, free: false, often: (() => { try { return localStorage.getItem('suivi-footing-axes-connus') !== '0'; } catch (e) { return true; } })(), pick: null, addr: '', seed: Math.random() * 360, busy: false, msg: '' };
 const IGN_ROUTE = 'https://data.geopf.fr/navigation/itineraire', IGN_GEO = 'https://data.geopf.fr/geocodage/search', DIRS = ['nord', 'nord-est', 'est', 'sud-est', 'sud', 'sud-ouest', 'ouest', 'nord-ouest'];
 const pause = (ms) => new Promise(ok => setTimeout(ok, ms));
+/* requête avec délai : f lit la réponse, et le délai couvre aussi cette lecture */
+async function fetchIn(url, ms, opt, f) { const ac = new AbortController(), to = setTimeout(() => ac.abort(), ms); try { return await f(await fetch(url, Object.assign({ credentials: 'omit', referrerPolicy: 'no-referrer', signal: ac.signal }, opt))); } finally { clearTimeout(to); } }
 async function ignGet(url) { // null si le service ne trouve rien ; exception s'il est injoignable
   for (let t = 0; ; t++) {
     const ac = new AbortController(), to = setTimeout(() => ac.abort(), 20000); let r;
@@ -5535,10 +5556,10 @@ function altiPoints(g) {
 async function altiFetch(cells) {
   const P = cells.map(c => c.split(',').map(v => (+v / 1e4).toFixed(4))), q = `lon=${P.map(p => p[1]).join('%7C')}&lat=${P.map(p => p[0]).join('%7C')}&resource=ign_rge_alti_wld&delimiter=%7C&indent=false&measures=false&zonly=true`;
   for (let t = 0; ; t++) {
-    const r = await fetch(ALTI + '?' + q, { credentials: 'omit', referrerPolicy: 'no-referrer' });
+    const r = await fetchIn(ALTI + '?' + q, 20000, {}, async x => ({ status: x.status, ok: x.ok, j: x.ok ? await x.json() : null }));
     if (r.status === 429 && t < 4) { await new Promise(ok => setTimeout(ok, 1500 * (t + 1))); continue; }
     if (!r.ok) throw new Error('réponse ' + r.status);
-    const z = (await r.json()).elevations;
+    const z = r.j.elevations;
     if (!Array.isArray(z) || z.length !== cells.length) throw new Error('réponse inattendue');
     cells.forEach((c, i) => { const v = typeof z[i] === 'number' ? z[i] : z[i] && z[i].z; altiCells.set(c, v > -1000 ? v : null); });
     return;
@@ -5874,11 +5895,17 @@ function backupBox() {
 }
 /* une sauvegarde peut venir de quelqu'un d'autre : on ne garde que des valeurs du bon type */
 const sideOk = (q) => { if (!q || typeof q !== 'object') return null; const o = {}; ['date', 'dist', 'moving', 'elapsed', 'hrAvg', 'hrMax', 'kcal', 'elev'].forEach(k => { o[k] = typeof q[k] === 'number' && isFinite(q[k]) ? q[k] : null; }); o.uid = /^[\w-]{1,60}$/.test(q.uid) ? q.uid : null; return o; };
+/* défense de fond : hors des textes libres (toujours échappés à l'affichage), aucune chaîne ne garde de quoi former du HTML */
+const scrub = (v) => typeof v === 'string' ? v.replace(/[<>"'`&]/g, '') : Array.isArray(v) ? (v.every(x => x === null || typeof x === 'number') ? v : v.map(scrub)) : v && typeof v === 'object' ? Object.keys(v).reduce((o, k) => { if (k !== '__proto__') o[scrub(k)] = scrub(v[k]); return o; }, {}) : v;
+const FREE = ['name', 'typeLabel', 'note', 'rname', 'plan', 'intv', 'gpxUrl', 'srcIds'];
+const scrubRec = (a, free) => { const o = scrub(a); (free || FREE).forEach(k => { if (a[k] === undefined) return; if (k === 'srcIds') o[k] = a[k]; else if (a[k] === null || typeof a[k] === 'string') o[k] = a[k]; else delete o[k]; }); return o; };
+const segOk = (g) => { if (!g || typeof g !== 'object' || !Array.isArray(g.pts) || g.pts.length < 2 || !g.pts.every(p => Array.isArray(p) && typeof p[0] === 'number' && typeof p[1] === 'number')) return null; const o = scrubRec(g, ['name']); o.name = String(g.name || 'Segment').slice(0, 40); o.id = String(o.id || '').slice(0, 40); ['dist', 'elev', 'up'].forEach(k => { if (o[k] != null && typeof o[k] !== 'number') delete o[k]; }); return o.id && o.dist > 0 ? o : null; };
+const planOk = (p) => { const o = scrubRec(p, ['name']); ['dist', 'elev', 'ele', 'added'].forEach(k => { if (o[k] != null && typeof o[k] !== 'number') o[k] = null; }); return o; };
 function cleanBackup(obj) {
   if (!obj || typeof obj !== 'object' || !Array.isArray(obj.acts)) return null;
   const numOr = (v) => typeof v === 'number' && isFinite(v) ? v : null, word = /^[a-z]{1,12}$/, uid = /^[\w-]{1,60}$/;
   const acts = obj.acts.filter(a => a && typeof a === 'object' && numOr(a.date) != null).map(a => {
-    const o = Object.assign({}, a);
+    const o = scrubRec(a); if (a.planOff != null) o.planOff = numOr(a.planOff) || 0; if (a.plan != null) o.plan = String(a.plan).slice(0, 400); if (a.intv != null) o.intv = String(a.intv).slice(0, 200); if (a.rname != null) o.rname = String(a.rname).slice(0, 120);
     ['dist', 'moving', 'elapsed', 'hrAvg', 'hrMax', 'kcal', 'elev', 'cad', 'vo2'].forEach(k => { if (o[k] != null) o[k] = numOr(o[k]); });
     o.name = String(a.name == null ? 'Sans nom' : a.name).slice(0, 200); o.typeLabel = String(a.typeLabel || 'Autre').slice(0, 60); o.type = a.type === 'run' ? 'run' : 'other';
     if (['easy', 'long', 'interval', 'race'].indexOf(a.kind) < 0) o.kind = null;
@@ -5888,12 +5915,12 @@ function cleanBackup(obj) {
     delete o.snap; if (a.snap && typeof a.snap === 'object') { const q = {}; Object.keys(a.snap).forEach(k => { const v = sideOk(a.snap[k]); if (word.test(k) && v) q[k] = v; }); if (Object.keys(q).length) o.snap = q; }
     o.alt = a.alt ? 1 : undefined; o.cmp = a.cmp ? 1 : undefined;
     if (a.join) o.join = (Array.isArray(a.join) ? a.join : []).filter(u => uid.test(u));
-    if (a.gpxUrl && !/^https:\/\/[\w.-]+\.(xiaomi|mi|miui)\.com\//.test(a.gpxUrl)) delete o.gpxUrl;
+    if (a.gpxUrl && !C.okUrl(a.gpxUrl)) delete o.gpxUrl;
     o.rpe = [1, 2, 3, 4, 5].indexOf(a.rpe) >= 0 ? a.rpe : null; o.note = a.note ? String(a.note).slice(0, 500) : null; delete o.m; // recalculé d'après les tracés
     delete o.id; return o;
   });
   const tracks = (Array.isArray(obj.tracks) ? obj.tracks : []).filter(t => t && uid.test(t.uid) && (!t.gps || (Array.isArray(t.gps.t) || Array.isArray(t.gps.lat)))).map(t => {
-    const o = Object.assign({}, t); if (o.src != null && !word.test(o.src)) delete o.src; if (o.s) o.s = sideOk(o.s);
+    const o = scrub(t); if (o.src != null && !word.test(o.src)) delete o.src; if (o.s) o.s = sideOk(o.s);
     if (o.alt) o.alt = (Array.isArray(o.alt) ? o.alt : []).filter(q => q && word.test(q.src) && q.gps && Array.isArray(q.gps.t) && Array.isArray(q.gps.lat) && Array.isArray(q.gps.lon)).map(q => ({ src: q.src, gps: q.gps, s: sideOk(q.s) || {} }));
     return o;
   });
@@ -5971,7 +5998,7 @@ function weekSection(compact) {
     sec.insertAdjacentHTML('beforeend', `<div class="wk-h"><b>${off ? `Semaine du ${F.date(start)}` : 'Cette semaine'} : ${M.n} sur ${N}</b>${compact ? '' : `<span><button type="button" class="btn sm" data-w="prev" aria-label="Semaine précédente">‹</button> <button type="button" class="btn sm" data-w="next" aria-label="Semaine suivante" ${off ? '' : 'disabled'}>›</button> <button type="button" class="btn sm" data-w="edit">Modifier ma semaine</button></span>`}</div>
       <ul class="wk-l">${state.week.slots.map(s => { const a = M.got.get(s), man = M.manual.indexOf(s.d) >= 0, ok = a || man, past = off > 0 || s.d < today, late = !ok && past;
         const what = a ? `<button type="button" class="wk-a" data-open="${+a.id}">${F.date(a.date)}${a.dist ? ' · ' + F.km(a.dist, 1) + ' km' : ''}${a.type === 'run' ? ' · ' + paceStr(a) : a.moving ? ' · ' + F.durShort(a.moving) : ''}</button>${s.k === 'easy' && (easyCheck(a) || {}).bad ? ` <span class="wk-t" title="${esc(easyCheck(a).why)}">un peu vite</span>` : ''}` : `<label><input type="checkbox" data-m="${s.d}" ${man ? 'checked' : ''}> ${man ? 'fait' : late ? 'pas fait, ou à cocher' : s.d === today && !off ? 'aujourd’hui' : 'à venir'}</label>`;
-        return `<li class="${ok ? 'ok' : late ? 'late' : ''}"><i aria-hidden="true">${ok ? '✓' : ''}</i><div><b>${DAYS[s.d]}</b> <span>${WK[s.k][0]}${s.txt ? ' · ' + esc(s.txt) : ''}</span></div>${what}</li>`; }).join('')}</ul>
+        return `<li class="${ok ? 'ok' : late ? 'late' : ''}"><i aria-hidden="true">${ok ? '✓' : ''}</i><div><b>${DAYS[s.d]}</b> <span>${(() => { const p = coachOn() && WRUN.indexOf(s.k) >= 0 && state.coach.log[isoDay(addDays(start, s.d))]; return p ? esc(p.n) : WK[s.k][0] + (s.txt ? ' · ' + esc(s.txt) : ''); })()}</span></div>${what}</li>`; }).join('')}</ul>
       ${M.extra.length ? `<p class="chart-hint">En plus : ${M.extra.map(a => `<button type="button" class="wk-a" data-open="${+a.id}">${a.type === 'run' ? kindLabel(a.kind) : esc(a.typeLabel)}${a.dist ? ' ' + F.km(a.dist, 1) + ' km' : ''}</button>`).join(', ')}</p>` : ''}`);
     if (!compact) {
       const since = C.weekStartMs(new Date(state.week.since + 'T12:00').getTime()), H = []; for (let i = 7; i >= 1; i--) { const t = addDays(cur, -7 * i); if (t >= since) H.push({ t, m: weekMatch(t) }); }
@@ -6269,6 +6296,184 @@ function nextSection(compact) {
   return sec;
 }
 
+/* ---------- coach : contenu des séances ----------
+   La courbe ci-dessus donne la distance des sorties ; le coach y ajoute le contenu : endurance, récupération, sortie longue,
+   sprints, côtes, VMA courte et longue, seuil, allure de course. Les allures viennent de la VMA connue à ce jour. */
+const CT = {
+  ef: ['Endurance fondamentale', 'g', 'Courir facile, en pouvant parler par phrases entières. C’est la base : elle doit rester la plus grande part de la semaine.'],
+  rec: ['Sortie courte de récupération', 'g', 'Plus courte et très lente, parce qu’une séance dure vient juste avant.'],
+  long: ['Sortie longue', 'l', 'Habituer le corps à la durée. L’allure reste facile, du début à la fin.'],
+  longA: ['Sortie longue avec passages à allure course', 'l', 'Apprendre à tenir l’allure visée sur des jambes déjà fatiguées.'],
+  longP: ['Sortie longue, fin un peu plus vive', 'l', 'Finir un peu plus vite que le début, sans forcer.'],
+  sprint: ['Sprints courts', 's', 'De la vitesse pure, sur quelques secondes : foulée, force et réactivité, avec très peu de fatigue.'],
+  hill: ['Côtes', 'q', 'La montée renforce les jambes et le souffle, avec moins de chocs qu’à plat.'],
+  vc: ['Fractionné court (VMA courte)', 'q', 'Développer la vitesse et l’oxygène utilisable, par efforts brefs.'],
+  vl: ['Fractionné long (VMA longue)', 'q', 'Tenir plus longtemps une allure proche de la VMA.'],
+  thr: ['Seuil', 'q', 'Un effort soutenu mais contrôlé : quelques mots possibles, pas une conversation.'],
+  race: ['Allure course', 'q', 'Installer l’allure de votre objectif pour qu’elle devienne naturelle.'],
+  fart: ['Fartlek doux', 'q', 'Première approche du fractionné, aux sensations : un peu plus vite, jamais à fond.'],
+  rap: ['Rappel avant la course', 'q', 'Garder du rythme sans se fatiguer.'],
+  test: ['Test VMA de 6 minutes', 's', 'Mesurer votre VMA pour que les allures conseillées soient justes.'],
+};
+const CHARD = ['sprint', 'hill', 'vc', 'vl', 'thr', 'race', 'fart', 'rap', 'test'], PHN = { base: ['Base', 'construire l’endurance et la force, avec un peu de vitesse'], dev: ['Progression', 'faire monter la VMA et le seuil'], spec: ['Spécifique', 'préparer l’allure de la course'], libre: ['Consolidation', 'tenir plus longtemps un effort soutenu'], taper: ['Affûtage', 'alléger pour arriver frais'], race: ['Semaine de course', 'rester en jambes'] };
+const ISO = /^\d{4}-\d\d-\d\d$/;
+const coachOk = (c) => {
+  if (!c || typeof c !== 'object') return null; const n = (v) => typeof v === 'number' && isFinite(v) ? v : 0, o = { on: c.on ? 1 : 0, log: {}, alt: {} };
+  Object.keys(c.log || {}).filter(k => ISO.test(k) && c.log[k] && CT[c.log[k].t]).sort().slice(-200).forEach(k => { const p = c.log[k], r = p.r; o.log[k] = { t: p.t, n: String(p.n || '').slice(0, 90), km: n(p.km), r: r && n(r.n) ? { n: n(r.n), m: n(r.m), s: n(r.s), lo: n(r.lo), hi: n(r.hi) } : undefined }; });
+  Object.keys(c.alt || {}).filter(k => ISO.test(k) && CT[c.alt[k]]).sort().slice(-60).forEach(k => { o.alt[k] = c.alt[k]; });
+  return o;
+};
+const coachOn = () => !!(state.coach && state.coach.on);
+const distClass = (m) => m < 7500 ? 5 : m < 15000 ? 10 : m < 30000 ? 21 : 42;
+/* phase de la semaine i : base, progression, spécifique, affûtage ; cycle de 12 semaines s'il n'y a pas de course */
+function phaseOf(P, i) {
+  if (!P.on) return i % 12 < 4 ? 'base' : i % 12 < 8 ? 'dev' : 'libre';
+  const w = P.rows[i]; if (!w || w.tag === 'course') return 'race'; let top = P.rows.length - 1; while (top > 0 && /course/.test(P.rows[top].tag)) top--; if (i > top) return 'taper';
+  const S = { 5: 3, 10: 4, 21: 5, 42: 6 }[distClass(P.G.dist)]; return top - i < S ? 'spec' : top - i < S + 5 ? 'dev' : 'base';
+}
+const ROT = { base: ['hill', 'vc', 'thr', 'sprint'], dev: ['vl', 'thr', 'vc', 'thr'], libre: ['thr', 'vl', 'thr', 'vc'], spec: { 5: ['vl', 'race', 'vc', 'race'], 10: ['race', 'vl', 'thr', 'race'], 21: ['race', 'thr', 'race', 'vl'], 42: ['race', 'thr', 'race', 'thr'] } }, ROT0 = { base: ['fart', 'sprint'], dev: ['fart', 'hill'], libre: ['fart', 'thr'], spec: ['thr', 'fart'] };
+function typeAt(P, i, nov, second) {
+  const ph = phaseOf(P, i); if (ph === 'taper' || ph === 'race') return 'rap'; let k = 0; while (k < i && phaseOf(P, i - k - 1) === ph) k++;
+  const l = nov ? ROT0[ph] : ph === 'spec' ? ROT.spec[distClass(P.G.dist)] : ROT[ph]; return l[(k + (second ? 2 : 0)) % l.length];
+}
+/* niveau et réglages communs à toutes les séances d'un même calcul */
+function coachCtx(P, now) {
+  const L = P.L, vt = vmaAt(now), E = easyPace(L, now), ws = C.weekStartMs(now), wk = []; for (let i = 1; i <= 8; i++) { const a = addDays(ws, -7 * i), v = L.filter(x => x.date >= a && x.date < addDays(a, 7)).reduce((s, x) => s + x.dist / 1000, 0); if (v) wk.push(v); }
+  const vol = median(wk) || 0, nov = L.filter(a => a.date > now - 10 * WEEK).length < 8 || P.long0 < 6 || vol < 8, v = vt ? vt.v : E ? 3600 / E.p / .68 : 10;
+  return { vt, v, E, vol, nov, Z: hrSet(), rp: racePace(P, now, vt), adapt: coachAdapt(now) };
+}
+/* allure de course : le temps visé s'il est réaliste, sinon celle que permet la VMA (Daniels et Gilbert), avec une marge sur les longues distances */
+function racePace(P, now, vt) {
+  const d = P.G.dist, km = d / 1000, est = estimate(P.L, P.G, now); let t = null;
+  if (vt) { let a = d / 8, b = d / 1.2; for (let i = 0; i < 40; i++) { const m = (a + b) / 2, v = d / m * 3.6 / (.8 + .1894393 * Math.exp(-.012778 * m / 60) + .2989558 * Math.exp(-.1932605 * m / 60)); if (v > vt.v) a = m; else b = m; } t = a * (d >= 30000 ? 1.07 : d >= 15000 ? 1.035 : 1.01); }
+  if (est && (!t || est.lo < t)) t = est.lo; if (!t) return null;
+  if (P.G.time) return P.G.time >= t * .95 ? { p: P.G.time / km, own: 1 } : { p: t / km, far: 1 };
+  return { p: t / km };
+}
+const r5 = (s) => Math.round(s / 5) * 5, paces = (lo, hi) => `${F.pace(lo).replace(' /km', '')} à ${F.pace(hi)}`, cnt = (n, w) => n + ' ' + w + (n > 1 ? 's' : ''), dur = (s) => s < 60 ? s + ' s' : s % 60 ? `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')}` : s / 60 + ' min';
+/* construit une séance rapide ; sc : ampleur de 0,4 à 1 ; j : combien de fois ce type est déjà passé */
+function buildHard(t, X, sc, j, maxK, P) {
+  const ef = X.E.p, v = X.v, known = !!X.vt, pc = (q) => 360000 / (v * q), nov = X.nov; let warm = nov ? 15 : t === 'vc' || t === 'vl' || t === 'test' ? 20 : 15, cool = nov ? 5 : 10;
+  let n = 1, m = 0, s = 0, lo = 0, hi = 0, rec = 0, sets = 1, setRec = 0, how = '', recTxt = 'en trottinant', min = 3, strides = !nov;
+  const reps = (T, one) => Math.round(T * 60 / one);
+  if (t === 'vc') {
+    const f = j % 3; lo = pc(f === 2 ? 102 : 105); hi = pc(f === 2 ? 97 : 100);
+    if (f === 0) { s = 30; rec = 30; sets = 2; setRec = 180; n = Math.round(5 + 5 * sc); min = 5; } else if (f === 1) { m = 200; rec = 45; n = Math.min(15, reps(6 + 6 * sc, .2 * pc(102))); min = 6; } else { m = 300; rec = 60; n = Math.min(12, reps(7 + 7 * sc, .3 * pc(100))); min = 5; }
+  } else if (t === 'vl') { const f = [[400, 99, 95, 75], [800, 95, 91, 120], [500, 97, 94, 90], [1000, 94, 90, 150]][j % 4]; m = f[0]; lo = pc(f[1]); hi = pc(f[2]); rec = f[3]; n = Math.min(12, reps(10 + 8 * sc, m / 1000 * pc(95))); }
+  else if (t === 'thr') { const T = nov ? 10 + 8 * sc : 15 + 15 * sc, f = nov ? [3, 90] : [[3, 120], [2, 180], [4, 90]][j % 3]; n = f[0]; rec = f[1]; s = Math.max(3, Math.round(T / n)) * 60; lo = pc(88); hi = pc(83); min = 2; }
+  else if (t === 'race') { const c = distClass(P.G.dist), p = X.rp ? X.rp.p : pc(85), T = c === 5 ? 13 + 8 * sc : c === 42 ? 30 + 28 * sc : 18 + 16 * sc; m = { 5: [1000, 800], 10: [1500, 2000], 21: [2000, 3000], 42: [3000, 5000] }[c][j % 2]; rec = c === 5 ? 120 : c === 42 ? 150 : 120; lo = p - 5; hi = p + 5; n = reps(T, m / 1000 * p); min = 2; }
+  else if (t === 'hill') { s = 45; rec = 90; n = Math.round(4 + 6 * sc); how = 'dans une côte régulière, effort fort mais régulier'; recTxt = 'en redescendant doucement'; min = 4; }
+  else if (t === 'sprint') { s = j % 2 ? 15 : 10; rec = j % 2 ? 90 : 110; n = Math.round(4 + 4 * sc); if (nov) { s = 15; rec = 90; } how = nov ? 'sur le plat, vif mais relâché, sans aller à fond' : j % 2 ? 'sur le plat, en accélérant progressivement, relâché, puis presque à fond' : 'dans une côte courte et raide, presque à fond'; recTxt = 'en marchant, récupération complète'; warm = nov ? 20 : 30; min = 4; strides = false; }
+  else if (t === 'fart') { s = 60; rec = 90; n = Math.round(4 + 5 * sc); how = 'un peu plus vite, sans sprinter'; strides = false; min = 4; }
+  else if (t === 'rap') { s = 60; rec = 90; n = Math.round(3 + 2 * sc); const p = X.rp && !nov ? X.rp.p : 0; if (p) { lo = p - 5; hi = p + 5; } how = p ? '' : 'un peu plus vite, facile'; strides = false; }
+  else { s = 360; n = 1; how = 'le plus loin possible, à allure régulière, sur terrain plat'; }
+  const fast = lo ? (lo + hi) / 2 : t === 'sprint' ? pc(125) : t === 'hill' ? pc(85) : t === 'test' ? pc(100) : t === 'fart' ? pc(88) : pc(85), slow = t === 'sprint' ? 600 : ef * 1.25;
+  const tot = () => { const a = n * sets, F1 = a * (m ? m / 1000 : s / fast), R1 = ((a - sets) * rec + (sets - 1) * setRec) / slow; return { km: F1 + R1 + (warm + cool) * 60 / ef, sec: a * (m ? m / 1000 * fast : s) + (a - sets) * rec + (sets - 1) * setRec + (warm + cool) * 60 }; };
+  n = Math.max(min, n); while (n > min && tot().km > maxK) n--; if (tot().km > maxK && warm > 15) warm = 15;
+  const Q = tot(), unit = m ? m + ' m' : dur(s), one = m ? [r1(lo * m / 1000), r1(hi * m / 1000)] : null, core = (sets > 1 ? `${sets} séries de ${n} × ${unit}` : n > 1 ? `${n} × ${unit}` : unit);
+  const steps = [['Échauffement', `${warm} min en footing facile${strides ? ', puis 3 accélérations de 80 m' : ''}`], [CT[t][0].replace(/ \(.*/, ''), `<b>${core}</b>${lo && known ? (one ? `, chacun en ${F.durShort(one[0])} à ${F.durShort(one[1])} (${paces(lo, hi)})` : `, entre ${paces(lo, hi).replace(' à ', ' et ')}`) : lo ? { vc: ', vite mais sans sprinter', vl: ', allure que vous tiendriez environ 8 min', thr: ', effort que vous tiendriez près d’une heure', race: ', à l’allure de votre course', rap: ', à l’allure de votre course' }[t] : how ? ', ' + how : ''}`]];
+  if (n > 1) steps.push(['Récupération', `${dur(rec)} ${recTxt} entre chaque${sets > 1 ? `, ${dur(setRec)} entre les séries` : ''}`]); steps.push(['Retour au calme', `${cool} min très facile`]);
+  const why = []; if (t === 'thr' && X.Z) why.push(`FC souvent entre ${Math.round(X.Z.max * .84)} et ${Math.round(X.Z.max * .9)} bpm en fin de bloc${X.Z.own ? '' : ', d’après une FC maximale estimée'}.`);
+  if (t === 'vc' || t === 'vl') why.push('Sur des efforts aussi courts, la FC réagit trop tard : réglez-vous sur l’allure et le souffle.'); if (t === 'test') why.push('Votre VMA en km/h = distance parcourue en mètres ÷ 100 (1 250 m donne 12,5 km/h). Saisissez-la dans Analyses, « VO2max et VMA ». À éviter sans habitude des efforts intenses.');
+  if (t === 'race' && X.rp && X.rp.far) why.push('Votre temps visé semble encore ambitieux : le coach prend l’allure que votre niveau actuel permet.'); if (lo && !known) why.push('Pas encore de VMA connue : réglez-vous aux sensations.');
+  const P1 = `${n}x(${m ? m + ' m' : dur(s)} vite, ${dur(rec)} lent)`; return { t, n: `${CT[t][0].replace(/ \(.*/, '')} : ${core}`, km: Q.km, min: Math.round(Q.sec / 300) * 5, steps, why, plan: n > 1 ? `${warm} min, ${sets > 1 ? P1 + `, ${dur(setRec)} lent, ` + P1 : P1}, ${cool} min` : `${warm} min, ${dur(s)} vite, ${cool} min`, r: lo && known && n > 1 ? { n: n * sets, m, s, lo, hi } : undefined };
+}
+const r1 = (v) => Math.round(v);
+/* ce qui a été fait, comparé à ce qui était prévu */
+function coachReview(p, a) {
+  const hard = CHARD.indexOf(p.t) >= 0, rp = a.m && a.m.rp; let c = 'ok', x = '';
+  if (hard && p.t !== 'test') {
+    if (p.r && rp && rp.t.length) {
+      const D = rp.d.reduce((s, v) => s + v, 0), T = rp.t.reduce((s, v) => s + v, 0), k = rp.t.length, pace = T / D * 1000, same = p.r.m ? Math.abs(D / k / p.r.m - 1) < .15 : Math.abs(T / k / p.r.s - 1) < .2;
+      if (!same) x = `${k} répétitions d’un autre format, à ${F.pace(pace)}`;
+      else { c = pace > p.r.hi * 1.03 ? 'slow' : pace < p.r.lo * .97 ? 'fast' : k < p.r.n * .75 ? 'less' : 'ok'; x = `${k} répétitions sur ${p.r.n}, à ${F.pace(pace)} : ${{ slow: 'plus lent que prévu', fast: 'plus vite que prévu', less: 'séance écourtée', ok: 'dans la cible' }[c]}`; }
+    } else x = a.kind === 'interval' ? 'faite, sans détail comparable' : 'sortie faite, sans répétitions reconnues';
+  } else if (p.t === 'test') x = 'test fait : pensez à saisir votre VMA';
+  else { const e = easyCheck(a), q = p.km ? a.dist / 1000 / p.km : 1; if (e && e.bad && p.t !== 'longA' && p.t !== 'longP') { c = 'fast'; x = 'un peu trop vite (' + e.why + ')'; } else if (q < .8) { c = 'less'; x = 'plus courte que prévu'; } else if (q > 1.25) { c = 'more'; x = 'plus longue que prévu'; } else x = 'comme prévu'; }
+  return { c, x: x + (a.rpe >= 4 ? `, ressentie ${RPE[a.rpe].toLowerCase()}` : '') };
+}
+function coachDone(now, weeks) { // séances prévues par le coach et courues, de la plus récente à la plus ancienne
+  const K = state.coach, out = []; if (!K || !state.week) return out; const cur = C.weekStartMs(now);
+  for (let i = 0; i < weeks; i++) { const st = addDays(cur, -7 * i), M = weekMatch(st); state.week.slots.forEach(s => { const p = K.log[isoDay(addDays(st, s.d))], a = M.got.get(s); if (p && a && a.type === 'run') out.push({ p, a, r: coachReview(p, a) }); }); }
+  return out.sort((x, y) => y.a.date - x.a.date);
+}
+function coachAdapt(now) {
+  const q = coachDone(now, 4).find(z => CHARD.indexOf(z.p.t) >= 0); if (!q || now - q.a.date > 21 * 86400000) return { k: 1 };
+  if (q.a.rpe === 5 || q.r.c === 'slow' || q.r.c === 'less') return { k: .78, why: `Séance allégée : la précédente (${F.date(q.a.date)}) a été ${q.a.rpe === 5 ? 'ressentie très dure' : q.r.c === 'slow' ? 'plus lente que prévu' : 'écourtée'}. On assimile avant d’en rajouter.` };
+  return { k: 1, why: q.r.c === 'fast' ? 'La dernière séance a été courue plus vite que prévu. Restez dans la fourchette : c’est elle qui fait progresser sans vous épuiser.' : '' };
+}
+/* ajoute le contenu à chaque sortie conseillée */
+function coachList(now) {
+  now = now || Date.now(); const N = nextRuns(now), P = N.P, K = state.coach, out = []; if (!N.list.length) return { P, list: [], X: null };
+  const X = coachCtx(P, now), S = runSlots(), hasQ = S.some(s => s.k === 'quality'), raced = P.L.filter(a => a.kind === 'race' && a.dist >= 9000).pop(), last = P.L[P.L.length - 1], strideWk = new Set(); let prev = last ? { d: dayMs(last.date), h: last.kind !== 'easy' } : null, nQ = {};
+  N.list.forEach((q, ix) => {
+    const i = Math.max(0, P.rows.findIndex(w => q.d >= w.t && q.d < addDays(w.t, 7))), w = P.rows[i], ph = phaseOf(P, i), iso = isoDay(q.d), alt = K && K.alt[iso], toRace = P.on ? daysBetween(q.d, P.race) : 99, tight = prev && daysBetween(prev.d, q.d) <= 1 && prev.h, nx = N.list[ix + 1], calm = q.off >= 10 || (raced && daysBetween(raced.date, q.d) <= (raced.dist > 30000 ? 21 : 10) && raced.date < q.d);
+    const top = Math.max(1, P.rows.length - 2), light = !!w.tag && w.tag !== 'course', sc = Math.max(.35, Math.min(1, (.5 + .5 * (P.on ? i / top : i % 12 / 11)) * Math.max(.7, Math.min(1, X.vol / 30)) * (light ? .75 : 1) * X.adapt.k)), wkN = nQ[i] = (nQ[i] || 0) + (q.k === 'quality' ? 1 : 0);
+    let t = alt || (q.k === 'quality' && !calm && toRace >= 3 ? wkN > 1 && X.vol < 30 ? 'sprint' : typeAt(P, i, X.nov, wkN > 1) : q.role === 'long' ? 'long' : tight && q.role !== 'quality' ? 'rec' : 'ef'), o;
+    if (CHARD.indexOf(t) >= 0) {
+      let j = 0; for (let k = 0; k < i; k++) if (typeAt(P, k, X.nov) === t) j++; o = buildHard(t, X, sc, j, Math.max(5.5, 1.1 * w.long), P); o.why = (light && t !== 'rap' ? [`Semaine allégée : moins de répétitions.`] : []).concat(X.adapt.why && !alt && !out.some(z => z.hard) ? [X.adapt.why] : [], o.why); o.hard = 1;
+    } else {
+      let x = q.role === 'quality' ? Math.min(q.x, P.eKm(w)) : q.x, ex = null; const pE = F.pace(q.pace), hr = X.Z ? `, sous ${X.Z.easy} bpm` : ''; if (t === 'rec') x = Math.max(3, x * .75);
+      x = kmR(Math.max(2, x)); const mn = Math.max(10, Math.round(x * q.pace / 300) * 5), c = distClass(P.G.dist), why = q.role === 'quality' ? [calm ? (q.off >= 10 ? 'Reprise après une coupure : on commence par du facile.' : 'Vous sortez d’une course : pas de séance rapide pour l’instant.') : toRace < 3 ? 'Course toute proche : plus de séance rapide.' : 'Séance rapide remplacée par du facile.'] : q.why.slice();
+      if (t === 'long' && !alt && !X.nov && !light && !tight && x >= 8 && !calm) {
+        if (ph === 'spec' && c >= 10 && i % 2 && X.rp) { t = 'longA'; const b = c === 42 ? Math.round(15 + 15 * sc) : Math.round(7 + 6 * sc); ex = ['Au milieu', `<b>2 × ${b} min</b> ${X.vt || X.rp.own ? 'entre ' + paces(X.rp.p - 5, X.rp.p + 8).replace(' à ', ' et ') : 'à l’allure de votre course'}, avec 5 min faciles entre les deux`]; }
+        else if (ph === 'dev' && i % 2 === 0) { t = 'longP'; ex = ['Pour finir', `les <b>10 dernières minutes</b> un peu plus vite${X.vt ? `, entre ${paces(360000 / (X.v * 80), 360000 / (X.v * 76)).replace(' à ', ' et ')}` : ''}`]; }
+      }
+      if (t === 'ef' && !alt && !calm && !X.nov && !light && q.role === 'easy' && !strideWk.has(i) && (ph !== 'taper') && !(nx && nx.k === 'quality' && daysBetween(q.d, nx.d) <= 1) && toRace > 1) { strideWk.add(i); ex = i % 2 || toRace < 7 ? ['Pour finir', `<b>${toRace < 7 ? 3 : 5} lignes droites de 15 s</b>, vives et relâchées, avec 1 min de marche entre chaque`] : ['Pour finir', '<b>6 sprints de 10 s en côte</b>, avec 1 min 30 de marche entre chaque']; why.push('Un peu de vitesse en fin de footing réveille la foulée sans fatiguer.'); }
+      const nm = ex && t === 'ef' ? `Endurance + ${/sprints/.test(ex[1]) ? '6 sprints courts' : 'lignes droites'}` : t === 'longA' ? 'Sortie longue avec allure course' : CT[t][0];
+      o = { t, n: `${nm} : ${km1(x)} km`, km: x, min: mn, steps: [[ex ? 'Footing' : 'Allure', `vers <b>${pE}</b>${hr}${t === 'rec' ? ', ou plus lent' : ''}`]].concat(ex ? [ex] : []), why, plan: '' };
+    }
+    Object.assign(o, { d: q.d, iso, k: q.k, alt, i, ph, title: CT[o.t][0], goal: CT[o.t][2], txt: q.txt }); out.push(o); prev = { d: q.d, h: o.hard || /^long/.test(o.t) };
+  });
+  return { P, list: out, X, hasQ, off: N.list[0].off };
+}
+/* garde la trace de ce qui est prévu, pour le comparer ensuite à ce qui a été couru */
+function coachKeep(G) { const K = state.coach, was = JSON.stringify(K); G.list.forEach(o => { K.log[o.iso] = { t: o.t, n: o.n, km: Math.round(o.km * 10) / 10, r: o.r && Object.assign({}, o.r, { lo: r1(o.r.lo), hi: r1(o.r.hi) }) }; }); const lim = isoDay(addDays(Date.now(), -200)); [K.log, K.alt].forEach(m => Object.keys(m).forEach(k => { if (k < lim) delete m[k]; })); if (JSON.stringify(K) !== was) save(); }
+function coachWeek(n) { // semaine proposée, sur les jours laissés libres
+  const T = { 2: [[1, 'quality'], [5, 'long']], 3: [[1, 'quality'], [3, 'easy'], [6, 'long']], 4: [[1, 'quality'], [3, 'easy'], [5, 'easy'], [6, 'long']], 5: [[1, 'quality'], [2, 'easy'], [4, 'quality'], [5, 'easy'], [6, 'long']], 6: [[0, 'easy'], [1, 'quality'], [2, 'easy'], [4, 'quality'], [5, 'easy'], [6, 'long']] }[n], keep = state.week ? state.week.slots.filter(s => WRUN.indexOf(s.k) < 0) : [], used = new Set(T.map(q => q[0])), free = [0, 1, 2, 3, 4, 5, 6].filter(d => !used.has(d));
+  const moved = []; keep.forEach(s => { if (used.has(s.d)) { const d = free.find(x => !keep.some(k => k !== s && k.d === x) && !moved.some(k => k.d === x)); if (d == null) return; moved.push(Object.assign({}, s, { d })); } else moved.push(s); });
+  return T.map(([d, k]) => ({ d, k, txt: '' })).concat(moved).sort((a, b) => a.d - b.d);
+}
+const ctag = (o) => `<span class="co-t co-${CT[o.t][1]}">${{ g: 'Facile', l: 'Long', q: 'Rapide', s: 'Vitesse' }[CT[o.t][1]]}</span>`;
+const csteps = (o) => `<dl class="co-s">${o.steps.map(q => `<div><dt>${q[0]}</dt><dd>${q[1]}</dd></div>`).join('')}</dl>`;
+function coachSection(compact) {
+  const now = Date.now(), sec = section('Mon coach', ''); sec.classList.add('wk', 'nx', 'co');
+  if (!runSlots().length) {
+    sec.insertAdjacentHTML('beforeend', `<p>Combien de fois par semaine voulez-vous courir ? Le coach répartit les séances ; vous pourrez changer les jours dans « Ma semaine ».</p><p class="nx-a">${[2, 3, 4, 5, 6].map(n => `<button type="button" class="btn" data-c="${n}">${n} fois</button>`).join('')}<button type="button" class="btn ghost" data-k="off">Arrêter le coach</button></p>`);
+    $$('[data-c]', sec).forEach(b => b.addEventListener('click', () => { state.week = { slots: coachWeek(+b.dataset.c), since: (state.week && state.week.since) || isoDay(C.weekStartMs(now)), done: (state.week && state.week.done) || {} }; save(); keepScroll(render); }));
+  } else {
+    const G = coachList(now), P = G.P, o = G.list[0]; if (!o) { sec.insertAdjacentHTML('beforeend', '<p>Il faut au moins trois courses dans les quatre derniers mois. Si vous débutez, commencez par deux ou trois sorties faciles par semaine, en alternant course et marche.</p>'); return sec; }
+    coachKeep(G); const last = P.L[P.L.length - 1], late = daysBetween(last.date, now), ci = Math.max(0, P.rows.findIndex(w => now >= w.t && now < addDays(w.t, 7))), ph = phaseOf(P, ci), S = runSlots(), hardD = S.filter(s => s.k !== 'easy').map(s => s.d), stuck = hardD.some(d => hardD.indexOf((d + 1) % 7) >= 0), freq = P.L.filter(a => a.date > now - 6 * WEEK).length / 6;
+    sec.insertAdjacentHTML('beforeend', `${compact ? '' : `<p class="co-p"><b>Phase « ${PHN[ph][0]} »</b> : ${PHN[ph][1]}.${P.on ? ` Semaine ${ci + 1} sur ${P.rows.length}.` : ' Sans date de course, le coach enchaîne des cycles de 12 semaines.'}</p>`}
+      <div class="co-c"><div class="co-h"><div><span class="nx-d">${dayName(o.d, now)}</span><b>${esc(o.n)}</b><span>${dec(o.km, 1)} km au total, environ ${hmin(o.min)}</span></div>${ctag(o)}</div><p class="co-g">${o.goal}</p>${csteps(o)}${o.why.length ? `<ul class="facts">${o.why.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}
+      <p class="nx-a">${o.k === 'quality' || o.hard ? '<button type="button" class="btn sm" data-k="alt">Autre séance</button>' : ''}${o.t === 'ef' && o.alt ? '' : '<button type="button" class="btn sm" data-k="easy">Plutôt facile</button>'}${o.alt ? '<button type="button" class="btn sm" data-k="back">Revenir au conseil</button>' : ''}<button type="button" class="btn sm" data-k="copy">Copier la séance</button><button type="button" class="btn sm" data-k="find">Trouver un trajet</button>${compact ? '<button type="button" class="btn sm" data-k="goal">Voir le programme</button>' : ''}</p></div>
+      ${late > 9 ? `<p class="g-note">Dernière course importée : ${F.date(last.date)}. Si vous avez couru depuis, importez-la d’abord : le programme changera.</p>` : ''}`);
+    if (!compact) {
+      const D = coachDone(now, 6).slice(0, 5), up = P.rows.map((w, i) => ({ w, i })).filter(q => q.i >= ci), g = late > 9 ? null : curveGap(P, now);
+      sec.insertAdjacentHTML('beforeend', `${stuck ? '<p class="g-note">Votre semaine place deux séances exigeantes deux jours de suite. Laissez si possible un jour facile ou de repos entre les deux, dans « Ma semaine ».</p>' : ''}${S.length > freq + 1.6 ? `<p class="g-note">Votre semaine prévoit ${S.length} sorties, alors que vous couriez environ ${dec(freq, 1)} fois par semaine ces six dernières semaines. Ajoutez plutôt une sortie à la fois, puis attendez trois ou quatre semaines.</p>` : ''}${!G.hasQ && S.length > 1 ? '<p class="chart-hint">Votre semaine ne contient pas de « Séance de qualité » : le coach ne propose donc pas de fractionné. Ajoutez-en une dans « Ma semaine » pour en avoir.</p>' : ''}
+        ${G.list.length > 1 ? `<h4>Ensuite</h4>${G.list.slice(1, 6).map(q => `<details class="co-n"><summary><span class="nx-d">${new Date(q.d).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })}</span><b>${esc(q.n)}</b><span class="muted">${hmin(q.min)}</span>${ctag(q)}</summary><p class="co-g">${q.goal}</p>${csteps(q)}</details>`).join('')}` : ''}
+        ${D.length ? `<h4>Prévu et couru</h4><ul class="co-d">${D.map(q => `<li class="${q.r.c === 'ok' ? 'ok' : ''}"><button type="button" class="wk-a" data-open="${+q.a.id}">${F.date(q.a.date)}</button><span><b>${esc(q.p.n)}</b><br>${esc(q.r.x[0].toUpperCase() + q.r.x.slice(1))}.</span></li>`).join('')}</ul>` : ''}
+        <details class="nx-w"><summary>Tout le programme, semaine par semaine</summary><div class="tbl-wrap"><table class="tbl compact static"><thead><tr><th>Semaine du</th><th>Phase</th><th>Séance rapide</th><th class="num">Sortie longue</th><th class="num">Total</th></tr></thead><tbody>${up.map(({ w, i }) => `<tr><td>${F.date(w.t)}</td><td>${PHN[phaseOf(P, i)][0]}${w.tag === 'semaine allégée' ? '<br><span class="muted">allégée</span>' : ''}</td><td>${G.hasQ ? CT[typeAt(P, i, G.X.nov)][0].replace(/ \(.*/, '') : '—'}</td><td class="num strong">${w.tag === 'course' ? 'Course' : km1(kmR(w.long)) + ' km'}</td><td class="num">${w.vol ? Math.round(w.vol) + ' km' : '—'}</td></tr>`).join('')}</tbody></table></div><p class="chart-hint">Le détail se calcule au plus 14 jours à l’avance, d’après ce que vous aurez vraiment couru.</p><p><button type="button" class="btn sm" data-k="reset">Refaire le programme à partir d’aujourd’hui</button></p></details>
+        ${g ? `<p class="chart-hint">Ces dernières semaines : ${dec(g.g, 1)} km au plus long, pour ${dec(g.e, 1)} attendus. ${g.r >= .92 ? 'Vous êtes dans les temps.' : 'Un peu en retard, sans gravité : le coach repart de ce que vous avez couru, sans rattraper.'}</p>` : ''}
+        <p class="chart-hint">Allures calculées avec ${G.X.vt ? `une VMA de ${dec(G.X.v, 1)} km/h${G.X.vt.auto ? ', estimée d’après vos sorties' : ''}` : 'vos footings récents, faute de VMA'}. Ce sont des repères généraux, pas un avis médical. Douleur, fièvre, malaise : on s’arrête et on consulte. Si vous suivez déjà un autre programme, n’ajoutez pas les deux.</p><p><button type="button" class="btn sm ghost" data-k="off">Arrêter le coach</button></p>`);
+      $$('[data-open]', sec).forEach(b => b.addEventListener('click', () => openSession(+b.dataset.open)));
+    }
+    const on = (k, f) => { const b = $(`[data-k=${k}]`, sec); if (b) b.addEventListener('click', f); }, redo = () => { save(); keepScroll(render); };
+    on('alt', () => { const l = ['vc', 'vl', 'thr', 'hill', 'sprint', 'fart', 'test'].concat(P.on ? ['race'] : []).filter(t => !G.X.nov || ['fart', 'hill', 'sprint', 'thr'].indexOf(t) >= 0); state.coach.alt[o.iso] = l[(l.indexOf(o.t) + 1) % l.length]; redo(); });
+    on('easy', () => { state.coach.alt[o.iso] = 'ef'; redo(); }); on('back', () => { delete state.coach.alt[o.iso]; redo(); });
+    on('copy', () => { const tx = `${o.n}\n${o.steps.map(q => q[0] + ' : ' + q[1].replace(/<[^>]+>/g, '')).join('\n')}${o.plan ? '\nStructure : ' + o.plan : ''}`; (navigator.clipboard ? navigator.clipboard.writeText(tx) : Promise.reject()).then(() => toast('Séance copiée.')).catch(() => { const a = document.createElement('textarea'); a.value = tx; document.body.appendChild(a); a.select(); let k = false; try { k = document.execCommand('copy'); } catch (e) { /* refusé */ } a.remove(); toast(k ? 'Séance copiée.' : 'Copie refusée par le navigateur.'); }); });
+    on('find', () => { nf.km = kmR(o.km); nv.make = true; Object.assign(nv, { st: 'gen', min: null, max: null, q: '', sp: 'all', zone: false, sel: null }); nf.msg = ''; state.view = 'map'; render(); window.scrollTo(0, 0); });
+    on('goal', () => { state.view = 'goal'; render(); window.scrollTo(0, 0); }); on('reset', () => { state.curve = null; keepScroll(render); toast('Le programme repart de votre niveau actuel.'); });
+  }
+  const x = $('[data-k=off]', sec); if (x) x.addEventListener('click', () => { state.coach.on = 0; save(); keepScroll(render); toast('Coach arrêté. Vos séances et votre semaine type sont gardées.'); });
+  return sec;
+}
+function coachOffer() {
+  const sec = section('Mon coach', ''); sec.classList.add('wk', 'nx', 'co');
+  sec.insertAdjacentHTML('beforeend', '<p>Le coach propose le contenu de chaque séance : endurance fondamentale, sortie longue, sortie courte de récupération, fractionné, seuil, côtes, sprints et allure de course. Il s’appuie sur votre VMA, votre objectif et vos sorties, puis s’ajuste à ce que vous courez. Inutile si vous suivez déjà un autre programme.</p><p><button type="button" class="btn primary" data-k="on">Activer le coach</button></p>');
+  $('[data-k=on]', sec).addEventListener('click', () => { state.coach = Object.assign({ log: {}, alt: {} }, state.coach, { on: 1 }); save(); keepScroll(render); }); return sec;
+}
+
 /* ---------- page d'une séance ---------- */
 const STEP = { warm: 'Échauffement', fast: 'Rapide', rec: 'Récupération', cool: 'Retour au calme', run: 'Course' };
 const sess = { x: 'time', win: 20, zoom: null, id: null, off: {}, meas: null, pick: false };
@@ -6445,7 +6650,7 @@ function drawSession(body, a, S, steps, planErr) {
   }
   const plans = Array.from(new Set(state.acts.map(x => x.plan).filter(Boolean)));
   ss.insertAdjacentHTML('beforeend', `<form class="plan"><label class="p-txt"><span>Structure prévue par votre programme</span><input id="p-txt" list="p-list" value="${esc(a.plan || '')}" placeholder="25min, 8x(200m vite, 1min lent), 5min"></label><datalist id="p-list">${plans.map(p => `<option value="${esc(p)}">`).join('')}</datalist>
-    <label class="p-off"><span>Départ après (s)</span><input id="p-off" type="number" min="0" value="${a.planOff || 0}"></label>
+    <label class="p-off"><span>Départ après (s)</span><input id="p-off" type="number" min="0" value="${+a.planOff || 0}"></label>
     <button class="btn primary" type="submit">Appliquer</button><button class="btn" type="button" id="p-auto">Détection automatique</button>${steps && !a.plan ? '<button class="btn" type="button" id="p-no">' + (steps.filter(x => x.type === 'fast').length === 1 ? 'Ne pas découper cette séance' : 'Ce n’est pas un fractionné') + '</button>' : ''}</form>
     <p class="chart-hint p-msg">${planErr ? '<b class="trend-down">Structure non comprise.</b> Exemple : 25min, 8x(200m vite, 1min lent), 5min' : 'Unités : min, s, m, km. Les structures déjà saisies sont proposées à nouveau.'}</p>`);
   const commit = () => { a.m = null; C.classify(state.acts); save(); render(); };
@@ -7094,7 +7299,7 @@ function renderGoal(root) {
     <label id="g-free"${freeD ? '' : ' hidden'}><span>Distance (km)</span><input type="number" id="g-km" min="1" max="100" step="any" value="${freeD ? +(G.dist / 1000).toFixed(3) : ''}" placeholder="15"></label>
     <div class="ed-dur"><span>Temps visé (facultatif)</span><div><input type="number" id="g-h" min="0" max="30" aria-label="heures" value="${G.time ? Math.floor(G.time / 3600) : ''}"> h <input type="number" id="g-m" min="0" max="59" aria-label="minutes" value="${G.time ? String(Math.floor(G.time % 3600 / 60)).padStart(2, '0') : ''}"> min</div></div><button class="btn primary" type="submit">Enregistrer</button></form>${G.draft ? '<p class="chart-hint">Pas de course prévue ? Laissez vide : les repères ci-dessous valent pour la distance choisie dès que vous enregistrez une date.</p>' : ''}`);
   root.appendChild(set);
-  if (runs.length) root.appendChild(nextSection(false));
+  if (runs.length) { if (coachOn()) root.appendChild(coachSection(false)); else { root.appendChild(nextSection(false)); root.appendChild(coachOffer()); } }
   root.appendChild(weekSection(false));
   $('#g-dist', set).addEventListener('change', e => { const on = e.target.value === 'x', k = $('#g-km', set); $('#g-free', set).hidden = !on; k.required = on; if (on) k.focus(); });
   $('#g-km', set).required = freeD;
@@ -7162,7 +7367,7 @@ function openEdit(id) {
   // options dynamiques : kinds + labels existants
   const others = new Set(state.acts.filter(x => x.type !== 'run').map(x => x.typeLabel));
   const optGroups = `<optgroup label="Footing">${['easy', 'long', 'interval', 'race'].map(k => `<option value="${k}" ${a.type === 'run' && a.kind === k ? 'selected' : ''}>${kindLabel(k)}</option>`).join('')}</optgroup>` +
-    (others.size ? `<optgroup label="Autres">${Array.from(others).map(o => `<option value="other:${o}" ${a.type !== 'run' && a.typeLabel === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</optgroup>` : '') +
+    (others.size ? `<optgroup label="Autres">${Array.from(others).map(o => `<option value="other:${esc(o)}" ${a.type !== 'run' && a.typeLabel === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</optgroup>` : '') +
     `<optgroup label="Nouveau type"><option value="other:Autre">Autre</option><option value="other:Vélo">Vélo</option><option value="other:Marche">Marche</option><option value="other:Randonnée">Randonnée</option></optgroup>`;
   $('#ed-type').innerHTML = optGroups;
   $('#ed-type').value = a.type === 'run' ? (a.kind || 'easy') : 'other:' + (a.typeLabel || 'Autre');
@@ -7301,6 +7506,7 @@ function renderHelp(root) {
     <h3>La page d'une séance</h3>
     <p>Cliquez sur une séance pour voir ses courbes (allure, fréquence cardiaque, altitude, cadence), son trajet et ses temps au kilomètre. Quand vous survolez une courbe, le point rouge avance sur la carte ; survoler le trajet déplace aussi le curseur des courbes. Sous les courbes, choisissez l'axe du bas : temps, kilomètres ou heure. Pour mesurer entre deux points, glissez sur une courbe (ou bouton <b>Mesurer</b>, puis choisissez deux points sur une courbe ou sur la carte). Les points <b>A</b> et <b>B</b> et le point rouge se déplacent en les faisant glisser, sur la carte comme sur les courbes ; le bouton <b>Zoomer</b> agrandit cette portion et <b>Dézoomer</b> revient à la séance entière. Vous obtenez la durée, la distance, l'allure, la fréquence cardiaque et le dénivelé de cette portion. L'échauffement, la partie principale (fractionné, longues répétitions ou bloc à allure cible) et le retour au calme sont repérés automatiquement : d'abord grâce aux étapes inscrites dans le fichier par la montre ou l'application, sinon d'après les changements d'allure. Une séance ainsi découpée est classée en « Fractionné » ; si la détection se trompe, décrivez la séance, par exemple <code>25min, 8x(200m vite, 1min lent), 5min</code>. Le crayon ✎ sert à modifier.</p>
     <h3>Objectif, records, dérive et segments</h3>
+    <p><b>Mon coach :</b> dans l'onglet Objectif, « Activer le coach » ajoute le contenu de chaque séance : endurance fondamentale, sortie courte de récupération, sortie longue, fractionné court ou long, seuil, côtes, sprints, allure de course. Les jours viennent de « Ma semaine » : une « Séance de qualité » devient une séance rapide, dont le type change chaque semaine. Le programme passe par quatre phases (base, progression, spécifique, affûtage), avec une semaine allégée de temps en temps. Les allures se déduisent de votre VMA. Après chaque import, le coach compare ce qui était prévu à ce que vous avez couru, et allège la séance rapide suivante si la dernière a été trop dure, trop lente ou écourtée : notez votre ressenti en bas de la page d'une séance. « Autre séance » et « Plutôt facile » changent la prochaine. Ce sont des repères généraux, pas un avis médical.</p>
     <p><b>Mon prochain footing :</b> la page calcule une courbe entre votre niveau actuel et votre course, puis en tire une distance et une durée. Elle ne dépasse pas de plus de 10 % votre plus longue sortie des 30 derniers jours, raccourcit après une coupure ou un footing ressenti comme dur, et tient compte de votre semaine type. C'est un repère : votre programme, votre ressenti et l'avis d'un médecin en cas de douleur passent avant.</p>
     <p><b>Ma semaine :</b> dans l'onglet Objectif, indiquez vos séances habituelles. Une séance est cochée d'après le jour, puis d'après son type si vous l'avez déplacée. Le renforcement se coche à la main s'il n'est pas dans vos imports.</p>
     <p><b>Zones cardiaques :</b> dans Analyses, rubrique Effort, saisissez votre FC maximale et, si vous le voulez, vos propres seuils. Sans réglage, la page prend une valeur atteinte dans plusieurs séances. Les zones demandent une courbe de FC.</p>
@@ -7375,7 +7581,7 @@ function render() {
 
 async function exportJson() {
   const tracks = await TR.all();
-  const blob = new Blob([JSON.stringify({ app: 'suivi-footing', version: 3, at: Date.now(), check: checkOf(state.acts, tracks), acts: state.acts, goal: state.goal, segs: state.segs, vma: state.vma, okr: state.okr, plans: state.plans, week: state.week, hr: state.hr, curve: state.curve, tracks })], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ app: 'suivi-footing', version: 3, at: Date.now(), check: checkOf(state.acts, tracks), acts: state.acts, goal: state.goal, segs: state.segs, vma: state.vma, okr: state.okr, plans: state.plans, week: state.week, hr: state.hr, curve: state.curve, coach: state.coach, tracks })], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `suivi-footing-sauvegarde-${isoDay(Date.now())}.json`;
@@ -7401,9 +7607,10 @@ function importJsonFile(file) {
       if (!state.week) state.week = weekOk(obj.week);
       if (!state.hr) state.hr = hrOk(obj.hr);
       if (!state.curve) state.curve = curveOk(obj.curve);
+      if (!state.coach) state.coach = coachOk(obj.coach);
       (obj.vma || []).forEach(t => { if (t && /^\d{4}-\d\d-\d\d$/.test(t.date) && +t.v > 0 && !state.vma.some(x => x.date === t.date)) state.vma.push({ date: t.date, v: +t.v }); });
-      (obj.segs || []).forEach(g => { if (g && Array.isArray(g.pts) && !state.segs.some(x => x.id === g.id)) state.segs.push(g); });
-      (obj.plans || []).forEach(p => { if (p && /^p\w+$/.test(p.uid) && +p.dist > 0 && typeof p.name === 'string' && !state.plans.some(x => x.uid === p.uid)) { if (p.gen) p.gen = genOk(p.gen); if (p.rd) p.rd = rdOk(p.rd); if (p.base) p.base = { k: String(p.base.k || '').slice(0, 60), n: String(p.base.n || '').slice(0, 80), s: +p.base.s || 0, v: String(p.base.v || '').slice(0, 120) }; state.plans.push(p); } });
+      (obj.segs || []).map(segOk).forEach(g => { if (g && !state.segs.some(x => x.id === g.id)) state.segs.push(g); });
+      (obj.plans || []).forEach(p => { if (p && /^p\w+$/.test(p.uid) && +p.dist > 0 && typeof p.name === 'string' && !state.plans.some(x => x.uid === p.uid)) { if (p.gen) p.gen = genOk(p.gen); if (p.rd) p.rd = rdOk(p.rd); if (p.base) p.base = { k: String(p.base.k || '').slice(0, 60), n: String(p.base.n || '').slice(0, 80), s: +p.base.s || 0, v: String(p.base.v || '').slice(0, 120) }; const gen = p.gen, base = p.base, rd = p.rd; p = planOk(p); if (gen) p.gen = gen; if (base) p.base = base; if (rd) p.rd = rd; state.plans.push(p); } });
       { const K = new Set(state.okr.map(String)); state.okr = state.okr.concat(okrOk(obj.okr).filter(q => !K.has(String(q)))); }
       lineCache.clear();
       const used = new Set(state.acts.concat(state.plans).map(a => a.uid)); state.acts.forEach(a => (a.join || []).forEach(u => used.add(u)));
@@ -7501,7 +7708,7 @@ function init() {
     if (!state.acts.length && !state.plans.length) { toast('Rien à effacer.'); return; }
     if (confirm('Effacer TOUTES les séances et tous les parcours à faire enregistrés dans le navigateur ? (Pensez à exporter une sauvegarde avant.)')) {
       localStorage.removeItem(LS_KEY);
-      TR.clear(); state.detail = null; state.goal = null; state.segs = []; state.vma = []; state.okr = []; state.ask = []; state.undo = null; state.plans = []; state.week = null; state.hr = null; state.curve = null; weekEdit = false; try { localStorage.removeItem(BK); } catch (e) { /* stockage refusé */ } lineCache.clear();
+      TR.clear(); state.detail = null; state.goal = null; state.segs = []; state.vma = []; state.okr = []; state.ask = []; state.undo = null; state.plans = []; state.week = null; state.hr = null; state.curve = null; state.coach = null; weekEdit = false; try { localStorage.removeItem(BK); } catch (e) { /* stockage refusé */ } lineCache.clear();
       state.acts = [];
       updateFilterOptions();
       render();
@@ -7539,7 +7746,7 @@ window.addEventListener('resize', () => {
   _rzT = setTimeout(() => { if ((state.view === 'dashboard' || state.view === 'analysis' || state.view === 'goal' || state.detail || state.compare) && (window.innerWidth !== _lastW || (state.detail && window.innerWidth >= 1000 && Math.abs(window.innerHeight - _lastH) > 40))) { _lastW = window.innerWidth; _lastH = window.innerHeight; render(); } }, 200);
 });
 
-window.SFUi = { TR, sidesOf, relate, openActSides, state, render, init, save, nextRuns, nf, nv, ownVariants, ownIdeas, netOf, passMax, untangle, wholeOf, eleOf, seenFrom, startsOf, startOf, endOf, oneWays, keepOwn, navEntries, roadOk, handOk, oftenOk, liveRd, bigSegs, loadBig, homeOf, stretch, repeatShare, footRoute, roadLine, roadRisk, calm, rdOf, distTo, profileOf, peakFor, estimate, curvePlan, polyDecode, trimSpurs, lineLen, vmaFromHr, vmaFromPerf, vmaCheck };
+window.SFUi = { TR, coachList, coachCtx, coachDone, coachReview, coachOk, buildHard, typeAt, phaseOf, curvePlan, racePace, coachWeek, parsePlan: C.parsePlan, sidesOf, relate, openActSides, state, render, init, save, nextRuns, nf, nv, ownVariants, ownIdeas, netOf, passMax, untangle, wholeOf, eleOf, seenFrom, startsOf, startOf, endOf, oneWays, keepOwn, navEntries, roadOk, handOk, oftenOk, liveRd, bigSegs, loadBig, homeOf, stretch, repeatShare, footRoute, roadLine, roadRisk, calm, rdOf, distTo, profileOf, peakFor, estimate, curvePlan, polyDecode, trimSpurs, lineLen, vmaFromHr, vmaFromPerf, vmaCheck };
 })();
 
 </script>
