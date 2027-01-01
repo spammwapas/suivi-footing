@@ -16,7 +16,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Suivi Footing v43 — mes analyses de course à pied</title>
+<title>Suivi Footing v44 — mes analyses de course à pied</title>
 <meta name="description" content="Tableau de bord personnel pour analyser ses footings : import Strava, Garmin, Mi Fitness, fichiers FIT, TCX et GPX, graphiques, records, fusion automatique des doublons. 100 % local.">
 <style>
 :root {
@@ -446,7 +446,7 @@ tr[data-go] { cursor: pointer; }
 .nm-l.rd { stroke: #a8001c; stroke-width: 8; }
 .nm-rk { fill: none; stroke-linecap: round; stroke-width: 6; opacity: .75; } .nm-rk.no { stroke: #a8001c; } .nm-rk.of { stroke: #0a7a2f; stroke-dasharray: 1 9; } .nm-rk.ok { stroke: #0a7a2f; stroke-width: 9; }
 .nm-rk.all { opacity: 1; } .map.brush .nm-l, .map.brush .nm-case, .map.brush .nm-s { opacity: .18; } .map.brush .nm-leg { display: none; }
-.map-br { flex-wrap: wrap; right: 60px; } .map-br [role=status] { flex: 1 1 100%; } .map-br .segm button { min-height: 40px; padding: 7px 12px; } .nv-grid > .map-en { position: static; order: -1; width: auto; max-width: none; box-shadow: none; border: 1px solid var(--line); } .map-pv { flex-wrap: wrap; } .map-pv [role=status] { flex: 1 1 100%; }
+.map-br { flex-wrap: wrap; right: 60px; } .map-br [role=status] { flex: 1 1 100%; } .map-br .segm button { min-height: 40px; padding: 7px 12px; } .nv-grid > .map-en, .nv-grid > .map-pv { position: static; order: -1; width: auto; max-width: none; box-shadow: none; border: 1px solid var(--line); } .map-pv { flex-wrap: wrap; } .map-pv [role=status] { flex: 1 1 100%; }
 .nv-md { display: flex; width: fit-content; margin-bottom: 12px; } .nv-md button { min-height: 44px; padding: 8px 20px; font-size: 15px; font-weight: 600; }
 .nv.make .nv-bar, .nv:not(.make) #nv-find, .nv.make .nv-f summary { display: none; } .nv.make .nv-f { padding-top: 14px; }
 .nv.make .nv-side { overflow-y: auto; } .nv.make #nv-l { overflow: visible; flex: none; } .nv.make #nv-txt, .nv.make .nv-z { display: none; } .nv-side .nv-f { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; margin: 0; } .nv-side .nv-f form > label:first-child { flex: 0 0 110px; } .nv-side .nv-f form > label:nth-child(2) { flex: 1 1 170px; } .nv-side .nv-f form > label:nth-child(n+4) { flex: 1 1 145px; min-width: 0; } .nv-side .nf-v { flex: 1 1 100%; }
@@ -937,6 +937,8 @@ svg [data-id], svg [data-ids] { cursor: pointer; }
 @media (max-width: 640px) { .s-sort button { min-width: 44px; } .s-sort button span { display: none; } .s-list .only-c { margin-left: 6px; } .s-list .only-c .src { padding-left: 4px; padding-right: 4px; margin-right: 2px; } }
 @media (max-width: 350px) { .s-list .only-c { display: block; margin: 4px 0 0; } }
 @media (min-width: 641px) and (max-width: 999px) { .s-list .tbl.sessions tr[data-id] { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.map-pick .btn.on { background: #e6ebf1; border-color: #1d2733; } @media (max-width: 420px) { .nv-grid > .map-pv { gap: 8px 6px; } .nv-grid > .map-pv .btn { padding-left: 9px; padding-right: 9px; } } .pv-e { flex: 1 1 100%; min-width: 0; font-weight: 400; } .pv-e[hidden] { display: none; } .pv-e p { margin: 0 0 6px; font-size: 13.5px; } .pv-e .pf { margin: 0; } .pv-e .pv-u { font-size: 14.5px; }
+.map > .map-pv, .map > .map-en { max-width: 440px; max-height: calc(100% - 76px); overflow-y: auto; }
 </style>
 </head>
 <body>
@@ -992,7 +994,7 @@ svg [data-id], svg [data-ids] { cursor: pointer; }
 <main id="content" class="content"></main>
 
 <footer class="foot">
-  <p><b>Version 43</b> · Données stockées uniquement dans ce navigateur. Aucune connexion Internet requise, sauf pour les fonds de carte, le relief et la recherche de trajets (IGN) et la récupération des tracés Mi Fitness. Sauvegarde régulière conseillée (bouton <b>Sauvegarde</b>).</p>
+  <p><b>Version 44</b> · Données stockées uniquement dans ce navigateur. Aucune connexion Internet requise, sauf pour les fonds de carte, le relief et la recherche de trajets (IGN) et la récupération des tracés Mi Fitness. Sauvegarde régulière conseillée (bouton <b>Sauvegarde</b>).</p>
   <p>Logiciel libre, fourni sans garantie, sous licence <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3</a>. Cartes, routes et altitudes : © IGN – Géoplateforme.</p>
 </footer>
 
@@ -1022,7 +1024,7 @@ svg [data-id], svg [data-ids] { cursor: pointer; }
 
 <div class="toast-slot"></div>
 <script>
-/* Suivi Footing — version 43 (01/01/2027) */
+/* Suivi Footing — version 44 (01/01/2027) */
 /* Suivi Footing — noyau partagé Node / navigateur.
    Aucune dépendance externe. Tout se passe en local. */
 (function (g) {
@@ -3488,13 +3490,13 @@ function navMap(R, o) {
     r.X = r.LO.map(v => (v + 180) / 360); r.Y = r.LA.map(v => { const s = Math.sin(v * Math.PI / 180); return .5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); });
     r.box = [Math.min(...r.X), Math.max(...r.X), Math.min(...r.Y), Math.max(...r.Y)];
   }
-  let layer = o.layer, W = 0, H = 0, cx = .5, cy = .5, z = 12, live = new Map(), ko = 0, okN = 0, raf = 0, shown = R.slice(), sel = null, hov = null, tmp = null;
+  let layer = o.layer, W = 0, H = 0, cx = .5, cy = .5, z = 12, live = new Map(), ko = 0, okN = 0, raf = 0, shown = R.slice(), sel = null, hov = null, tmp = null, padL = 0;
   const size = () => 256 * Math.pow(2, z), px = (r, i) => [(r.X[i] - cx) * size() + W / 2, (r.Y[i] - cy) * size() + H / 2];
   const fit = (L) => {
     if (!L.length || !W) return;
     const x0 = Math.min(...L.map(r => r.box[0])), x1 = Math.max(...L.map(r => r.box[1])), y0 = Math.min(...L.map(r => r.box[2])), y1 = Math.max(...L.map(r => r.box[3]));
-    cx = (x0 + x1) / 2; cy = (y0 + y1) / 2;
-    z = Math.max(ZMIN, Math.min(16, Math.floor(Math.log2(Math.min((W - 80) / Math.max(1e-9, x1 - x0), (H - 80) / Math.max(1e-9, y1 - y0)) / 256))));
+    z = Math.max(ZMIN, Math.min(16, Math.floor(Math.log2(Math.min((W - padL - 80) / Math.max(1e-9, x1 - x0), (H - 80) / Math.max(1e-9, y1 - y0)) / 256))));
+    cx = (x0 + x1) / 2 - padL / 2 / size(); cy = (y0 + y1) / 2;
     ask();
   };
   const inView = (r) => { const w = W / 2 / size(), h = H / 2 / size(); return r.box[1] > cx - w && r.box[0] < cx + w && r.box[3] > cy - h && r.box[2] < cy + h; };
@@ -3621,6 +3623,7 @@ function navMap(R, o) {
     r.X = r.LO.map(v => (v + 180) / 360); r.Y = r.LA.map(v => { const s = Math.sin(v * Math.PI / 180); return .5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); });
     r.box = [Math.min(...r.X), Math.max(...r.X), Math.min(...r.Y), Math.max(...r.Y)]; fit([r]);
   };
+  root._pad = (v) => { v = W - v > 320 ? v : 0; if (v === padL) return; padL = v; if (tmp) fit([tmp]); }; // place prise à gauche par un panneau
   root._pins = (l) => { pins = l; ask(); };
   root._at = (p) => { at = p; ask(); };
   root._show = (keys) => { shown = R.filter(r => keys.has(r.key)); ask(); };
@@ -4618,17 +4621,20 @@ async function navEntries() {
 const profCache = new Map();
 async function profileOf(e) {
   const key = e.uid + '|' + (e.elev || 0); if (profCache.has(key)) return profCache.get(key);
-  const r = await TR.get(e.uid), g = r && r.gps; if (!g || !g.lat || !g.ele || g.ele.filter(v => v != null).length < .5 * g.lat.length) return null;
+  const r = await TR.get(e.uid), R = profileFrom(r && r.gps, e.dist); if (R) profCache.set(key, R); return R;
+}
+function profileFrom(g, dist) {
+  if (!g || !g.lat || !g.ele || g.ele.filter(v => v != null).length < .5 * g.lat.length) return null;
   const X = [], Y = [], A = [], O = []; let d = 0, a = null, b = null;
   g.lat.forEach((la, i) => { const lo = g.lon[i]; if (la == null || lo == null) return; if (a != null) d += C.haversine(a, b, la, lo); a = la; b = lo; if (g.ele[i] == null) return; X.push(d); Y.push(g.ele[i]); A.push(la); O.push(lo); });
   if (d < 300 || X.length < 5) return null;
-  const f = e.dist ? e.dist / d : 1, n = Math.max(20, Math.min(600, Math.round(d / 50))), P = []; let j = 0;
+  const f = dist ? dist / d : 1, n = Math.max(20, Math.min(600, Math.round(d / 50))), P = []; let j = 0;
   for (let i = 0; i <= n; i++) { const x = d * i / n; while (j < X.length - 2 && X[j + 1] < x) j++; const u = X[j + 1] > X[j] ? Math.max(0, Math.min(1, (x - X[j]) / (X[j + 1] - X[j]))) : 0, m = (T) => T[j] + (T[j + 1] - T[j]) * u; P.push({ x: x * f, y: m(Y), la: m(A), lo: m(O) }); }
   const w = 1, y = P.map((p, i) => { let s = 0, c = 0; for (let k = Math.max(0, i - w); k <= Math.min(n, i + w); k++) { s += P[k].y; c++; } return s / c; }); P.forEach((p, i) => { p.y = y[i]; });
   const L = []; let lo = 0, hi = 0; // une montée s'arrête quand on redescend d'un quart de ce qu'on a gagné, 5 m au moins
   const push = () => { const up = P[hi].y - P[lo].y, len = P[hi].x - P[lo].x; if (up >= 15 && len > 0 && up / len >= .02) L.push({ a: lo, b: hi, up, len }); };
   for (let i = 1; i <= n; i++) { if (P[i].y > P[hi].y) hi = i; else if (P[i].y < P[lo].y && hi === lo) lo = hi = i; else if (P[hi].y - P[i].y >= Math.max(5, .25 * (P[hi].y - P[lo].y))) { push(); lo = hi = i; } } push();
-  const R = { P, L, km: P[n].x / 1000 }; profCache.set(key, R); return R;
+  return { P, L, km: P[n].x / 1000 };
 }
 function profileBox(R, e, onAt) {
   const W = 320, H = 118, l = 32, b = 18, t = 8, P = R.P, ys = P.map(p => p.y), y0 = Math.min(...ys), y1 = Math.max(...ys), mid = (y0 + y1) / 2, sp = Math.max(30, (y1 - y0) * 1.08), a0 = mid - sp / 2, X = (p) => l + (W - l - 4) * p.x / P[P.length - 1].x, Y = (v) => t + (H - t - b) * (1 - (v - a0) / sp);
@@ -5120,9 +5126,20 @@ async function eleFrom(src, l) {
   if (ok < .9 * E.length) return null; const fst = E.find(v => v != null);
   return E.map((_, i) => { let s = 0, c = 0; for (let k = Math.max(0, i - 3); k <= Math.min(E.length - 1, i + 3); k++) { s += E[k] == null ? fst : E[k]; c++; } return Math.round(s / c * 10) / 10; });
 }
+/* un circuit entier se présente comme une combinaison : même aperçu, mêmes boutons */
+const wholeOf = (e) => ({ LA: e.LA, LO: e.LO, dist: e.dist, er: 0, rep: repeatShare(e), base: e, via: [], share: 1, whole: 1 });
+/* altitude d'un trajet proposé : celle de vos relevés si elle est connue partout, sinon le relief de l'IGN */
+async function eleOf(o) {
+  if (o.ele) return o.ele; let z = null;
+  if (o.whole) { const t = await TR.get(o.base.uid), g = t && t.gps; if (g && g.lat && g.ele && g.ele.filter(v => v != null).length > .9 * g.lat.length) { const I = g.lat.map((_, i) => i).filter(i => g.lat[i] != null && g.lon[i] != null); o.LA = I.map(i => g.lat[i]); o.LO = I.map(i => g.lon[i]); z = I.map(i => g.ele[i]); } }
+  if (!z) z = await eleFrom([o.base].concat(o.via), o).catch(() => null);
+  if (!z) { const q = await altiOf({ lat: o.LA, lon: o.LO }); z = q && q.ele; }
+  if (z) o.ele = z; return z;
+}
 /* range une combinaison choisie dans « Générés » */
 async function keepOwn(o) {
-  const e = o.base, root = (e.p && e.p.base && e.p.base.n) || e.name, q = await addPlan({ _track: { lat: o.LA, lon: o.LO, ele: await eleFrom([e].concat(o.via), o).catch(() => null) }, name: `${root.slice(0, 50)}, ${o.rot && o.share === 1 && !o.via.length ? (o.rot === 2 ? 'aller simple de ' : 'autre départ, ') : o.dist > e.dist ? 'rallongé à ' : 'raccourci à '}${F.km(o.dist, 1)} km` }, { la: o.LA[0], lo: o.LO[0], lab: '', ask: '', rep: Math.round(o.rep * 100) / 100, two: 0, k: '', ea: o.rot === 2 ? o.LA[o.LA.length - 1] : undefined, eo: o.rot === 2 ? o.LO[o.LO.length - 1] : undefined }, { k: e.key, n: e.name.slice(0, 80), s: Math.round(o.share * 100) / 100, v: o.via.map(nameKm).join(' et ').slice(0, 120) });
+  if (o.whole) { const e = o.base, was = state.plans.find(p => p.gen && p.base && p.base.k === e.key && p.base.s === 1 && !p.base.v && Math.abs(p.dist - o.dist) < 20 && p.gen.rep === Math.round(o.rep * 100) / 100 && C.haversine(p.gen.la, p.gen.lo, o.LA[0], o.LO[0]) < 50); if (was) { o.dup = 1; return was; } }
+  const e = o.base, root = (e.p && e.p.base && e.p.base.n) || e.name, q = await addPlan({ _track: { lat: o.LA, lon: o.LO, ele: o.ele || await eleFrom([e].concat(o.via), o).catch(() => null) }, name: o.whole ? e.name.slice(0, 80) : `${root.slice(0, 50)}, ${o.rot && o.share === 1 && !o.via.length ? (o.rot === 2 ? 'aller simple de ' : 'autre départ, ') : o.dist > e.dist ? 'rallongé à ' : 'raccourci à '}${F.km(o.dist, 1)} km` }, { la: o.LA[0], lo: o.LO[0], lab: '', ask: '', rep: Math.round(o.rep * 100) / 100, two: 0, k: '', ea: o.rot === 2 ? o.LA[o.LA.length - 1] : undefined, eo: o.rot === 2 ? o.LO[o.LO.length - 1] : undefined }, { k: e.key, n: e.name.slice(0, 80), s: Math.round(o.share * 100) / 100, v: o.via.map(nameKm).join(' et ').slice(0, 120) });
   if (o.rd) q.p.rd = o.rd; q.p.dist = Math.round(o.dist); const twin = state.plans.filter(p => p !== q.p && p.name.replace(/ \(\d+\)$/, '') === q.p.name).length; if (twin) q.p.name += ` (${twin + 1})`;
   save(); return q.p;
 }
@@ -5266,21 +5283,34 @@ function renderNav(root) {
     if (!w.isConnected) return;
     const nGen = E.filter(e => e.gen).length; g('[data-s=gen]').textContent = 'Générés' + (nGen ? ` (${nGen})` : '');
     const ctl = {
-      unprev: () => { if (map) { map._tmp(null); $$('.map-pv', map).forEach(x => x.remove()); } },
+      unprev: () => { if (map) { map._tmp(null); map._at(null); map._pad(0); $$('.map-pv', map.closest('.nv-grid') || map).forEach(x => x.remove()); } },
+      /* téléphone et petite tablette : le panneau se place sous la carte, pour ne pas cacher le tracé */
+      place: (p) => { if (window.innerWidth <= 860 && map.parentNode) map.parentNode.after(p); else map.appendChild(p); },
+      /* bouton « Dénivelé » d'un panneau : montre ou cache le profil du trajet affiché */
+      relief: (p, cur) => {
+        const b = $('[data-a=alt]', p), box = document.createElement('div'); let on = false, tok = 0; box.className = 'pv-e'; box.hidden = true; p.appendChild(box); b.setAttribute('aria-expanded', 'false');
+        const show = async () => {
+          const me = ++tok, o = cur(); map._at(null); map._pad(on && p.parentNode === map ? p.offsetWidth + 20 : 0); if (!on) return; if (!o) { box.innerHTML = ''; return; } box.innerHTML = '<p class="muted" role="status">Lecture du dénivelé…</p>'; let z = null, err = '';
+          try { z = await eleOf(o); if (!z) err = 'Pas d’altitude ici : le relief de l’IGN ne couvre que la France.'; } catch (x) { err = navigator.onLine === false ? 'Pas de connexion Internet : altitude inconnue pour ce trajet.' : 'Le service d’altitude de l’IGN n’a pas répondu. Réessayez dans un instant.'; }
+          if (me !== tok || !on || !box.isConnected) return; const R = z && profileFrom({ lat: o.LA, lon: o.LO, ele: z }, o.dist); if (!R) { box.innerHTML = `<p class="muted" role="status">${err || 'Trajet trop court pour un profil.'}</p>`; return; }
+          const up = climb(z) || 0, dn = climb(z.slice().reverse()) || 0; box.innerHTML = `<p class="pv-u" role="status"><b>${F.int(up)} m de montée</b>${Math.abs(up - dn) > 15 ? `, ${F.int(dn)} m de descente` : ''}</p>`; box.appendChild(profileBox(R, { elev: up, dist: o.dist }, q => { if (map) map._at(q); }));
+        };
+        b.addEventListener('click', () => { on = !on; box.hidden = !on; b.setAttribute('aria-expanded', on); b.classList.toggle('on', on); show(); }); return show;
+      },
       preview: (o) => {
-        if (!map) return; if (o.is) { nv.st = 'all'; nv.min = nv.max = null; nv.q = ''; nv.zone = false; if (nv.make) { nv.make = false; nv.sel = o.is.key; nv.view = null; render(); return; } pick(o.is.key, true); const li = $('#nv-l li.on', w); if (li) li.scrollIntoView({ block: 'nearest' }); return; }
+        if (!map) return; const is = o.is; if (is) o = wholeOf(is); const n = is ? is.list.length : 0;
         ctl.stop(); ctl.unprev(); o.rk = o.base.key; map._tmp(o);
-        const p = document.createElement('div'); p.className = 'map-pick map-pv'; p.innerHTML = `<span role="status">${F.km(o.dist, 1)} km${o.via.length ? ', avec ' + o.via.map(b => esc(nameKm(b))).join(' et ') : ''}</span><button type="button" class="btn sm primary">Garder</button><button type="button" class="btn sm">Départ…</button><button type="button" class="btn sm">Fermer</button>`;
-        const [k, dp, c] = $$('button', p); dp.addEventListener('click', () => ctl.ends(Object.assign({}, o.base, { tmp: 1, LA: o.LA, LO: o.LO, dist: o.dist, mix: o }))); c.addEventListener('click', () => ctl.unprev());
+        const p = document.createElement('div'); p.className = 'map-pick map-pv'; p.innerHTML = `<span role="status">${F.km(o.dist, 1)} km${is ? `, ${esc(is.name)}${n ? `, couru ${n} fois` : ', à faire'}` : o.via.length ? ', avec ' + o.via.map(b => esc(nameKm(b))).join(' et ') : ''}</span><button type="button" class="btn sm primary">Garder</button><button type="button" class="btn sm">Départ…</button><button type="button" class="btn sm" data-a="alt">Dénivelé</button><button type="button" class="btn sm">Fermer</button>`;
+        const [k, dp, , c] = $$('button', p); dp.addEventListener('click', () => ctl.ends(is || Object.assign({}, o.base, { tmp: 1, LA: o.LA, LO: o.LO, dist: o.dist, mix: o }))); c.addEventListener('click', () => ctl.unprev());
         k.addEventListener('click', () => { k.disabled = true; ctl.store(o); });
-        map.appendChild(p); const b = map.getBoundingClientRect(); if (b.top < 60 || b.top + 200 > window.innerHeight) window.scrollBy({ top: b.top - 70 });
+        ctl.place(p); ctl.relief(p, () => o); const b = map.getBoundingClientRect(); if (b.top < 60 || b.top + 200 > window.innerHeight) window.scrollBy({ top: b.top - 70 });
       },
       pins: () => { const P = nv.make && startOf(E), Q = P && endOf(E, P); if (map) map._pins((P && (nf.from !== 'home' || Q) ? [{ la: P.la, lo: P.lo, t: 'D', s: 1 }] : []).concat(Q ? [{ la: Q.la, lo: Q.lo, t: 'A', e: 1 }] : []).concat(nf.via.map((v, i) => ({ la: v.la, lo: v.lo, t: String(i + 1), i })))); },
-      store: async (o) => { const q = await keepOwn(o), km = q.dist / 1000; nv.len = null; nf.pick = null; nf.msg = ''; Object.assign(nv, { min: Math.floor(km), max: Math.ceil(km + .01), st: 'gen', sp: 'all', q: '', zone: false, sort: 'last', sel: q.uid, view: null }); toast('Rangé dans « Générés ».'); if (state.view === 'map') render(); },
+      store: async (o) => { const q = await keepOwn(o), km = q.dist / 1000; nv.len = null; nf.pick = null; nf.msg = ''; Object.assign(nv, { min: Math.floor(km), max: Math.ceil(km + .01), st: 'gen', sp: 'all', q: '', zone: false, sort: 'last', sel: q.uid, view: null }); toast(o.dup ? 'Déjà rangé dans « Générés ».' : 'Rangé dans « Générés ».'); if (state.view === 'map') render(); },
       /* changer le départ ou l'arrivée d'un circuit : on touche la carte ; hors du circuit, l'IGN trace la liaison */
       ends: (e) => {
         if (!map) return; ctl.stop(); ctl.unprev(); nf.pick = 'ends'; map.classList.add('pick'); let tool = 'P', tok = 0, rev = false, out = null; const B = baseOf(e), L = B.L, n = L.LA.length, round = isRound(e), f = Math.max(.88, Math.min(1.12, e.dist / lineLen(L))), X = { P: null, Q: null }, mx = e.mix;
-        const p = document.createElement('div'); p.className = 'map-pick map-br map-en'; p.innerHTML = `<span role="status"></span><div class="segm" role="group" aria-label="Point à placer"><button type="button" data-t="P">Départ</button><button type="button" data-t="Q">Arrivée</button></div><button type="button" class="btn sm" data-a="rev">Autre sens</button><button type="button" class="btn sm" data-a="loop" hidden>${round ? 'Revenir au départ' : 'Arrivée d’origine'}</button><button type="button" class="btn sm primary" data-a="ok" disabled>Garder</button><button type="button" class="btn sm" data-a="no">Fermer</button>`; if (window.innerWidth <= 640 && map.parentNode) map.parentNode.after(p); else map.appendChild(p); // téléphone : sous la carte, pour ne pas cacher le tracé
+        const p = document.createElement('div'); p.className = 'map-pick map-br map-en'; p.innerHTML = `<span role="status"></span><div class="segm" role="group" aria-label="Point à placer"><button type="button" data-t="P">Départ</button><button type="button" data-t="Q">Arrivée</button></div><button type="button" class="btn sm" data-a="rev">Autre sens</button><button type="button" class="btn sm" data-a="loop" hidden>${round ? 'Revenir au départ' : 'Arrivée d’origine'}</button><button type="button" class="btn sm primary" data-a="ok" disabled>Garder</button><button type="button" class="btn sm" data-a="alt">Dénivelé</button><button type="button" class="btn sm" data-a="no">Fermer</button>`; ctl.place(p); const alt = ctl.relief(p, () => out);
         const g1 = (a) => $(`[data-a=${a}]`, p), say = (t) => { $('[role=status]', p).textContent = t; }, set = (t) => { tool = t; $$('[data-t]', p).forEach(b => { const on = b.dataset.t === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
         const S0 = { la: L.LA[0], lo: L.LO[0] }, E0 = { la: L.LA[n - 1], lo: L.LO[n - 1] }, join = (...l) => ({ LA: [].concat(...l.map(q => q.LA)), LO: [].concat(...l.map(q => q.LO)) }), pt = (i) => ({ la: L.LA[i], lo: L.LO[i] });
         const calc = async () => {
@@ -5303,7 +5333,7 @@ function renderNav(root) {
           for (const [l, K] of C0) { const q = { LA: l.LA, LO: l.LO, dist: lineLen(l) * (K.length ? 1 : f) }, u = untangle(q, q.dist); if (u) Object.assign(q, { LA: u.LA, LO: u.LO, dist: u.dist }); q.rep = repeatShare(q); q.K = K; if (!T || q.rep + .2 * q.dist / e.dist < T.rep + .2 * T.dist / e.dist) T = q; }
           if (T.dist < 200) { map._tmp(null); say('Le trajet serait trop court. Déplacez l’un des points, ou changez de sens.'); return; }
           const R = T.K.map(k => rdOf(k)).filter(Boolean);
-          out = { LA: T.LA, LO: T.LO, dist: T.dist, rep: T.rep, er: 0, rot: Q ? 2 : 1, base: mx ? mx.base : e, via: mx ? mx.via : [], share: mx ? mx.share : 1, rd: R.length ? { m: R.reduce((s, q) => s + q.m, 0), s: [].concat(...R.map(q => q.s)), d: 1 } : undefined }; out.rk = out.base.key; map._tmp(out); g1('ok').disabled = false;
+          out = { LA: T.LA, LO: T.LO, dist: T.dist, rep: T.rep, er: 0, rot: Q ? 2 : 1, base: mx ? mx.base : e, via: mx ? mx.via : [], share: mx ? mx.share : 1, rd: R.length ? { m: R.reduce((s, q) => s + q.m, 0), s: [].concat(...R.map(q => q.s)), d: 1 } : undefined }; out.rk = out.base.key; map._tmp(out); g1('ok').disabled = false; alt();
           say(`${F.km(T.dist, 1)} km${Q ? ', sans revenir au départ' : ''}${T.rep > .1 ? `, ${Math.round(T.rep * 100)} % en aller-retour` : ''}${R.length && roadLeft(out.rd) ? `, dont ${roadLeft(out.rd)} sur un grand axe` : ''}. ${X.P || X.Q ? 'Touchez ailleurs pour déplacer.' : 'Touchez la carte pour placer le départ.'}`);
         };
         const roadLeft = (q) => { const v = liveRd(q); return v && v.m >= 15 ? kmTxt(v.m) : ''; };
@@ -5375,7 +5405,7 @@ function renderNav(root) {
     let lt = 0; const lenOwn = (e, now) => { clearTimeout(lt); lt = setTimeout(() => { const l = nv.len; if (!l || l.k !== e.key || !w.isConnected) return; const D = l.km * 1000; l.S = Math.abs(D - e.dist) < 300 ? [] : ownVariants(e, D, E, null, true); l.S.forEach(o => { o.solo = 1; }); const b = $('.nv-sg', w); if (b) b.innerHTML = sgIn(e); }, now ? 30 : 350); };
     const lenBox = (e) => `<form class="nv-ln" novalidate><p><b>Changer la longueur</b><br>Ce circuit fait ${F.km(e.dist, 1)} km. Il sert de base : la page regarde d’abord si vos autres circuits le croisent.</p><div class="nv-lb">${[1, 2, 3, 5].map(q => `<button type="button" class="btn sm" data-add="${q}">+${q} km</button>`).join('')}</div><div class="nv-lb"><label>Nouvelle longueur <input type="number" min="1" max="60" step="0.1" value="${nv.len.km}" inputmode="decimal"> km</label></div><p class="sg-h">Avec vos circuits, sans Internet</p><div class="nv-sg">${sgIn(e)}</div><p class="sg-h">Autre solution : un nouveau détour</p><div class="nv-lb"><button type="submit" class="btn sm">${lenGo(e)}</button><button type="button" class="btn sm" data-do="lenx">Fermer</button></div><p class="muted">${nf.road === 'quiet' ? 'Le détour évite les grands axes hors ville.' : 'Le détour peut passer par de grands axes.'} Ce choix se règle dans « Créer un trajet ».</p><p class="nf-m" role="status">${esc(nv.len.msg || '')}</p></form>`;
     const card = (e) => {
-      const on = e.key === nv.sel, n = e.list.length, kept = e.p && e.p.base ? `garde ${Math.round(e.p.base.s * 100)} % de « ${e.p.base.n} »${e.p.base.v ? `, avec ${e.p.base.v}` : ''}` : '';
+      const on = e.key === nv.sel, n = e.list.length, kept = e.p && e.p.base ? `${e.p.base.s === 1 && !e.p.base.v ? 'repris de' : `garde ${Math.round(e.p.base.s * 100)} % de`} « ${e.p.base.n} »${e.p.base.v ? `, avec ${e.p.base.v}` : ''}` : '';
       const sub = e.gen ? [rdTxt(e.rd), e.elev ? '+' + F.int(e.elev) + ' m' : '', easyT ? 'environ ' + hmin(Math.round(e.dist / 1000 * easyT / 300) * 5) : '', e.gen.two ? 'deux circuits connus' : n ? `couru ${n} fois` : `${Math.round(e.known * 100)} % déjà courus`, e.gen.rep > .1 ? `${Math.round(e.gen.rep * 100)} % en aller-retour` : '', e.gen.lab ? 'depuis ' + e.gen.lab : '', e.gen.ea ? 'aller simple' : '', kept].filter(Boolean).join(' · ') : [e.sport, rdTxt(e.rd), e.elev ? '+' + F.int(e.elev) + ' m' : '', e.plan ? (n ? `déjà couru ${n} fois` : 'jamais couru') : n > 1 ? n + ' fois' : '', n ? 'le ' + F.date(last(e)) : '', kept].filter(Boolean).join(' · ');
       let more = '';
       if (on) {
@@ -7288,6 +7318,7 @@ function renderHelp(root) {
     <p><b>Dénivelé :</b> certaines montres ne l'enregistrent pas. Le bouton « Calculer le dénivelé » (Importer, Carte ou page d'une séance) interroge le relief de l'IGN le long de vos trajets, en France uniquement. Les montées de moins de 3 m sont ignorées, donc le total peut différer de celui de Strava.</p>
     <p><b>Carte :</b> tous vos circuits sur une seule carte, en bleu ceux déjà faits, en orange pointillé ceux à faire. Filtrez par longueur, cliquez sur un tracé pour l'ouvrir ; s'il y en a plusieurs au même endroit, cliquez encore pour passer au suivant. « Ajouter un parcours à faire » range un GPX sans créer de séance : il ne compte pas dans vos kilomètres.</p>
     <p><b>Changer le départ ou l'arrivée :</b> menu ⋮ d'un circuit. Touchez la carte : sur le circuit, la page le fait simplement commencer là (sans Internet) ; à côté, jusqu'à 5 km, l'IGN trace la liaison, si possible par deux chemins différents à l'aller et au retour. Une arrivée différente donne un aller simple. Dans « Créer un trajet », le départ et l'arrivée peuvent aussi être l'un des départs de vos autres sorties, un parking par exemple.</p>
+    <p><b>Aperçu d'un trajet :</b> dans « Avec vos circuits », un circuit entier et une combinaison s'ouvrent de la même façon. « Garder » le range dans « Générés », « Départ… » change le point de départ, « Dénivelé » montre la montée totale et le profil. L'altitude vient de vos relevés quand elle est connue, sinon du relief de l'IGN (France).</p>
     <p><b>Combiner deux circuits :</b> la page supprime les passages en trop. Un même chemin, ou deux chemins à moins de 20 m environ, n'est jamais pris plus de deux fois.</p>
     <p><b>Créer un trajet :</b> dans l'onglet Carte, choisissez « Créer un trajet », puis indiquez une distance et un départ. « Passer par un endroit » vous laisse poser jusqu'à trois repères sur la carte ; le départ peut aussi se poser au doigt. Avec un relief « plutôt plat » ou « plutôt vallonné », la page compare jusqu'à six boucles et garde les trois qui s'en approchent le plus : dans une région vallonnée, la plus plate peut rester vallonnée. « Éviter les grands axes » écarte, hors agglomération, les grandes départementales et au-dessus, d'après le classement de l'IGN : la page préfère les petites routes et les chemins, remplace les passages gênants par un détour quand il existe, et indique ce qui reste, en rouge sur la carte. En ville, toutes les rues sont permises. Un grand axe a une piste cyclable ou un large bas-côté ? Autorisez-le : « Colorier sur la carte » affiche les grands axes en rouge ; touchez un tronçon, ou passez le pinceau dessus, et il devient vert. La gomme ou un second toucher le retire. Sur téléphone, un doigt colorie et deux doigts déplacent la carte. La page peut aussi autoriser d'elle-même les axes où vous avez couru trois fois ou plus (en pointillé vert) ; décochez la case si vous préférez tout choisir. Sur un trajet trouvé, « Les autoriser » accepte d'un coup ses passages en rouge. La recherche est un peu plus longue. Vos propres circuits, eux, ne sont pas vérifiés. La page demande à l'IGN des boucles à pied de cette longueur dans plusieurs directions, et écarte les impasses. Avant cela, elle propose sans Internet vos circuits proches de cette longueur, ou des combinaisons de vos circuits, même si la distance ne tombe pas juste. Les trajets trouvés sont enregistrés dans l'onglet « Générés », et dans la sauvegarde : si vous redemandez la même longueur au même départ, la page vous les montre sans interroger l'IGN. « Ranger dans À faire » garde ceux qui vous plaisent. La corbeille supprime un parcours, avec quelques secondes pour annuler ; en bas de liste, un bouton supprime tous ceux qui sont affichés. Vos séances ne sont jamais touchées ; le GPX se charge dans une montre ou une application de navigation. En France uniquement.</p>
     <p><b>Retrouver les séances d'un circuit :</b> dans la Carte, choisissez un circuit, puis les trois petits points et « Voir les séances ». L'onglet Séances n'affiche plus que celles-là ; « Voir toutes les séances » enlève ce filtre.</p>
@@ -7508,7 +7539,7 @@ window.addEventListener('resize', () => {
   _rzT = setTimeout(() => { if ((state.view === 'dashboard' || state.view === 'analysis' || state.view === 'goal' || state.detail || state.compare) && (window.innerWidth !== _lastW || (state.detail && window.innerWidth >= 1000 && Math.abs(window.innerHeight - _lastH) > 40))) { _lastW = window.innerWidth; _lastH = window.innerHeight; render(); } }, 200);
 });
 
-window.SFUi = { TR, sidesOf, relate, openActSides, state, render, init, save, nextRuns, nf, nv, ownVariants, ownIdeas, netOf, passMax, untangle, seenFrom, startsOf, startOf, endOf, oneWays, keepOwn, navEntries, roadOk, handOk, oftenOk, liveRd, bigSegs, loadBig, homeOf, stretch, repeatShare, footRoute, roadLine, roadRisk, calm, rdOf, distTo, profileOf, peakFor, estimate, curvePlan, polyDecode, trimSpurs, lineLen, vmaFromHr, vmaFromPerf, vmaCheck };
+window.SFUi = { TR, sidesOf, relate, openActSides, state, render, init, save, nextRuns, nf, nv, ownVariants, ownIdeas, netOf, passMax, untangle, wholeOf, eleOf, seenFrom, startsOf, startOf, endOf, oneWays, keepOwn, navEntries, roadOk, handOk, oftenOk, liveRd, bigSegs, loadBig, homeOf, stretch, repeatShare, footRoute, roadLine, roadRisk, calm, rdOf, distTo, profileOf, peakFor, estimate, curvePlan, polyDecode, trimSpurs, lineLen, vmaFromHr, vmaFromPerf, vmaCheck };
 })();
 
 </script>
