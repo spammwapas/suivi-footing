@@ -16,7 +16,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Suivi Footing v40 — mes analyses de course à pied</title>
+<title>Suivi Footing v43 — mes analyses de course à pied</title>
 <meta name="description" content="Tableau de bord personnel pour analyser ses footings : import Strava, Garmin, Mi Fitness, fichiers FIT, TCX et GPX, graphiques, records, fusion automatique des doublons. 100 % local.">
 <style>
 :root {
@@ -446,7 +446,7 @@ tr[data-go] { cursor: pointer; }
 .nm-l.rd { stroke: #a8001c; stroke-width: 8; }
 .nm-rk { fill: none; stroke-linecap: round; stroke-width: 6; opacity: .75; } .nm-rk.no { stroke: #a8001c; } .nm-rk.of { stroke: #0a7a2f; stroke-dasharray: 1 9; } .nm-rk.ok { stroke: #0a7a2f; stroke-width: 9; }
 .nm-rk.all { opacity: 1; } .map.brush .nm-l, .map.brush .nm-case, .map.brush .nm-s { opacity: .18; } .map.brush .nm-leg { display: none; }
-.map-br { flex-wrap: wrap; right: 60px; } .map-br [role=status] { flex: 1 1 100%; } .map-br .segm button { min-height: 40px; padding: 7px 12px; }
+.map-br { flex-wrap: wrap; right: 60px; } .map-br [role=status] { flex: 1 1 100%; } .map-br .segm button { min-height: 40px; padding: 7px 12px; } .nv-grid > .map-en { position: static; order: -1; width: auto; max-width: none; box-shadow: none; border: 1px solid var(--line); } .map-pv { flex-wrap: wrap; } .map-pv [role=status] { flex: 1 1 100%; }
 .nv-md { display: flex; width: fit-content; margin-bottom: 12px; } .nv-md button { min-height: 44px; padding: 8px 20px; font-size: 15px; font-weight: 600; }
 .nv.make .nv-bar, .nv:not(.make) #nv-find, .nv.make .nv-f summary { display: none; } .nv.make .nv-f { padding-top: 14px; }
 .nv.make .nv-side { overflow-y: auto; } .nv.make #nv-l { overflow: visible; flex: none; } .nv.make #nv-txt, .nv.make .nv-z { display: none; } .nv-side .nv-f { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; margin: 0; } .nv-side .nv-f form > label:first-child { flex: 0 0 110px; } .nv-side .nv-f form > label:nth-child(2) { flex: 1 1 170px; } .nv-side .nv-f form > label:nth-child(n+4) { flex: 1 1 145px; min-width: 0; } .nv-side .nf-v { flex: 1 1 100%; }
@@ -539,8 +539,7 @@ table.tbl.stack, .tbl.stack tbody { display: block; width: 100%; min-width: 0; b
 .tbl.stack tbody tr.hit { background: #fff4d6; } .tbl.stack tbody tr.st-fast { background: #fef1ea; } .tbl.stack tbody tr.hit.st-fast { background: #fff4d6; }
 .tbl.stack .name-cell { white-space: normal; overflow: visible; }
 @media (max-width: 999px) { .tbl-wrap .tbl.compact, .tbl-wrap .tbl.steps { min-width: 0; } }
-@media (min-width: 641px) and (max-width: 999px) { .cal-w svg { width: 100%; height: auto; } .cal-w text { font-size: 13px; } .s-list .tbl.sessions th:nth-child(8), .s-list .tbl.sessions td:nth-child(8), .s-list .tbl.sessions th:nth-child(9), .s-list .tbl.sessions td:nth-child(9), .s-list .tbl.sessions th:nth-child(10), .s-list .tbl.sessions td:nth-child(10) { display: none; } }
-@media (max-width: 400px) { .s-list .tbl.sessions td, .s-list .tbl.sessions th { padding: 7px 4px; font-size: 12px; } .s-list .tbl.sessions th { font-size: 10px; } .s-list .tbl.sessions th .arr { width: auto; } .s-list .tbl.sessions .only-s .badge { font-size: 10.5px; } }
+@media (min-width: 641px) and (max-width: 999px) { .cal-w svg { width: 100%; height: auto; } .cal-w text { font-size: 13px; } }
 .cal-3 { overflow: visible; } .cal-3 svg { width: 100%; height: auto; max-width: 420px; margin-bottom: 6px; }
 @media (max-width: 640px) {
   .top { padding-top: 10px; padding-bottom: 4px; } .tagline { display: none; }
@@ -565,7 +564,7 @@ table.tbl.stack, .tbl.stack tbody { display: block; width: 100%; min-width: 0; b
 @media (max-width: 640px) { .nv-f form > * { flex: 1 1 100%; } .nv-f form > label:first-child { flex: 0 0 110px; } .nv-f form > label:nth-child(2) { flex: 1 1 150px; } .nv-f .nf-a { flex: 1 1 100%; } }
 .nf-v { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } #nf-vl { display: flex; flex-wrap: wrap; gap: 8px; } #nf-vl:empty { display: none; }
 .nf-c { min-height: 44px; padding: 6px 12px; font: inherit; font-size: 14px; border: 1px solid #c9b3e6; background: #f6f0fd; color: #4f2482; border-radius: 10px; cursor: pointer; } .nf-c.s { border-color: #a9d5b4; background: #effaf2; color: #0b5a24; }
-.nm-pin { fill: #6b2fb3; stroke: #fff; stroke-width: 2.5; } .nm-pin.s { fill: #0a7a2f; } .nm-pint { fill: #fff; font-size: 14px; font-weight: 700; } .nm-at { fill: #fff; stroke: #1d2733; stroke-width: 4; }
+.nm-pin { fill: #6b2fb3; stroke: #fff; stroke-width: 2.5; } .nm-pin.s { fill: #0a7a2f; } .nm-pin.e { fill: #1d2733; } .nm-pint { fill: #fff; font-size: 14px; font-weight: 700; } .nm-at { fill: #fff; stroke: #1d2733; stroke-width: 4; }
 .map.pick .nm-tip, .map.pick .map-note { display: none; }
 .map.pick { cursor: crosshair !important; outline: 3px solid #6b2fb3; outline-offset: -3px; }
 .map-pick { position: absolute; left: 10px; right: 60px; top: 58px; width: fit-content; display: flex; gap: 10px; align-items: center; background: #fff; border-radius: 10px; padding: 8px 8px 8px 12px; font-size: 14px; font-weight: 600; box-shadow: 0 2px 10px rgba(20,30,50,.3); z-index: 3; } .map-pick .btn { min-height: 40px; flex: none; }
@@ -577,6 +576,7 @@ table.tbl.stack, .tbl.stack tbody { display: block; width: 100%; min-width: 0; b
 .nv-mn button { display: block; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; background: none; font: inherit; font-size: 14.5px; text-align: left; border-radius: 8px; cursor: pointer; color: inherit; } .nv-mn button:hover, .nv-mn button:focus-visible { background: #eef4fc; }
 .nv-ln { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 0 0 12px; } .nv-lb { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; } .nv-ln .btn { min-height: 40px; } .nv-ln label { flex: 1 1 100%; } .nv .nv-ln input { width: 86px; font-size: 16px; min-height: 44px; } .nv-ln p:last-child { margin: 0; } .nv-ln p:empty { display: none; }
 .nv-act:empty { display: none; }
+.vma-u label { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 14px; } .vma-u select { font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; min-height: 44px; max-width: 100%; } .vma-d summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
 .ir-mg summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; } .ir-mg ul { margin: 0; padding-left: 20px; max-height: 300px; overflow: auto; font-size: 14px; }
 .s-parts { display: flex; flex-wrap: wrap; gap: 10px 32px; margin: 0 0 6px; }
 .s-parts dt { font-size: 12px; color: var(--muted); }
@@ -915,6 +915,28 @@ svg [data-id], svg [data-ids] { cursor: pointer; }
 }
 
 @media (max-width: 520px) { .s-top { flex-wrap: wrap; } .s-nav { flex-wrap: wrap; min-width: 0; max-width: 100%; } }
+/* liste des séances sur téléphone et tablette : une fiche par séance, avec les mêmes données que sur ordinateur */
+.s-sort, .only-c { display: none; }
+@media (max-width: 999px) {
+  .s-sort { display: flex; gap: 8px; align-items: center; margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+  .s-sort label { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; }
+  .s-sort select, .s-sort button { font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 9px; min-height: 44px; padding: 7px 10px; }
+  .s-sort select { flex: 1 1 auto; min-width: 0; max-width: 260px; }
+  .s-list .tbl.sessions, .s-list .tbl.sessions tbody { display: block; width: 100%; min-width: 0; }
+  .s-list .tbl.sessions thead { display: none; }
+  .s-list .tbl.sessions tr.grp, .s-list .tbl.sessions tr.grp td { display: block; }
+  .s-list .tbl.sessions tr[data-id] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; padding: 12px; border-top: 1px solid var(--line); position: relative; }
+  .s-list .tbl.sessions tr[data-id] td { display: block; padding: 0; border: 0; background: none; text-align: left; font-size: 14.5px; white-space: normal; width: auto; max-width: none; min-width: 0; }
+  .s-list .tbl.sessions tr[data-id] td[data-l]::before { content: attr(data-l); display: block; font-size: 12px; font-weight: 400; line-height: 1.35; color: var(--muted); }
+  .s-list .tbl.sessions td.c-d { grid-column: 1 / -1; font-weight: 600; padding-right: 100px; } .s-list .tbl.sessions td.c-d .muted { display: inline; margin-left: 6px; font-weight: 400; }
+  .s-list .tbl.sessions tr[data-id] td.c-t { position: absolute; right: 12px; top: 10px; }
+  .s-list .tbl.sessions td.name-cell { grid-column: 1 / -1; overflow-wrap: anywhere; } .s-list .tbl.sessions tr[data-id] td.name-cell.dup, .s-list .tbl.sessions tr[data-id] td.row-actions, .s-list .tbl.sessions tr[data-id] td.c-s, .s-list .tbl.sessions td.c-d .only-s { display: none; } .s-list .only-c { display: inline-block; margin-left: 8px; } .s-sort label { white-space: nowrap; }
+  .s-list .tbl.sessions td.num .muted { display: inline; }
+  .s-list .tbl.sessions .twin { min-height: 36px; }
+}
+@media (max-width: 640px) { .s-sort button { min-width: 44px; } .s-sort button span { display: none; } .s-list .only-c { margin-left: 6px; } .s-list .only-c .src { padding-left: 4px; padding-right: 4px; margin-right: 2px; } }
+@media (max-width: 350px) { .s-list .only-c { display: block; margin: 4px 0 0; } }
+@media (min-width: 641px) and (max-width: 999px) { .s-list .tbl.sessions tr[data-id] { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -970,7 +992,7 @@ svg [data-id], svg [data-ids] { cursor: pointer; }
 <main id="content" class="content"></main>
 
 <footer class="foot">
-  <p><b>Version 40</b> · Données stockées uniquement dans ce navigateur. Aucune connexion Internet requise, sauf pour les fonds de carte, le relief et la recherche de trajets (IGN) et la récupération des tracés Mi Fitness. Sauvegarde régulière conseillée (bouton <b>Sauvegarde</b>).</p>
+  <p><b>Version 43</b> · Données stockées uniquement dans ce navigateur. Aucune connexion Internet requise, sauf pour les fonds de carte, le relief et la recherche de trajets (IGN) et la récupération des tracés Mi Fitness. Sauvegarde régulière conseillée (bouton <b>Sauvegarde</b>).</p>
   <p>Logiciel libre, fourni sans garantie, sous licence <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3</a>. Cartes, routes et altitudes : © IGN – Géoplateforme.</p>
 </footer>
 
@@ -1000,7 +1022,7 @@ svg [data-id], svg [data-ids] { cursor: pointer; }
 
 <div class="toast-slot"></div>
 <script>
-/* Suivi Footing — version 40 (31/12/2026) */
+/* Suivi Footing — version 43 (01/01/2027) */
 /* Suivi Footing — noyau partagé Node / navigateur.
    Aucune dépendance externe. Tout se passe en local. */
 (function (g) {
@@ -2536,13 +2558,30 @@ function repsOf(steps) {
   const r = steps.filter(s => s.type === 'rec').map(s => s.dur).sort((a, b) => a - b);
   return { k: m[1], x: n - f.length || undefined, t: f.map(s => Math.round(s.dur)), d: f.map(s => Math.round(s.dist)), h: f.some(s => s.hrMax) ? Math.max.apply(null, f.map(s => s.hrMax || 0)) : null, r: r.length ? r[Math.floor(r.length / 2)] : null };
 }
+/* Plus long passage à allure régulière (corrigée du relief), après 5 min de mise en route : au moins 10 min, sans arrêt,
+   où l'allure moyenne sur 3 min reste à ± 6 % environ. La FC est lue sur ses 30 premières minutes, sans les 2 premières
+   (elle met un moment à se caler) ni la suite (elle dérive avec la fatigue). */
+function steadyOf(S, dist) {
+  if (!S || !S.D || S.n < 900) return null; let kd = 1;
+  if (!S.gps) { kd = dist / S.D[S.n - 1]; if (!(kd > .5 && kd < 2)) return null; } // distance estimée par les pas : on la ramène à celle de la sortie
+  const G = 50, K = Math.floor(S.D[S.n - 1] / G), T = [0], E = []; for (let t = 0, k = 1; t < S.n && k <= K; t++) while (k <= K && S.D[t] >= k * G) { T.push(t); k++; }
+  for (const t of T) E.push(S.E ? S.E[t] : null); const C0 = [0];
+  for (let i = 1; i < T.length; i++) { const a = Math.max(0, i - 2), b = Math.min(T.length - 1, i + 1), p = E[a], q = E[b]; C0.push(C0[i - 1] + G * (p == null || q == null ? 1 : slopeCost((q - p) / ((b - a) * G)))); }
+  const eq = (t) => { const d = S.D[t], i = Math.min(C0.length - 1, Math.floor(d / G)), j = Math.min(C0.length - 1, i + 1), u = d / G - i; return C0[i] + (j > i ? (C0[j] - C0[i]) * u : d - i * G); };
+  const N = Math.floor((S.n - 1) / 60), v = []; for (let i = 0; i < N; i++) v.push((eq((i + 1) * 60) - eq(i * 60)) / 60);
+  const w = v.map((_, i) => { const l = v.slice(Math.max(0, i - 1), i + 2); return l.reduce((p, q) => p + q, 0) / l.length; }); let best = null;
+  for (let a = 5; a + 10 <= N; a++) { let lo = 1e9, hi = 0, sm = 0; for (let b = a; b < N; b++) { sm += v[b]; if (b < N - 1 || b === a) { lo = Math.min(lo, w[b]); hi = Math.max(hi, w[b]); } const m = sm / (b - a + 1); if (v[b] < .72 * m || b > a && v[b] > 1.3 * m || v[b] * kd < 1.2 || hi - lo > .13 * m) break; if (b - a + 1 >= 10 && (!best || b - a + 1 > best.b - best.a)) best = { a, b: b + 1 }; } }
+  if (!best) return null; const t0 = best.a * 60, t1 = best.b * 60, o = { t0, t1, d: Math.round((S.D[t1] - S.D[t0]) * kd), v: Math.round((eq(t1) - eq(t0)) * kd / (t1 - t0) * 3600) / 1000 };
+  if (S.H) { const a = t0 + 120, b = Math.min(t1, t0 + 1800); let s = 0, n = 0; for (let t = a; t < b; t++) if (S.H[t] > 60) { s += S.H[t]; n++; } if (n >= .8 * (b - a)) { o.h = Math.round(s / n * 10) / 10; o.hv = Math.round((eq(b) - eq(a)) * kd / (b - a) * 3600) / 1000; } }
+  return o;
+}
 function metrics(S, a) {
   const b = {};
   EFFORTS.forEach(X => { const e = bestEffort(S, X); if (e) b[Math.round(X)] = e; });
   let steps = null;
   if (a && a.plan) { const p = parsePlan(a.plan); steps = p && applyPlan(S, p, a.planOff); } else if (a && !a.noIntv) steps = sessionSteps(S);
   const eq = flatDist(S, 0, S.n - 1);
-  return { v: 3, b, dr: cardiacDrift(S), hz: hrTimes(S), hv: halves(S), gf: eq ? Math.round(eq / S.D[S.n - 1] * 1000) / 1000 : null, rp: repsOf(steps) };
+  return { v: 4, st: steadyOf(S, a && a.dist) || undefined, b, dr: cardiacDrift(S), hz: hrTimes(S), hv: halves(S), gf: eq ? Math.round(eq / S.D[S.n - 1] * 1000) / 1000 : null, rp: repsOf(steps) };
 }
 /* Estimation de Riegel : T2 = T1 × (D2 / D1)^k ; k = 1,06 pour un coureur endurant, plus haut sinon */
 function riegel(sec, from, to, k) { return sec * Math.pow(to / from, k); }
@@ -2799,7 +2838,7 @@ const fmt = {
 const SFCore = {
   inflateRaw, gunzip, zipList, zipRead, crc32,
   parseCsv, parseSmartDate, num, norm, haversine,
-  metrics, riegel, makeSegment, segPasses, sigCovers, portion, routeSig, routeLike, alignRuns, buildSeries, speedOf, detectIntervals, lapSteps, detectBlocks, sessionSteps, describeSteps, parsePlan, applyPlan, mkStep, parseTrackBytes, parseFit, miSampleTime, miSampleValue,
+  metrics, riegel, makeSegment, segPasses, sigCovers, portion, routeSig, routeLike, alignRuns, buildSeries, speedOf, steadyOf, detectIntervals, lapSteps, detectBlocks, sessionSteps, describeSteps, parsePlan, applyPlan, mkStep, parseTrackBytes, parseFit, miSampleTime, miSampleValue,
   parseStravaCsv, parseGarminCsv, parseMiJson, parseMiCsv, parseGpx, parseTcx, parseTcxAll,
   importFiles, mergeAll, mergeInto, sumOf, srcOf, classify, overlapping, isStray, matchTrace, traceInfo, strayInfo, sportFrom,
   statsFor, weekly, cumulative, detectBreaks, paceHrPairs, weekStartMs,
@@ -3568,7 +3607,7 @@ function navMap(R, o) {
   root._go = (la, lo, nz) => { const q = Math.sin(la * Math.PI / 180); cx = (lo + 180) / 360; cy = .5 - Math.log((1 + q) / (1 - q)) / (4 * Math.PI); z = nz; ask(); };
   const pinPx = (p) => { const s = Math.sin(p.la * Math.PI / 180); return [((p.lo + 180) / 360 - cx) * size() + W / 2, (.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI) - cy) * size() + H / 2]; };
   const marks = () => {
-    pins.forEach(p => { const q = pinPx(p); svg.appendChild(el('circle', { cx: q[0], cy: q[1], r: 13, class: 'nm-pin' + (p.s ? ' s' : '') })); svg.appendChild(el('text', { x: q[0], y: q[1] + 5, 'text-anchor': 'middle', class: 'nm-pint' }, p.t)); });
+    pins.forEach(p => { const q = pinPx(p); svg.appendChild(el('circle', { cx: q[0], cy: q[1], r: 13, class: 'nm-pin' + (p.s ? ' s' : p.e ? ' e' : '') })); svg.appendChild(el('text', { x: q[0], y: q[1] + 5, 'text-anchor': 'middle', class: 'nm-pint' }, p.t)); });
     if (at) { const q = pinPx(at); svg.appendChild(el('circle', { cx: q[0], cy: q[1], r: 8, class: 'nm-at' })); }
   };
   const tapAt = (x, y) => { // en mode pose : renvoie vrai si le geste a été utilisé
@@ -3859,27 +3898,32 @@ function renderSessions(root) {
   };
   const badge = (a) => a.type === 'run' ? kindBadge(a) : `<span class="badge badge-other">${esc(a.typeLabel)}</span>`;
   const twin = (a) => a.cmp ? `<div><button type="button" class="twin" data-cp="${a.id}">Deux relevés : comparer</button></div>` : sameDay(a).length ? `<div><button type="button" class="twin" data-tw="${a.id}">Même jour : fusionner ?</button></div>` : '';
+  const plain = (a) => !a.edited && !a.intv && !a.rpe && !a.cmp && !sameDay(a).length && (a.name === a.typeLabel || a.name === (CH.KINDS[a.kind] || {}).label); // le nom n'apprend rien de plus que l'étiquette
+  const bar = document.createElement('div'); bar.className = 's-sort';
+  bar.innerHTML = `<label>Trier par <select>${[['date', 'Date'], ['dist', 'Distance'], ['moving', 'Durée'], ['pace', 'Allure'], ['hr', 'Fréquence cardiaque'], ['elev', 'Dénivelé'], ['kcal', 'Calories'], ['type', 'Type'], ['name', 'Nom']].map(o => `<option value="${o[0]}"${state.sort.key === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label><button type="button" aria-label="Inverser l’ordre">${dir}<span> ${state.sort.dir === -1 ? 'Décroissant' : 'Croissant'}</span></button>`;
+  $('select', bar).addEventListener('change', e => { const k = e.target.value; state.sort = { key: k, dir: k === 'name' || k === 'type' || k === 'pace' ? 1 : -1 }; render(); });
+  $('button', bar).addEventListener('click', () => { state.sort.dir *= -1; render(); });
   table.innerHTML = `<thead><tr>` +
     th('date', 'Date') + th('type', 'Type', 'hide-s') + th('name', 'Séance', 'hide-s') +
     th('dist', 'Distance', 'num') + th('moving', 'Durée', 'num') + th('pace', 'Allure', 'num') +
     th('hr', 'FC <span class="hide-s-in">moy./max</span>', 'num') + th('elev', 'D+', 'num hide-s') + th('kcal', 'Cal.', 'num hide-s') + `<th class="no-sort hide-s">Source</th><th class="no-sort hide-s"></th>` +
     `</tr></thead><tbody>` +
     list.map(a => `${groupRow(a)}<tr data-id="${a.id}">
-        <td class="nowrap">${new Date(a.date).toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: '2-digit', year: '2-digit' })}<div class="muted">${new Date(a.date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</div><div class="only-s">${badge(a)}${twin(a)}</div></td>
-        <td class="hide-s">${badge(a)}</td>
-        <td class="name-cell hide-s" title="${esc(a.name)}">${a.edited ? '<span class="src src-manual" title="modifiée">✎</span>' : ''}${esc(a.name)}${a.intv ? `<div class="muted">${esc(a.intv)}</div>` : ''}${a.rpe ? `<div class="muted">Ressenti ${a.rpe}/5 · ${RPE[a.rpe]}</div>` : ''}${twin(a, 'h')}</td>
-        <td class="num strong">${distOf(a)}</td>
-        <td class="num">${movingStr(a)}</td>
-        <td class="num">${paceStr(a)}</td>
-        <td class="num">${hrStr(a)}</td>
-        <td class="num hide-s">${a.elev ? F.int(a.elev) + ' m' : '—'}</td>
-        <td class="num hide-s">${a.kcal ? F.int(a.kcal) : '—'}</td>
-        <td class="nowrap hide-s">${srcBadge(a)}</td>
+        <td class="nowrap c-d">${new Date(a.date).toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: '2-digit', year: '2-digit' })}<div class="muted">${new Date(a.date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</div><span class="only-c">${srcBadge(a)}</span><div class="only-s">${badge(a)}${twin(a)}</div></td>
+        <td class="hide-s c-t">${badge(a)}</td>
+        <td class="name-cell hide-s${plain(a) ? ' dup' : ''}" title="${esc(a.name)}">${a.edited ? '<span class="src src-manual" title="modifiée">✎</span>' : ''}${esc(a.name)}${a.intv ? `<div class="muted">${esc(a.intv)}</div>` : ''}${a.rpe ? `<div class="muted">Ressenti ${a.rpe}/5 · ${RPE[a.rpe]}</div>` : ''}${twin(a, 'h')}</td>
+        <td data-l="Distance" class="num strong">${distOf(a)}</td>
+        <td data-l="Durée" class="num">${movingStr(a)}</td>
+        <td data-l="Allure" class="num">${paceStr(a)}</td>
+        <td data-l="FC moy./max" class="num">${hrStr(a)}</td>
+        <td data-l="Dénivelé +" class="num hide-s">${a.elev ? F.int(a.elev) + ' m' : '—'}</td>
+        <td data-l="Calories" class="num hide-s">${a.kcal ? F.int(a.kcal) : '—'}</td>
+        <td class="nowrap hide-s c-s">${srcBadge(a)}</td>
         <td class="row-actions hide-s"><button class="icon-btn mrg" data-tw="${a.id}" title="Fusionner avec une autre séance" aria-label="Fusionner">⧉</button><button class="icon-btn edit" data-id="${a.id}" title="Modifier / annoter" aria-label="Modifier">✎</button><button class="icon-btn del" data-id="${a.id}" title="Supprimer" aria-label="Supprimer">🗑</button></td>
       </tr>`).join('') + `</tbody>`;
   wrap.appendChild(table);
   if (state.undo) { const u = document.createElement('p'); u.className = 'stray-n'; u.innerHTML = 'Deux séances viennent d’être fusionnées. <button type="button" class="btn sm">Annuler la fusion</button>'; $('button', u).addEventListener('click', undoMerge); root.appendChild(u); }
-  root.appendChild(wrap);
+  root.appendChild(bar); root.appendChild(wrap);
   // events
   $$('th[data-sort]', table).forEach(el => el.addEventListener('click', () => {
     const k = el.dataset.sort;
@@ -4541,7 +4585,7 @@ async function addPlan(x, gen, base) {
 }
 const sportOf = (a) => a.type === 'run' ? 'Course' : a.typeLabel;
 const genKnown = { k: null, m: null, v: null };
-const genOk = (q) => { if (!q || typeof q !== 'object') return null; const n = (v) => typeof v === 'number' && isFinite(v) ? v : 0, t = (v) => typeof v === 'string' ? v.slice(0, 120) : ''; return { la: n(q.la), lo: n(q.lo), lab: t(q.lab), ask: t(q.ask), rep: n(q.rep), two: q.two ? 1 : 0, k: t(q.k) }; };
+const genOk = (q) => { if (!q || typeof q !== 'object') return null; const n = (v) => typeof v === 'number' && isFinite(v) ? v : 0, t = (v) => typeof v === 'string' ? v.slice(0, 120) : ''; return { la: n(q.la), lo: n(q.lo), lab: t(q.lab), ask: t(q.ask), rep: n(q.rep), two: q.two ? 1 : 0, k: t(q.k), ea: n(q.ea) || undefined, eo: n(q.eo) || undefined }; };
 async function navEntries() {
   await ensureSigs(() => {});
   const L = state.acts.filter(a => a.has && a.has.gps && a.sig && a.sig !== '-'), by = {}, out = [];
@@ -4620,7 +4664,7 @@ async function readPlans(files) {
   toast([n ? `${n} parcours ajouté${n > 1 ? 's' : ''}` : '', dup ? `${dup} déjà présent${dup > 1 ? 's' : ''}` : '', bad.length ? `${bad.length} fichier${bad.length > 1 ? 's' : ''} sans tracé` : ''].filter(Boolean).join(', ') + '.');
 }
 /* ---------- trouver un trajet : boucles calculées par l'IGN et circuits connus mis bout à bout ---------- */
-const nf = { open: false, km: null, from: 'home', start: null, via: [], rel: 'any', road: (() => { try { return localStorage.getItem('suivi-footing-axes') === 'any' ? 'any' : 'quiet'; } catch (e) { return 'quiet'; } })(), noRd: false, free: false, often: (() => { try { return localStorage.getItem('suivi-footing-axes-connus') !== '0'; } catch (e) { return true; } })(), pick: null, addr: '', seed: Math.random() * 360, busy: false, msg: '' };
+const nf = { open: false, km: null, from: 'home', start: null, to: '', end: null, via: [], rel: 'any', road: (() => { try { return localStorage.getItem('suivi-footing-axes') === 'any' ? 'any' : 'quiet'; } catch (e) { return 'quiet'; } })(), noRd: false, free: false, often: (() => { try { return localStorage.getItem('suivi-footing-axes-connus') !== '0'; } catch (e) { return true; } })(), pick: null, addr: '', seed: Math.random() * 360, busy: false, msg: '' };
 const IGN_ROUTE = 'https://data.geopf.fr/navigation/itineraire', IGN_GEO = 'https://data.geopf.fr/geocodage/search', DIRS = ['nord', 'nord-est', 'est', 'sud-est', 'sud', 'sud-ouest', 'ouest', 'nord-ouest'];
 const pause = (ms) => new Promise(ok => setTimeout(ok, ms));
 async function ignGet(url) { // null si le service ne trouve rien ; exception s'il est injoignable
@@ -4771,6 +4815,36 @@ function homeOf(E) {
   L.forEach(e => { const n = L.reduce((s, q) => s + (C.haversine(e.LA[0], e.LO[0], q.LA[0], q.LO[0]) < 200 ? q.list.length : 0), 0); if (!best || n > best.n) best = { n, la: e.LA[0], lo: e.LO[0] }; });
   return best;
 }
+/* autres endroits d'où partent vos sorties (un parking, par exemple), à plus de 300 m du départ habituel */
+function startsOf(E) {
+  const h = homeOf(E), K = [];
+  E.filter(e => !e.plan && e.sport === 'Course').forEach(e => { const la = e.LA[0], lo = e.LO[0], n = e.list.length; if (h && C.haversine(la, lo, h.la, h.lo) < 300) return; const k = K.find(q => C.haversine(la, lo, q.la, q.lo) < 300); if (k) { k.n += n; if (n > k.b) { k.b = n; k.nm = nameKm(e); k.la = la; k.lo = lo; } } else K.push({ la, lo, n, b: n, nm: nameKm(e) }); });
+  return K.sort((a, b) => b.n - a.n).slice(0, 8).map(k => Object.assign(k, { v: `k:${k.la.toFixed(5)},${k.lo.toFixed(5)}` }));
+}
+const spotOf = (v, E, pt) => { if (v === 'home') return homeOf(E); if (v === 'pt') return pt; const m = /^k:(-?[\d.]+),(-?[\d.]+)$/.exec(v || ''); return m ? { la: +m[1], lo: +m[2] } : null; };
+/* arrivée demandée ; null : on revient au départ */
+function endOf(E, P) { const Q = spotOf(nf.to, E, nf.end); return Q && P && C.haversine(P.la, P.lo, Q.la, Q.lo) < 150 ? null : Q; }
+/* ---------- partir d'un autre point d'un circuit, ou s'arrêter avant la fin ---------- */
+const baseOf = (e) => e.tmp ? { L: denser(e) } : denseOf(e);
+function nearIx(L, p) { let m = 0, d0 = 1e9; for (let i = 0; i < L.LA.length; i++) { const d = C.haversine(p.la, p.lo, L.LA[i], L.LO[i]); if (d < d0) { d0 = d; m = i; } } return { i: m, d: d0 }; }
+const isRound = (e) => C.haversine(e.LA[0], e.LO[0], e.LA[e.LA.length - 1], e.LO[e.LO.length - 1]) < 200;
+const flip = (l) => ({ LA: l.LA.slice().reverse(), LO: l.LO.slice().reverse() });
+function walkOf(L, round, i, j) { // de i à j en suivant le circuit ; i = j : un tour complet
+  const n = L.LA.length, cut = (a, b) => ({ LA: L.LA.slice(a, b + 1), LO: L.LO.slice(a, b + 1) }), add = (a, b) => ({ LA: a.LA.concat(b.LA), LO: a.LO.concat(b.LO) });
+  if (round) return i < j ? cut(i, j) : add(cut(i, n - 1), cut(0, j));
+  return i <= j ? cut(i, j) : flip(cut(j, i));
+}
+/* le circuit e vu depuis le départ P (et jusqu'à l'arrivée Q) : 0, 1 ou 2 trajets */
+function seenFrom(e, P, Q) {
+  const at0 = C.haversine(P.la, P.lo, e.LA[0], e.LO[0]) < 300, n = e.LA.length, round = isRound(e); if (!Q && at0 && round) return [e];
+  if (Q && at0 && C.haversine(Q.la, Q.lo, e.LA[n - 1], e.LO[n - 1]) < 300 && !round) return [e];
+  if (!Q && !round) return at0 ? [e] : [];
+  const la = [Math.min(...e.LA), Math.max(...e.LA)], lo = [Math.min(...e.LO), Math.max(...e.LO)], far = (p) => p.la < la[0] - .003 || p.la > la[1] + .003 || p.lo < lo[0] - .005 || p.lo > lo[1] + .005; if (far(P) || Q && far(Q)) return [];
+  const B = baseOf(e), a = nearIx(B.L, P), b = Q && nearIx(B.L, Q); if (a.d > 150 || b && b.d > 150) return [];
+  const f = Math.max(.88, Math.min(1.12, e.dist / lineLen(B.L))), mk = (l) => Object.assign({}, e, { tmp: 1, rot: Q ? 2 : 1, LA: l.LA, LO: l.LO, dist: lineLen(l) * f, src: e });
+  if (!Q) return [mk(walkOf(B.L, true, a.i, a.i))];
+  return (round ? [walkOf(B.L, true, a.i, b.i), flip(walkOf(B.L, true, b.i, a.i))] : [walkOf(B.L, false, a.i, b.i)]).filter(l => l.LA.length > 3).map(mk);
+}
 /* garde les boucles bonnes et différentes ; met de côté les moins bonnes */
 function sifter(P, D, seen, want, label) {
   const ok = [], rest = [], old = seen.map(e => cellMap([e])), S = { ok, hit: 0, same: 0, full: () => ok.length >= want };
@@ -4842,6 +4916,29 @@ async function viaLoops(P, V, D, seen, say, want) {
   }
   return S.end();
 }
+/* du départ P à l'arrivée Q, en passant par V, sur la distance D : les lignes droites sont remplacées par des arcs */
+async function oneWays(P, Q, V, D, seen, say, want) {
+  const kx = Math.cos(P.la * Math.PI / 180) * 111195, xy = (p) => [(p.lo - P.lo) * kx, (p.la - P.la) * 111195], S = sifter(P, D, seen, want, b => `Aller simple ${dirOf(P, b)}, ${F.km(b.dist, 1)} km`); let tries = 1;
+  say(trying(0, 1)); let base = await footRoute(P, V, Q); if (!base) return S.end(); if (base.bad && base.off <= 400) base = await calm(base);
+  S.hit++; base.er = Math.abs(base.dist - D) / D; if (base.off > 400) return Object.assign(S.end(), { far: base.off });
+  if (base.dist > D * .95) { if (base.dist > D * 1.12) base.er = .1; S.add(base); return Object.assign(S.end(), { short: base.dist > D * 1.05 ? base.dist : 0 }); }
+  const N = [P].concat(V, [Q]).map(xy), m = N.length - 1, pos = [P].concat(V, [Q]);
+  const W = [1, -1, .5, -.5].flatMap(s => Array.from({ length: m }, (_, i) => [i, s])).concat([[0, 'S'], [0, 'Z']]); // un arc d'un côté ou de l'autre, décalé, ou en S
+  const need = D - base.dist;
+  for (const [g, s] of W) {
+    if (S.full() || nf.cnt > 45) break;
+    const a = N[g], b = N[g + 1], c = Math.max(60, Math.hypot(b[0] - a[0], b[1] - a[1])), ux = (b[0] - a[0]) / c, uy = (b[1] - a[1]) / c; let h = Math.sqrt(Math.max(1, Math.pow((c + need / 1.3) / 2, 2) - c * c / 4)) * .8, lo = 0, hi = 0, best = null;
+    for (let it = 0; it < 5; it++) {
+      const at = (t, y) => ({ la: P.la + (a[1] + uy * c * t + ux * y) / 111195, lo: P.lo + (a[0] + ux * c * t - uy * y) / kx }), M = s === 'S' || s === 'Z' ? [at(.25, h / 2 * (s === 'S' ? 1 : -1)), at(.75, -h / 2 * (s === 'S' ? 1 : -1))] : Math.abs(s) === 1 ? [at(.15, .8 * h * s), at(.5, h * s), at(.85, .8 * h * s)] : [at(s > 0 ? .2 : .8, 1.1 * h * Math.sign(s)), at(s > 0 ? .6 : .4, .7 * h * Math.sign(s))];
+      say(trying(S.ok.length, ++tries)); const mids = V.slice(0, g).concat(M, V.slice(g)); let l = await footRoute(P, mids, Q); if (!l) { h *= .8; continue; }
+      if (l.bad && l.dist > .75 * D && l.dist < 1.12 * D) l = await calm(l);
+      S.hit++; l.er = Math.abs(l.dist - D) / D; const w = l.er + 2 * rkOf(l) / D; if (!best || w < best.w) { best = l; best.w = w; } if (l.er <= (l.bad ? .045 : .03)) break;
+      if (l.dist > D) hi = h; else lo = h; h = lo && hi ? (lo + hi) / 2 : h * Math.max(.4, Math.min(2.2, Math.pow(Math.max(.05, (D - base.dist) / Math.max(50, l.dist - base.dist)), .8)));
+    }
+    S.add(best);
+  }
+  return S.end();
+}
 /* ---------- rallonger ou raccourcir un circuit : on garde le tracé et on remplace un seul morceau ---------- */
 const cumOf = (l) => { const c = [0]; for (let i = 1; i < l.LA.length; i++) c.push(c[i - 1] + C.haversine(l.LA[i - 1], l.LO[i - 1], l.LA[i], l.LO[i])); return c; };
 /* met le détour R à la place du morceau i..j de L, sans aller-retour aux raccords */
@@ -4883,13 +4980,70 @@ async function stretch(e, D, seen, say) {
       const r = o.dist - (d0 - (cl[j] - cl[i])) * f; k = Math.max(1, Math.min(5, Math.max(30, r) / g)); // sinuosité réelle des chemins ici
     }
     if (!best) continue;
-    best.rep = repeatShare(best); const nw = 1 - shareIn(best.D, base), dup = (m) => shareIn(best.D, m) > .6;
+    smooth(best, D); best.rep = repeatShare(best); const nw = 1 - shareIn(best.D, base), dup = (m) => shareIn(best.D, m) > .6;
     if (up && nw < .5 || old.some(dup) || ok.concat(rest).some(o => dup(cellMap([o])))) continue;
     best.share = best.kept / d0;
     (best.er <= .04 && best.rep - rep0 <= .1 && best.rk <= 150 ? ok : rest).push(best);
   }
   rest.sort((a, b) => a.er + a.rep + 4 * a.rk / D - b.er - b.rep - 4 * b.rk / D).forEach(o => { if (ok.length < 3 && o.er <= .1 && o.rep - rep0 <= .3) ok.push(o); });
   return { list: ok, hit };
+}
+/* ---------- démêler un trajet composé de plusieurs morceaux ----------
+   Le trajet est ramené à un réseau : deux passages à moins de 22 m environ sont le même chemin.
+   Un chemin pris 3 ou 4 fois peut toujours l'être 2 fois de moins sans rien couper (même parité, tout reste relié) ;
+   on retrace ensuite d'un seul trait en allant le plus droit possible à chaque carrefour. */
+function netOf(l) {
+  const kx = Math.cos(l.LA[0] * Math.PI / 180), cell = 22 / 111195, N = [], grid = new Map(), G = new Map(), W = [], at = (la, lo) => [Math.floor(la / cell), Math.floor(lo * kx / cell)];
+  const dist = (a, b, c, d) => Math.hypot((c - a) * 111195, (d - b) * 111195 * kx), ek = (a, b) => a < b ? a * 65536 + b : b * 65536 + a, gk = (x, y) => x * 4194304 + y;
+  let s = 0, buf = [], pl = l.LA[0], po = l.LO[0];
+  const see = (la, lo) => {
+    const c = at(la, lo); let m = -1, d0 = 22; for (let x = c[0] - 1; x <= c[0] + 1; x++) for (let y = c[1] - 1; y <= c[1] + 1; y++) for (const i of grid.get(gk(x, y)) || []) { const d = dist(la, lo, N[i][0], N[i][1]); if (d < d0) { d0 = d; m = i; } }
+    if (m < 0) { m = N.length; N.push([la, lo]); const k = gk(c[0], c[1]); if (grid.has(k)) grid.get(k).push(m); else grid.set(k, [m]); }
+    const t = W[W.length - 1]; if (t && t.i === m) { buf.push([la, lo]); return; }
+    const u = W[W.length - 2]; if (u && u.i === m && s - t.s0 < 20) { W.pop(); buf = []; return; } // simple tremblement du GPS
+    if (t) t.g = buf; buf = []; W.push({ i: m, s0: s });
+  };
+  see(pl, po);
+  for (let i = 1; i < l.LA.length; i++) { const d = dist(pl, po, l.LA[i], l.LO[i]), n = Math.max(1, Math.ceil(d / 6)); for (let k = 1; k <= n; k++) { s += d / n; see(pl + (l.LA[i] - pl) * k / n, po + (l.LO[i] - po) * k / n); } pl = l.LA[i]; po = l.LO[i]; }
+  const nb = new Map(), link = (a, b) => { if (!nb.has(a)) nb.set(a, new Set()); nb.get(a).add(b); };
+  for (let k = 1; k < W.length; k++) { const a = W[k - 1].i, b = W[k].i, e = ek(a, b); if (!G.has(e)) { const P = [N[a], ...(W[k - 1].g || []).filter(q => dist(q[0], q[1], N[a][0], N[a][1]) > 7 && dist(q[0], q[1], N[b][0], N[b][1]) > 7), N[b]]; let L = 0; for (let i = 1; i < P.length; i++) L += dist(P[i - 1][0], P[i - 1][1], P[i][0], P[i][1]); G.set(e, { a, b, P, L, n: 0 }); link(a, b); link(b, a); } }
+  const walk = [W[0].i]; // un passage qui saute un point du réseau suit en fait le même chemin
+  for (let k = 1; k < W.length; k++) { const a = W[k - 1].i, b = W[k].i, L = G.get(ek(a, b)).L; let m = -1, d0 = L * 1.18; for (const c of nb.get(a)) if (c !== b && nb.get(b).has(c)) { const d = G.get(ek(a, c)).L + G.get(ek(c, b)).L; if (d < d0) { d0 = d; m = c; } } if (m >= 0) walk.push(m); walk.push(b); }
+  for (let k = 1; k < walk.length; k++) G.get(ek(walk[k - 1], walk[k])).n++;
+  for (const [k, e] of G) if (!e.n) G.delete(k);
+  return { N, G, walk, ek, kx };
+}
+const passMax = (T) => { let d = 0, o = 0; for (const e of T.G.values()) { d += e.L * e.n; if (e.n > 2) o += e.L * (e.n - 2); } return { d, over: o }; }; // mètres parcourus une 3e ou 4e fois
+/* un seul trait par tous les morceaux restants, de a à b */
+function oneStroke(T, cnt, a) {
+  const { N, G, ek, kx } = T, A = new Map(), put = (x, y, k) => { if (!A.has(x)) A.set(x, []); A.get(x).push([y, k]); }, left = new Map(); let tot = 0;
+  for (const [k, n] of cnt) if (n > 0) { const e = G.get(k); put(e.a, e.b, k); put(e.b, e.a, k); left.set(k, n); tot += n; }
+  const dir = (x, y) => Math.atan2((N[y][1] - N[x][1]) * kx, N[y][0] - N[x][0]), turn = (p, x, y) => { let d = Math.abs(dir(p, x) - dir(x, y)); return d > Math.PI ? 2 * Math.PI - d : d; };
+  const go = (x0) => { const R = [x0]; let p = -1, x = x0; for (;;) { let b = null, s0 = 99; for (const [y, k] of A.get(x) || []) if (left.get(k) > 0) { const s = p < 0 ? 0 : y === p ? 9 : turn(p, x, y); if (s < s0) { s0 = s; b = [y, k]; } } if (!b) return R; left.set(b[1], left.get(b[1]) - 1); tot--; p = x; x = b[0]; R.push(x); } };
+  let W = go(a), guard = 0;
+  while (tot > 0 && guard++ < 500) { // petites boucles oubliées : on les insère là où le trajet passe, de préférence sans demi-tour
+    let best = null; for (let i = 0; i < W.length; i++) { const x = W[i]; if (!(A.get(x) || []).some(([, k]) => left.get(k) > 0)) continue; for (const [y, k] of A.get(x)) if (left.get(k) > 0) { const s = (i && W[i - 1] === y ? 9 : 0) + (i < W.length - 1 && W[i + 1] === y ? 1 : 0); if (!best || s < best.s) best = { i, s }; } }
+    if (!best) return null; const S = go(W[best.i]); if (S[S.length - 1] !== W[best.i]) return null; W = W.slice(0, best.i).concat(S, W.slice(best.i + 1));
+  }
+  return tot ? null : W;
+}
+function untangle(l, D, keep) {
+  const T = netOf(l), m0 = passMax(T), { N, G, walk, ek } = T, f = l.dist ? l.dist / m0.d : 1, a = walk[0], z = walk[walk.length - 1], cnt = new Map(); if (walk.length < 4) return null;
+  let d = 0, rep = 0; for (const [k, e] of G) { const n = e.n > 2 ? e.n - 2 * Math.floor((e.n - 1) / 2) : e.n; cnt.set(k, n); d += n * e.L; if (n > 1) rep += e.L; }
+  const must = [a, z].concat((keep || []).map(q => { let m = 0, b = 1e9; N.forEach((p, i) => { const v = C.haversine(p[0], p[1], q.la, q.lo); if (v < b) { b = v; m = i; } }); return m; })), hold = new Set(must);
+  const J = (d, rep) => Math.abs(d * f - D) / D + .5 * rep / d, nbs = () => { const M = new Map(); for (const [k, n] of cnt) if (n > 0) { const e = G.get(k); [[e.a, e.b], [e.b, e.a]].forEach(([x, y]) => { if (!M.has(x)) M.set(x, []); M.get(x).push([y, k]); }); } return M; };
+  const whole = (M, no) => { const S = new Set([a]), Q = [a]; while (Q.length) for (const [y, k] of M.get(Q.pop()) || []) if (!no.has(k) && !S.has(y)) { S.add(y); Q.push(y); } if (must.some(x => !S.has(x))) return false; for (const [k, n] of cnt) if (n > 0 && !no.has(k) && !S.has(G.get(k).a)) return false; return true; };
+  let cut = 0; for (let t = 0; t < 12; t++) { // tronçons faits deux fois dont on peut se passer
+    const M = nbs(), done = new Set(); let best = null;
+    for (const [k0, n0] of cnt) { if (n0 !== 2 || done.has(k0)) continue; const ch = new Set([k0]); done.add(k0); let L = G.get(k0).L;
+      for (const s of [G.get(k0).a, G.get(k0).b]) { let x = s, k = k0; while (!hold.has(x)) { const q = M.get(x); if (q.length !== 2) break; const nx = q[0][1] === k ? q[1] : q[0]; if (cnt.get(nx[1]) !== 2 || ch.has(nx[1])) break; k = nx[1]; ch.add(k); done.add(k); L += G.get(k).L; x = nx[0]; } }
+      if (L < 30) continue; const nd = d - 2 * L, nr = rep - L; if (nd <= 0) continue; const g = J(d, rep) - J(nd, nr); if (g > .004 && (!best || g > best.g) && whole(M, ch)) best = { g, ch, L }; }
+    if (!best) break; best.ch.forEach(k => cnt.set(k, 0)); d -= 2 * best.L; rep -= best.L; cut += best.L;
+  }
+  if (m0.over < 40 && !cut) return null; // rien à démêler
+  const W = oneStroke(T, cnt, a); if (!W || W[W.length - 1] !== z) return null;
+  const LA = [N[a][0]], LO = [N[a][1]]; for (let i = 1; i < W.length; i++) { const e = G.get(ek(W[i - 1], W[i])), P = e.a === W[i - 1] ? e.P : e.P.slice().reverse(); for (let k = 1; k < P.length; k++) { LA.push(P[k][0]); LO.push(P[k][1]); } }
+  return { LA, LO, dist: d * f, over0: m0.over * f };
 }
 /* ---------- combiner ses propres circuits, sans Internet ----------
    Un autre circuit qui touche le premier à deux endroits peut en remplacer un morceau ; s'il le touche une fois et qu'il boucle, on l'ajoute en entier. */
@@ -4900,7 +5054,9 @@ function denser(l) { // un point tous les 20 m au plus
 }
 const denseCache = new Map();
 function denseOf(e) { const c = denseCache.get(e.key); if (c && c.src === e.LA) return c; const L = denser(e), q = { src: e.LA, L, cl: cumOf(L), box: [Math.min(...L.LA), Math.max(...L.LA), Math.min(...L.LO), Math.max(...L.LO)] }; denseCache.set(e.key, q); return q; }
-function ownVariants(e, D, E, skip, deep) {
+/* remplace le tracé par sa version démêlée */
+function smooth(o, D, keep) { const q = untangle(o, D, keep); if (q) { o.LA = q.LA; o.LO = q.LO; o.dist = q.dist; o.er = Math.abs(o.dist - D) / D; } return o; }
+function ownVariants(e, D, E, skip, deep, keep) {
   const base = e.tmp ? { L: denser(e), cl: null } : denseOf(e); if (!base.cl) { base.cl = cumOf(base.L); base.box = [Math.min(...base.L.LA), Math.max(...base.L.LA), Math.min(...base.L.LO), Math.max(...base.L.LO)]; }
   const L = base.L, cl = base.cl, n = L.LA.length, d0 = cl[n - 1], f = Math.max(.88, Math.min(1.12, e.dist / d0)), up = D > e.dist, gain = .75 * Math.abs(D - e.dist), rep0 = repeatShare(L), kx = Math.cos(L.LA[0] * Math.PI / 180), M = 111195 / 25, hash = new Map();
   const cx = (la) => Math.floor(la * M), cy = (lo) => Math.floor(lo * kx * M);
@@ -4933,25 +5089,25 @@ function ownVariants(e, D, E, skip, deep) {
   }
   cand.sort((p, r) => Math.abs(p.tot - D) - Math.abs(r.tot - D)); const all = [], cuts = [];
   for (const c of cand) {
-    if (all.length >= 60) break;
+    if (all.length >= 60 || all.length >= 14 && Math.abs(c.tot - D) > .06 * D && all.filter(o => o.sc < .1).length >= 5) break; // assez de bonnes solutions
     if (!c.b) { if (cuts.length >= 6 || cuts.some(o => Math.abs(cl[o.i] - cl[c.i]) < 200 && Math.abs(cl[o.j] - cl[c.j]) < 200)) continue; cuts.push(c); }
     let DA = [], DO = []; if (c.b) { const B = denseOf(c.b).L, N = B.LA.length; for (let k = c.u; k <= c.v; k++) { DA.push(B.LA[k % N]); DO.push(B.LO[k % N]); } if (c.rev) { DA.reverse(); DO.reverse(); } }
     const o = { LA: L.LA.slice(0, c.i + 1).concat(DA, L.LA.slice(c.j)), LO: L.LO.slice(0, c.i + 1).concat(DO, L.LO.slice(c.j)), dist: c.tot, D: DA.length > 1 ? { LA: DA, LO: DO } : { LA: L.LA.slice(c.i, c.j + 1), LO: L.LO.slice(c.i, c.j + 1) }, share: (d0 - c.sw) / d0, via: c.b ? [c.b] : [], er: Math.abs(c.tot - D) / D };
-    o.rep = repeatShare(o); o.sc = o.er + Math.max(0, o.rep - rep0) + .05 * (1 - o.share); if (o.rep - rep0 <= .3) all.push(o);
+    o.rep = repeatShare(o); if (o.rep > .03) { smooth(o, D, keep); o.rep = repeatShare(o); } o.sc = o.er + Math.max(0, o.rep - rep0) + .2 * o.rep + .05 * (1 - o.share); if (o.rep - rep0 <= .3) all.push(o);
   }
   if (deep && up) { // encore trop court : on ajoute un second circuit au meilleur résultat
     const S = all.slice().sort((p, q) => p.sc - q.sc), far = !S.length || S[0].er > .04, T = far ? all.filter(o => o.dist < D).sort((p, q) => q.dist - .5 * D * q.rep - p.dist + .5 * D * p.rep).slice(0, 4) : [];
-    for (const o of T) for (const p of ownVariants({ key: '', tmp: 1, LA: o.LA, LO: o.LO, dist: o.dist }, D, E, new Set([e.key].concat(o.via.map(b => b.key))), false)) if (p.er < o.er - .02) { p.via = o.via.concat(p.via); p.share *= o.share; p.sc = p.er + Math.max(0, p.rep - rep0) + .05 * (1 - p.share) + .02; all.push(p); }
+    for (const o of T) for (const p of ownVariants({ key: '', tmp: 1, LA: o.LA, LO: o.LO, dist: o.dist }, D, E, new Set([e.key].concat(o.via.map(b => b.key))), false, keep)) if (p.er < o.er - .02) { p.via = o.via.concat(p.via); p.share *= o.share; p.sc = p.er + Math.max(0, p.rep - rep0) + .2 * p.rep + .05 * (1 - p.share) + .02; all.push(p); }
   }
   const out = []; all.sort((p, q) => p.sc - q.sc);
   for (const o of all) { if (out.length >= 3) break; if (o.er > .2 || o.sc > .35) continue; if (!out.some(p => shareIn(o.D, cellMap([p.D])) > .6 && Math.abs(o.dist - p.dist) < .08 * D)) { o.base = e; out.push(o); } }
   return out;
 }
 /* pour « Trouver un trajet » : circuits existants proches de la longueur, puis combinaisons */
-function ownIdeas(E, P, D, V) {
-  const S = E.filter(e => !e.gen && (e.plan || e.sport === 'Course') && C.haversine(P.la, P.lo, e.LA[0], e.LO[0]) < 300), out = S.filter(e => Math.abs(e.dist - D) <= .1 * D && passBy(e, V)).sort((a, b) => Math.abs(a.dist - D) - Math.abs(b.dist - D)).slice(0, 2).map(e => ({ is: e, dist: e.dist, er: Math.abs(e.dist - D) / D }));
-  const C2 = []; S.filter(e => e.dist < 1.15 * D && e.dist > .3 * D && Math.abs(e.dist - D) > .02 * D).sort((a, b) => Math.abs(a.dist - D) - Math.abs(b.dist - D)).slice(0, 5).forEach(e => ownVariants(e, D, E, null, true).forEach(o => { if (passBy(o, V)) C2.push(o); }));
-  C2.forEach(o => { o.sc = o.er + .5 * o.rep; }); C2.sort((a, b) => a.sc - b.sc); const maps = out.map(o => cellMap([o.is]));
+function ownIdeas(E, P, D, V, Q) {
+  const S = E.filter(e => !e.gen && (e.plan || e.sport === 'Course')).flatMap(e => seenFrom(e, P, Q)), same = (e) => e.rot ? { LA: e.LA, LO: e.LO, dist: e.dist, base: e.src, via: [], share: 1, rep: repeatShare(e), er: Math.abs(e.dist - D) / D, rot: e.rot } : { is: e, dist: e.dist, er: Math.abs(e.dist - D) / D }, out = S.filter(e => Math.abs(e.dist - D) <= .1 * D && passBy(e, V)).sort((a, b) => Math.abs(a.dist - D) - Math.abs(b.dist - D)).slice(0, 2).map(same);
+  const C2 = []; S.filter(e => e.dist < 1.15 * D && e.dist > .3 * D && Math.abs(e.dist - D) > .02 * D).sort((a, b) => Math.abs(a.dist - D) - Math.abs(b.dist - D)).slice(0, 5).forEach(e => ownVariants(e, D, E, e.rot ? new Set([e.key]) : null, true, V).forEach(o => { if (e.rot) { o.rot = e.rot; o.base = e.src; } if (passBy(o, V)) C2.push(o); }));
+  C2.forEach(o => { o.sc = o.er + .5 * o.rep; }); C2.sort((a, b) => a.sc - b.sc); const maps = out.map(o => cellMap([o.is || o]));
   for (const o of C2) { if (out.length >= 4) break; if (maps.some(m => shareIn(o, m) > .85)) continue; maps.push(cellMap([o])); out.push(o); }
   return out;
 }
@@ -4966,12 +5122,12 @@ async function eleFrom(src, l) {
 }
 /* range une combinaison choisie dans « Générés » */
 async function keepOwn(o) {
-  const e = o.base, root = (e.p && e.p.base && e.p.base.n) || e.name, q = await addPlan({ _track: { lat: o.LA, lon: o.LO, ele: await eleFrom([e].concat(o.via), o).catch(() => null) }, name: `${root.slice(0, 50)}, ${o.dist > e.dist ? 'rallongé' : 'raccourci'} à ${F.km(o.dist, 1)} km` }, { la: o.LA[0], lo: o.LO[0], lab: '', ask: '', rep: Math.round(o.rep * 100) / 100, two: 0, k: '' }, { k: e.key, n: e.name.slice(0, 80), s: Math.round(o.share * 100) / 100, v: o.via.map(nameKm).join(' et ').slice(0, 120) });
-  q.p.dist = Math.round(o.dist); const twin = state.plans.filter(p => p !== q.p && p.name.replace(/ \(\d+\)$/, '') === q.p.name).length; if (twin) q.p.name += ` (${twin + 1})`;
+  const e = o.base, root = (e.p && e.p.base && e.p.base.n) || e.name, q = await addPlan({ _track: { lat: o.LA, lon: o.LO, ele: await eleFrom([e].concat(o.via), o).catch(() => null) }, name: `${root.slice(0, 50)}, ${o.rot && o.share === 1 && !o.via.length ? (o.rot === 2 ? 'aller simple de ' : 'autre départ, ') : o.dist > e.dist ? 'rallongé à ' : 'raccourci à '}${F.km(o.dist, 1)} km` }, { la: o.LA[0], lo: o.LO[0], lab: '', ask: '', rep: Math.round(o.rep * 100) / 100, two: 0, k: '', ea: o.rot === 2 ? o.LA[o.LA.length - 1] : undefined, eo: o.rot === 2 ? o.LO[o.LO.length - 1] : undefined }, { k: e.key, n: e.name.slice(0, 80), s: Math.round(o.share * 100) / 100, v: o.via.map(nameKm).join(' et ').slice(0, 120) });
+  if (o.rd) q.p.rd = o.rd; q.p.dist = Math.round(o.dist); const twin = state.plans.filter(p => p !== q.p && p.name.replace(/ \(\d+\)$/, '') === q.p.name).length; if (twin) q.p.name += ` (${twin + 1})`;
   save(); return q.p;
 }
 const nameKm = (b) => /\d ?km/i.test(b.name) ? b.name : `${b.name} (${F.km(b.dist, 1)} km)`;
-const ideaHtml = (S, D) => (S || []).map((o, i) => { const df = (o.dist - D) / 1000, n = o.is ? o.is.list.length : 0; return `<button type="button" class="sg" data-sg="${i}"><b>${F.km(o.dist, 1)} km</b><span>${o.is ? `${esc(o.is.name)}${n ? `, couru ${n} fois` : ', à faire'}` : `${o.solo ? '' : `« ${esc(nameKm(o.base))} » `}${o.via.length ? 'avec ' + o.via.map(b => `« ${esc(nameKm(b))} »`).join(' et ') : 'en coupant une partie'}`}<small>${[Math.abs(df) < .15 ? 'la bonne longueur' : `${dec(Math.abs(df), 1)} km de ${df > 0 ? 'plus' : 'moins'} que demandé`, !o.is && o.solo ? `garde ${Math.round(o.share * 100)} % du circuit` : '', o.rep > .15 ? `${Math.round(o.rep * 100)} % en aller-retour` : ''].filter(Boolean).join(' · ')}</small></span></button>`; }).join('');
+const ideaHtml = (S, D) => (S || []).map((o, i) => { const df = (o.dist - D) / 1000, n = o.is ? o.is.list.length : 0; return `<button type="button" class="sg" data-sg="${i}"><b>${F.km(o.dist, 1)} km</b><span>${o.is ? `${esc(o.is.name)}${n ? `, couru ${n} fois` : ', à faire'}` : `${o.solo ? '' : `« ${esc(nameKm(o.base))} » `}${o.via.length ? 'avec ' + o.via.map(b => `« ${esc(nameKm(b))} »`).join(' et ') : o.rot && o.share === 1 ? (o.rot === 2 ? 'jusqu’à l’arrivée choisie' : 'en partant d’ailleurs') : 'en coupant une partie'}`}<small>${[Math.abs(df) < .15 ? 'la bonne longueur' : `${dec(Math.abs(df), 1)} km de ${df > 0 ? 'plus' : 'moins'} que demandé`, !o.is && o.solo ? `garde ${Math.round(o.share * 100)} % du circuit` : '', o.rep > .15 ? `${Math.round(o.rep * 100)} % en aller-retour` : ''].filter(Boolean).join(' · ')}</small></span></button>`; }).join('');
 /* cherche, calcule le relief et range les variantes ; renvoie { list, err } */
 async function stretchSave(e, E, km, say) {
   const D = km * 1000, root = (e.p && e.p.base && e.p.base.n) || e.name, mine = E.filter(q => q.p && q.p.base && q.p.base.k === e.key && Math.abs(q.dist - D) <= .06 * D); let G, err = ''; nf.noRd = nf.free = false; nf.cnt = 0;
@@ -4992,13 +5148,13 @@ const NO_RD = 'L’IGN n’a pas pu donner le type des routes cette fois : les g
 /* point de départ demandé ; une adresse déjà cherchée est relue dans les trajets enregistrés */
 function startOf(E) {
   if (nf.from === 'home') return homeOf(E);
-  if (nf.from === 'pt') return nf.start;
+  if (nf.from === 'pt' || /^k:/.test(nf.from)) return spotOf(nf.from, E, nf.start);
   const a = C.norm(nf.addr).trim(), p = a && state.plans.find(q => q.gen && q.gen.ask === a); return p ? { la: p.gen.la, lo: p.gen.lo, lab: p.gen.lab, ask: a } : null;
 }
 /* trajets générés déjà enregistrés pour ce départ et cette longueur */
 function savedFor(E) {
-  const P = startOf(E), D = nf.km * 1000; if (!P) return [];
-  return E.filter(e => e.gen && Math.abs(e.dist - D) <= .06 * D && C.haversine(P.la, P.lo, e.gen.la, e.gen.lo) < 300 && passBy(e, nf.via) && (nf.road !== 'quiet' || e.rd && e.rd.m <= 400));
+  const P = startOf(E), D = nf.km * 1000, Q = endOf(E, P); if (!P) return [];
+  return E.filter(e => e.gen && Math.abs(e.dist - D) <= .06 * D && C.haversine(P.la, P.lo, e.gen.la, e.gen.lo) < 300 && (Q ? !!e.gen.ea && C.haversine(Q.la, Q.lo, e.gen.ea, e.gen.eo) < 300 : !e.gen.ea) && passBy(e, nf.via) && (nf.road !== 'quiet' || e.rd && e.rd.m <= 400));
 }
 async function findRoutes(E, say) {
   const D = nf.km * 1000, V = nf.via.slice(), want = nf.rel === 'any' ? 3 : 6; let P = startOf(E), cmp = 0; nf.noRd = nf.free = false; nf.cnt = 0;
@@ -5008,10 +5164,10 @@ async function findRoutes(E, say) {
     P = { la: f.geometry.coordinates[1], lo: f.geometry.coordinates[0], lab: String(f.properties.label || '').slice(0, 120), ask: C.norm(nf.addr).trim().slice(0, 120) };
   }
   if (!P) return { err: 'Aucun départ connu. Choisissez une adresse.' };
-  const two = []; let G = { list: [], hit: 0, same: 0 }, err = '';
+  const two = [], Q = endOf(E, P); let G = { list: [], hit: 0, same: 0 }, err = '';
   try {
-    G = V.length ? await viaLoops(P, V, D, savedFor(E), say, want) : await ignLoops(P, D, nf.seed, savedFor(E), say, want);
-    if (G.far) err = `Un des passages est à ${F.int(Math.round(G.far / 10) * 10)} m du chemin le plus proche. Posez-le sur un chemin ou une route.`; else if (G.short) err = `En passant par là, la boucle la plus courte fait déjà ${F.km(G.short, 1)} km.`; else
+    G = Q ? await oneWays(P, Q, V, D, savedFor(E), say, want) : V.length ? await viaLoops(P, V, D, savedFor(E), say, want) : await ignLoops(P, D, nf.seed, savedFor(E), say, want);
+    if (G.far) err = `Un des passages est à ${F.int(Math.round(G.far / 10) * 10)} m du chemin le plus proche. Posez-le sur un chemin ou une route.`; else if (G.short) err = `${Q ? 'D’un point à l’autre, le trajet le plus court' : 'En passant par là, la boucle la plus courte'} fait déjà ${F.km(G.short, 1)} km.`; else
     if (!G.hit) err = 'L’IGN ne trouve pas de chemin autour de ce départ. Le service ne couvre que la France.';
     else if (!G.list.length && G.same) err = 'L’IGN ne trouve rien de vraiment différent des trajets déjà enregistrés. Changez un peu la distance ou le départ.';
     if (G.list.length) say('Calcul du dénivelé…');
@@ -5024,7 +5180,7 @@ async function findRoutes(E, say) {
   } catch (e) { err = navigator.onLine === false ? 'Pas de connexion Internet : l’IGN est injoignable, mais vos propres circuits restent proposés.' : 'Le service d’itinéraires de l’IGN n’a pas répondu. Réessayez dans quelques minutes.'; }
   const list = [];
   for (const o of G.list.concat(two)) { // rangés tout de suite : rien à redemander plus tard
-    const q = await addPlan({ _track: { lat: o.LA, lon: o.LO, ele: o.ele || null }, name: o.name }, { la: P.la, lo: P.lo, lab: P.lab || '', ask: P.ask || '', rep: Math.round((o.rep || 0) * 100) / 100, two: o.two ? 1 : 0, k: o.k || '' });
+    const q = await addPlan({ _track: { lat: o.LA, lon: o.LO, ele: o.ele || null }, name: o.name }, { la: P.la, lo: P.lo, lab: P.lab || '', ask: P.ask || '', rep: Math.round((o.rep || 0) * 100) / 100, two: o.two ? 1 : 0, k: o.k || '', ea: Q ? Q.la : undefined, eo: Q ? Q.lo : undefined });
     if (q && o.bad) q.p.rd = rdOf(o); if (q && q.dup && q.p.gen && o.bad) list.push(q.p); // déjà connu : ses routes viennent d'être vérifiées
     if (q && !q.dup) { if (o.two) { q.p.dist = Math.round(o.dist); if (!q.p.elev) { q.p.elev = o.elev ? Math.round(o.elev) : null; if (q.p.elev) q.p.ele = 1; } }
       const twin = state.plans.filter(p => p !== q.p && (p.name === q.p.name || p.name.replace(/ \(\d+\)$/, '') === q.p.name)).length; if (twin) q.p.name += ` (${twin + 1})`;
@@ -5036,11 +5192,13 @@ async function findRoutes(E, say) {
 }
 function findBox(E, ctl, after) {
   const d = document.createElement('details'); d.className = 'nv-f'; d.open = nv.make;
-  const N = nextRuns(Date.now()), foot = N && N.foot, home = homeOf(E);
+  const N = nextRuns(Date.now()), foot = N && N.foot, home = homeOf(E), KS = startsOf(E), kOpt = (v) => KS.length ? `<optgroup label="Départs de vos autres sorties">${KS.map(k => `<option value="${k.v}"${v === k.v ? ' selected' : ''}>${esc(k.nm.slice(0, 40))} · ${k.n} sortie${k.n > 1 ? 's' : ''}</option>`).join('')}</optgroup>` : '';
+  if (/^k:/.test(nf.from) && !KS.some(k => k.v === nf.from)) nf.from = 'home'; if (/^k:/.test(nf.to) && !KS.some(k => k.v === nf.to) || nf.to === 'pt' && !nf.end) nf.to = '';
   if (nf.km == null) nf.km = foot ? foot.x : 10;
   if (nf.from === 'home' && !home) nf.from = 'addr'; if (nf.from === 'pt' && !E.length) nf.from = 'addr';
   d.innerHTML = `<summary>Trouver un trajet</summary><form><label><span>Distance (km)</span><input type="number" id="nf-km" min="2" max="45" step="0.5" required value="${nf.km}"></label>
-    <label><span>Départ</span><select id="nf-from">${[home && ['home', 'Mon départ habituel'], E.length && ['pt', 'Un point sur la carte…'], ['addr', 'Une adresse…']].filter(Boolean).map(o => `<option value="${o[0]}"${nf.from === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
+    <label><span>Départ</span><select id="nf-from">${[home && ['home', 'Mon départ habituel'], E.length && ['pt', 'Un point sur la carte…'], ['addr', 'Une adresse…']].filter(Boolean).map(o => `<option value="${o[0]}"${nf.from === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}${kOpt(nf.from)}</select></label>
+    <label><span>Arrivée</span><select id="nf-to"><option value="">Revenir au départ</option>${[home && ['home', 'Mon départ habituel'], E.length && ['pt', 'Un point sur la carte…']].filter(Boolean).map(o => `<option value="${o[0]}"${nf.to === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}${kOpt(nf.to)}</select></label>
     <label class="nf-a"><span>Adresse et commune</span><input type="search" id="nf-addr" value="${esc(nf.addr)}" placeholder="place de la mairie, Annecy"></label>
     <label><span>Relief</span><select id="nf-rel">${[['any', 'Peu importe'], ['flat', 'Plutôt plat'], ['hill', 'Plutôt vallonné']].map(o => `<option value="${o[0]}"${nf.rel === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
     <label><span>Routes</span><select id="nf-road">${[['quiet', 'Éviter les grands axes'], ['any', 'Peu importe']].map(o => `<option value="${o[0]}"${nf.road === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
@@ -5050,23 +5208,24 @@ function findBox(E, ctl, after) {
     <p class="chart-hint">Des boucles tracées par l’IGN sur les routes et chemins ouverts aux piétons. « Éviter les grands axes » s’appuie sur le classement des routes de l’IGN, hors agglomération ; en ville, toutes les rues restent permises. Vos propres circuits ne sont pas vérifiés. L’IGN ne connaît presque aucune piste cyclable le long des grandes routes : c’est à vous d’autoriser celles que vous jugez sûres. La page ne connaît ni la circulation, ni les accotements, ni l’état des chemins : regardez le tracé avant de partir. Le départ et les trajets sont envoyés à l’IGN, sans nom. Les trajets trouvés restent dans l’onglet « Générés » : les revoir n’envoie rien.</p>`;
   const show = (msg, k) => { nf.msg = msg; Object.assign(nv, { min: Math.floor(nf.km * .88 * 2) / 2, max: Math.ceil(nf.km * 1.12 * 2) / 2, st: 'gen', sp: 'all', q: '', zone: false, sort: nf.rel === 'any' ? 'last' : nf.rel, sel: k, view: null }); };
   let have = [], ot = 0, S = null;
-  const own = () => { clearTimeout(ot); if (!d.open || !E.length) return; ot = setTimeout(() => { if (!d.isConnected) return; const P = startOf(E), b = $('.nf-sg', d); S = P ? ownIdeas(E, P, nf.km * 1000, nf.via) : []; b.innerHTML = S.length ? '<p class="sg-h">Avec vos circuits, sans Internet</p>' + ideaHtml(S, nf.km * 1000) : P ? '<p class="muted">Vos circuits ne donnent rien de proche à cette longueur : essayez l’IGN.</p>' : ''; }, 350); };
+  const own = () => { clearTimeout(ot); if (!d.open || !E.length) return; ot = setTimeout(() => { if (!d.isConnected) return; const P = startOf(E), b = $('.nf-sg', d); S = P ? ownIdeas(E, P, nf.km * 1000, nf.via, endOf(E, P)) : []; b.innerHTML = S.length ? '<p class="sg-h">Avec vos circuits, sans Internet</p>' + ideaHtml(S, nf.km * 1000) : P ? '<p class="muted">Vos circuits ne donnent rien de proche à cette longueur : essayez l’IGN.</p>' : ''; }, 350); };
   const q = (x) => $(x, d), sync = () => {
     q('.nf-ok').hidden = nf.road !== 'quiet'; q('.nf-okl').innerHTML = `${E.length ? '<button type="button" class="btn" id="nf-paint">Colorier sur la carte…</button>' : ''}${state.okr.length ? `<span>${kmTxt(okrKm())} autorisés à la main</span><button type="button" class="btn ghost" id="nf-okx">Tout effacer</button>` : ''}`;
     have = savedFor(E); const n = have.length;
-    if (E.length) q('#nf-vl').innerHTML = (nf.from === 'pt' && nf.start ? '<button type="button" class="nf-c s" data-v="s">Départ posé <u>déplacer</u></button>' : '') + nf.via.map((v, i) => `<button type="button" class="nf-c" data-v="${i}" aria-label="Retirer le passage ${i + 1}">Passage ${i + 1} <b aria-hidden="true">×</b></button>`).join('');
+    if (E.length) q('#nf-vl').innerHTML = (nf.from === 'pt' && nf.start ? '<button type="button" class="nf-c s" data-v="s">Départ posé <u>déplacer</u></button>' : '') + (nf.to === 'pt' && nf.end ? '<button type="button" class="nf-c e" data-v="e">Arrivée posée <u>déplacer</u></button>' : '') + nf.via.map((v, i) => `<button type="button" class="nf-c" data-v="${i}" aria-label="Retirer le passage ${i + 1}">Passage ${i + 1} <b aria-hidden="true">×</b></button>`).join('');
     q('[type=submit]').textContent = n ? (n > 1 ? `Voir les ${n} enregistrés` : 'Voir le trajet enregistré') : 'Chercher avec l’IGN'; q('#nf-new').hidden = !n; own();
-    q('.nf-h').textContent = n ? `Vous avez déjà ${n} trajet${n > 1 ? 's' : ''} d’environ ${km1(nf.km)} km depuis ce départ${nf.road === 'quiet' ? ', grands axes vérifiés' : ''}${nf.via.length ? ', avec ' + (nf.via.length > 1 ? 'ces passages' : 'ce passage') : ''}.` : ''; q('.nf-a').hidden = nf.from !== 'addr'; const top = N && N.P && N.P.L.length ? maxKm(N.P.L.filter(a => a.date > Date.now() - 56 * 86400000)) : 0; q('.nf-w').innerHTML = top && nf.km > top * 1.2 && nf.km - top > 2 ? `<b>${km1(nf.km)} km, c’est un grand saut</b> : votre plus longue sortie des 8 dernières semaines fait ${dec(top, 1)} km${foot && foot.role === 'long' ? `, et la courbe conseille ${span2(foot.lo, foot.hi, km1, ' km')}` : ''}. Montez plutôt par étapes, ou coupez le trajet en marchant.` : ''; };
+    q('.nf-h').textContent = n ? `Vous avez déjà ${n} trajet${n > 1 ? 's' : ''} d’environ ${km1(nf.km)} km depuis ce départ${nf.to && endOf(E, startOf(E)) ? ', vers cette arrivée' : ''}${nf.road === 'quiet' ? ', grands axes vérifiés' : ''}${nf.via.length ? ', avec ' + (nf.via.length > 1 ? 'ces passages' : 'ce passage') : ''}.` : ''; q('.nf-a').hidden = nf.from !== 'addr'; const top = N && N.P && N.P.L.length ? maxKm(N.P.L.filter(a => a.date > Date.now() - 56 * 86400000)) : 0; q('.nf-w').innerHTML = top && nf.km > top * 1.2 && nf.km - top > 2 ? `<b>${km1(nf.km)} km, c’est un grand saut</b> : votre plus longue sortie des 8 dernières semaines fait ${dec(top, 1)} km${foot && foot.role === 'long' ? `, et la courbe conseille ${span2(foot.lo, foot.hi, km1, ' km')}` : ''}. Montez plutôt par étapes, ou coupez le trajet en marchant.` : ''; };
   sync();
   d.addEventListener('toggle', own);
   q('.nf-sg').addEventListener('click', e => { const b = e.target.closest('[data-sg]'); if (b && S) ctl.preview(S[+b.dataset.sg]); });
   q('#nf-km').addEventListener('input', e => { const v = parseFloat(e.target.value); if (v > 0) { nf.km = v; sync(); } });
   q('#nf-from').addEventListener('change', e => { nf.from = e.target.value; sync(); if (nf.from === 'addr') q('#nf-addr').focus(); if (nf.from === 'pt' && !nf.start) ctl.pick('start'); else ctl.pins(); });
+  q('#nf-to').addEventListener('change', e => { nf.to = e.target.value; sync(); if (nf.to === 'pt' && !nf.end) ctl.pick('end'); else ctl.pins(); });
   q('#nf-often').addEventListener('change', e => { nf.often = e.target.checked; try { localStorage.setItem('suivi-footing-axes-connus', nf.often ? '1' : '0'); } catch (x) { /* stockage refusé */ } nf.msg = ''; keepScroll(render); });
   q('.nf-okl').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'nf-paint') { ctl.brush(); return; } const old = state.okr; state.okr = []; save(); keepScroll(render); toast('Choix effacés.', () => { state.okr = old; save(); keepScroll(render); }); });
   q('#nf-road').addEventListener('change', e => { nf.road = e.target.value; try { localStorage.setItem('suivi-footing-axes', nf.road); } catch (x) { /* stockage refusé */ } sync(); });
   q('#nf-rel').addEventListener('change', e => { nf.rel = e.target.value; sync(); });
-  if (E.length) { q('#nf-pick').addEventListener('click', () => ctl.pick('via')); q('#nf-vl').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; if (b.dataset.v === 's') { ctl.pick('start'); return; } nf.via.splice(+b.dataset.v, 1); sync(); ctl.pins(); }); }
+  if (E.length) { q('#nf-pick').addEventListener('click', () => ctl.pick('via')); q('#nf-vl').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; if (b.dataset.v === 's') { ctl.pick('start'); return; } if (b.dataset.v === 'e') { ctl.pick('end'); return; } nf.via.splice(+b.dataset.v, 1); sync(); ctl.pins(); }); }
   ctl.sync = sync;
   q('#nf-addr').addEventListener('input', e => { nf.addr = e.target.value; sync(); });
   q('form').addEventListener('submit', e => { e.preventDefault(); if (nf.busy) return; sync(); if (!have.length) { search(); return; } show('', have.slice().sort((a, b) => nf.rel === 'any' ? b.p.added - a.p.added : ((a.elev == null ? 1e9 : a.elev / a.dist) - (b.elev == null ? 1e9 : b.elev / b.dist)) * (nf.rel === 'flat' ? 1 : -1))[0].key); after(); });
@@ -5111,13 +5270,52 @@ function renderNav(root) {
       preview: (o) => {
         if (!map) return; if (o.is) { nv.st = 'all'; nv.min = nv.max = null; nv.q = ''; nv.zone = false; if (nv.make) { nv.make = false; nv.sel = o.is.key; nv.view = null; render(); return; } pick(o.is.key, true); const li = $('#nv-l li.on', w); if (li) li.scrollIntoView({ block: 'nearest' }); return; }
         ctl.stop(); ctl.unprev(); o.rk = o.base.key; map._tmp(o);
-        const p = document.createElement('div'); p.className = 'map-pick map-pv'; p.innerHTML = `<span role="status">${F.km(o.dist, 1)} km${o.via.length ? ', avec ' + o.via.map(b => esc(nameKm(b))).join(' et ') : ''}</span><button type="button" class="btn sm primary">Garder</button><button type="button" class="btn sm">Fermer</button>`;
-        const [k, c] = $$('button', p); c.addEventListener('click', () => ctl.unprev());
-        k.addEventListener('click', async () => { k.disabled = true; const q = await keepOwn(o), km = q.dist / 1000; nv.len = null; nf.msg = ''; Object.assign(nv, { min: Math.floor(km), max: Math.ceil(km + .01), st: 'gen', sp: 'all', q: '', zone: false, sort: 'last', sel: q.uid, view: null }); toast('Rangé dans « Générés ».'); if (state.view === 'map') render(); });
+        const p = document.createElement('div'); p.className = 'map-pick map-pv'; p.innerHTML = `<span role="status">${F.km(o.dist, 1)} km${o.via.length ? ', avec ' + o.via.map(b => esc(nameKm(b))).join(' et ') : ''}</span><button type="button" class="btn sm primary">Garder</button><button type="button" class="btn sm">Départ…</button><button type="button" class="btn sm">Fermer</button>`;
+        const [k, dp, c] = $$('button', p); dp.addEventListener('click', () => ctl.ends(Object.assign({}, o.base, { tmp: 1, LA: o.LA, LO: o.LO, dist: o.dist, mix: o }))); c.addEventListener('click', () => ctl.unprev());
+        k.addEventListener('click', () => { k.disabled = true; ctl.store(o); });
         map.appendChild(p); const b = map.getBoundingClientRect(); if (b.top < 60 || b.top + 200 > window.innerHeight) window.scrollBy({ top: b.top - 70 });
       },
-      pins: () => { if (map) map._pins((nf.from === 'pt' && nf.start ? [{ la: nf.start.la, lo: nf.start.lo, t: 'D', s: 1 }] : []).concat(nf.via.map((v, i) => ({ la: v.la, lo: v.lo, t: String(i + 1), i })))); },
-      stop: () => { if (nf.pick === 'brush' && map) { map._paint(false); map._roads(okLines()); } nf.pick = null; if (!map) return; map.classList.remove('pick', 'brush'); $$('.map-pick', map).forEach(x => x.remove()); },
+      pins: () => { const P = nv.make && startOf(E), Q = P && endOf(E, P); if (map) map._pins((P && (nf.from !== 'home' || Q) ? [{ la: P.la, lo: P.lo, t: 'D', s: 1 }] : []).concat(Q ? [{ la: Q.la, lo: Q.lo, t: 'A', e: 1 }] : []).concat(nf.via.map((v, i) => ({ la: v.la, lo: v.lo, t: String(i + 1), i })))); },
+      store: async (o) => { const q = await keepOwn(o), km = q.dist / 1000; nv.len = null; nf.pick = null; nf.msg = ''; Object.assign(nv, { min: Math.floor(km), max: Math.ceil(km + .01), st: 'gen', sp: 'all', q: '', zone: false, sort: 'last', sel: q.uid, view: null }); toast('Rangé dans « Générés ».'); if (state.view === 'map') render(); },
+      /* changer le départ ou l'arrivée d'un circuit : on touche la carte ; hors du circuit, l'IGN trace la liaison */
+      ends: (e) => {
+        if (!map) return; ctl.stop(); ctl.unprev(); nf.pick = 'ends'; map.classList.add('pick'); let tool = 'P', tok = 0, rev = false, out = null; const B = baseOf(e), L = B.L, n = L.LA.length, round = isRound(e), f = Math.max(.88, Math.min(1.12, e.dist / lineLen(L))), X = { P: null, Q: null }, mx = e.mix;
+        const p = document.createElement('div'); p.className = 'map-pick map-br map-en'; p.innerHTML = `<span role="status"></span><div class="segm" role="group" aria-label="Point à placer"><button type="button" data-t="P">Départ</button><button type="button" data-t="Q">Arrivée</button></div><button type="button" class="btn sm" data-a="rev">Autre sens</button><button type="button" class="btn sm" data-a="loop" hidden>${round ? 'Revenir au départ' : 'Arrivée d’origine'}</button><button type="button" class="btn sm primary" data-a="ok" disabled>Garder</button><button type="button" class="btn sm" data-a="no">Fermer</button>`; if (window.innerWidth <= 640 && map.parentNode) map.parentNode.after(p); else map.appendChild(p); // téléphone : sous la carte, pour ne pas cacher le tracé
+        const g1 = (a) => $(`[data-a=${a}]`, p), say = (t) => { $('[role=status]', p).textContent = t; }, set = (t) => { tool = t; $$('[data-t]', p).forEach(b => { const on = b.dataset.t === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
+        const S0 = { la: L.LA[0], lo: L.LO[0] }, E0 = { la: L.LA[n - 1], lo: L.LO[n - 1] }, join = (...l) => ({ LA: [].concat(...l.map(q => q.LA)), LO: [].concat(...l.map(q => q.LO)) }), pt = (i) => ({ la: L.LA[i], lo: L.LO[i] });
+        const calc = async () => {
+          const me = ++tok, P = X.P || S0, Q = X.Q || (round ? null : E0), a = nearIx(L, P), b = Q && nearIx(L, Q), far = Math.max(a.d, b ? b.d : 0), link = []; out = null; g1('ok').disabled = true; g1('loop').hidden = !X.Q;
+          map._pins([{ la: P.la, lo: P.lo, t: 'D', s: 1 }].concat(Q ? [{ la: Q.la, lo: Q.lo, t: 'A', e: 1 }] : []));
+          if (far > 5000) { map._tmp(null); say(`Ce point est à ${F.km(far, 1)} km du circuit : 5 km au plus.`); return; }
+          const C0 = []; let T = null; // tracés possibles
+          const way = (i, j) => round ? (rev ? flip(walkOf(L, true, j, i)) : walkOf(L, true, i, j)) : walkOf(L, false, i, j);
+          try {
+            if (far > 60) { say(`À ${F.int(Math.round(far / 10) * 10)} m du circuit : l’IGN cherche la liaison…`); nf.noRd = nf.free = false; nf.cnt = 0; }
+            const go = async (x, y) => { const l = await footRoute(x, [], y); if (!l || l.off > 400) throw new Error('liaison'); link.push(l); return l; };
+            if (Q) { let l = way(a.i, b.i); if (l.LA.length < 2) l = { LA: [L.LA[a.i], L.LA[b.i]], LO: [L.LO[a.i], L.LO[b.i]] }; if (a.d > 60) l = join(await go(P, pt(a.i)), l); if (b.d > 60) l = join(l, await go(pt(b.i), Q)); C0.push([l, link.slice()]); }
+            else if (a.d <= 60) C0.push([way(a.i, a.i), []]);
+            else { // aller au circuit, en faire le tour et revenir : par le même chemin, ou par deux chemins différents
+              const cl = cumOf(L), tot = cl[n - 1], k1 = await go(P, pt(a.i)); C0.push([join(k1, way(a.i, a.i), flip(k1)), [k1]]);
+              for (const q of [.7, 1.4]) { const d = Math.max(150, Math.min(.2 * tot, q * a.d)), at = (x) => { const v = (x + tot) % tot; let i = 0; while (i < n - 1 && cl[i] < v) i++; return i; }, i1 = at(cl[a.i] + (rev ? -d : d)), i2 = at(cl[a.i] + (rev ? d : -d)); try { const l1 = await go(P, pt(i1)), l2 = await go(pt(i2), P); C0.push([join(l1, way(i1, i2), l2), [l1, l2]]); } catch (x) { /* ce côté est sans chemin */ } }
+            }
+          } catch (x) { if (me === tok) { map._tmp(null); say(navigator.onLine === false ? 'Pas de connexion : choisissez un point sur le circuit.' : 'L’IGN ne trouve pas de liaison jusque-là. Essayez un point plus proche.'); } return; }
+          if (me !== tok || nf.pick !== 'ends') return;
+          for (const [l, K] of C0) { const q = { LA: l.LA, LO: l.LO, dist: lineLen(l) * (K.length ? 1 : f) }, u = untangle(q, q.dist); if (u) Object.assign(q, { LA: u.LA, LO: u.LO, dist: u.dist }); q.rep = repeatShare(q); q.K = K; if (!T || q.rep + .2 * q.dist / e.dist < T.rep + .2 * T.dist / e.dist) T = q; }
+          if (T.dist < 200) { map._tmp(null); say('Le trajet serait trop court. Déplacez l’un des points, ou changez de sens.'); return; }
+          const R = T.K.map(k => rdOf(k)).filter(Boolean);
+          out = { LA: T.LA, LO: T.LO, dist: T.dist, rep: T.rep, er: 0, rot: Q ? 2 : 1, base: mx ? mx.base : e, via: mx ? mx.via : [], share: mx ? mx.share : 1, rd: R.length ? { m: R.reduce((s, q) => s + q.m, 0), s: [].concat(...R.map(q => q.s)), d: 1 } : undefined }; out.rk = out.base.key; map._tmp(out); g1('ok').disabled = false;
+          say(`${F.km(T.dist, 1)} km${Q ? ', sans revenir au départ' : ''}${T.rep > .1 ? `, ${Math.round(T.rep * 100)} % en aller-retour` : ''}${R.length && roadLeft(out.rd) ? `, dont ${roadLeft(out.rd)} sur un grand axe` : ''}. ${X.P || X.Q ? 'Touchez ailleurs pour déplacer.' : 'Touchez la carte pour placer le départ.'}`);
+        };
+        const roadLeft = (q) => { const v = liveRd(q); return v && v.m >= 15 ? kmTxt(v.m) : ''; };
+        ctl.setEnd = (q) => { X[tool] = q; calc(); };
+        $$('[data-t]', p).forEach(b => b.addEventListener('click', () => { set(b.dataset.t); if (!X[tool]) say(tool === 'P' ? 'Touchez le nouveau départ.' : 'Touchez la nouvelle arrivée.'); }));
+        g1('rev').addEventListener('click', () => { rev = !rev; calc(); }); if (!round) g1('rev').hidden = true;
+        g1('loop').addEventListener('click', () => { X.Q = null; set('P'); calc(); });
+        g1('ok').addEventListener('click', () => { if (!out) return; g1('ok').disabled = true; ctl.store(out); });
+        g1('no').addEventListener('click', () => { tok++; ctl.stop(); ctl.unprev(); ctl.pins(); });
+        set('P'); calc(); const b = map.getBoundingClientRect(); if (b.top < 70 || b.bottom > window.innerHeight) map.scrollIntoView({ block: b.height > window.innerHeight - 90 ? 'start' : 'center' });
+      },
+      stop: () => { if (nf.pick === 'brush' && map) { map._paint(false); map._roads(okLines()); } nf.pick = null; if (!map) return; map.classList.remove('pick', 'brush'); $$('.map-pick', map.closest('.nv-grid') || map).forEach(x => x.remove()); },
       /* pinceau : les grands axes de l'IGN s'affichent, on touche ou on colorie ceux qu'on autorise */
       brush: async () => {
         if (!map) return; ctl.stop(); ctl.unprev(); nf.pick = 'brush'; map.classList.add('pick', 'brush'); let tool = 'add', busy = 0, bad = false, tv = 0; const old = state.okr.slice();
@@ -5151,14 +5349,15 @@ function renderNav(root) {
       },
       pick: (k) => {
         if (!map) return; ctl.stop(); nf.pick = k; map.classList.add('pick');
-        const p = document.createElement('div'); p.className = 'map-pick'; p.innerHTML = `<span role="status">${k === 'start' ? 'Touchez le point de départ.' : 'Touchez jusqu’à 3 endroits. Retouchez un repère pour l’enlever.'}</span><button type="button" class="btn sm primary">${k === 'start' ? 'Annuler' : 'Terminé'}</button>`;
+        const p = document.createElement('div'); p.className = 'map-pick'; p.innerHTML = `<span role="status">${k === 'start' ? 'Touchez le point de départ.' : k === 'end' ? 'Touchez le point d’arrivée.' : 'Touchez jusqu’à 3 endroits. Retouchez un repère pour l’enlever.'}</span><button type="button" class="btn sm primary">${k === 'start' || k === 'end' ? 'Annuler' : 'Terminé'}</button>`;
         $('button', p).addEventListener('click', () => ctl.done()); map.appendChild(p); ctl.pins();
         const b = map.getBoundingClientRect(); if (b.top < 70 || b.bottom > window.innerHeight) map.scrollIntoView({ block: b.height > window.innerHeight - 90 ? 'start' : 'center' });
       },
-      done: () => { ctl.stop(); if (nf.from === 'pt' && !nf.start) { nf.from = homeOf(E) ? 'home' : 'addr'; g('#nf-from').value = nf.from; } ctl.sync(); ctl.pins(); const f = g('.nv-f'); f.open = true; if (f.getBoundingClientRect().top < 60) window.scrollBy(0, f.getBoundingClientRect().top - 70); },
+      done: () => { ctl.stop(); if (nf.from === 'pt' && !nf.start) { nf.from = homeOf(E) ? 'home' : 'addr'; g('#nf-from').value = nf.from; } if (nf.to === 'pt' && !nf.end) { nf.to = ''; g('#nf-to').value = ''; } ctl.sync(); ctl.pins(); const f = g('.nv-f'); f.open = true; if (f.getBoundingClientRect().top < 60) window.scrollBy(0, f.getBoundingClientRect().top - 70); },
       tap: (q, pin) => {
         if (!nf.pick) return false; if (nf.pick === 'brush') { ctl.dab(q, 22 * map._geo().mpp); return true; }
         if (nf.pick === 'start') { nf.start = q; nf.from = 'pt'; ctl.done(); return true; }
+        if (nf.pick === 'end') { nf.end = q; nf.to = 'pt'; ctl.done(); return true; } if (nf.pick === 'ends') { ctl.setEnd(q); return true; }
         if (pin && pin.i != null) nf.via.splice(pin.i, 1); else if (!pin) { if (nf.via.length >= 3) { toast('Trois passages au plus.'); return true; } nf.via.push(q); }
         ctl.sync(); ctl.pins(); return true;
       } };
@@ -5177,14 +5376,14 @@ function renderNav(root) {
     const lenBox = (e) => `<form class="nv-ln" novalidate><p><b>Changer la longueur</b><br>Ce circuit fait ${F.km(e.dist, 1)} km. Il sert de base : la page regarde d’abord si vos autres circuits le croisent.</p><div class="nv-lb">${[1, 2, 3, 5].map(q => `<button type="button" class="btn sm" data-add="${q}">+${q} km</button>`).join('')}</div><div class="nv-lb"><label>Nouvelle longueur <input type="number" min="1" max="60" step="0.1" value="${nv.len.km}" inputmode="decimal"> km</label></div><p class="sg-h">Avec vos circuits, sans Internet</p><div class="nv-sg">${sgIn(e)}</div><p class="sg-h">Autre solution : un nouveau détour</p><div class="nv-lb"><button type="submit" class="btn sm">${lenGo(e)}</button><button type="button" class="btn sm" data-do="lenx">Fermer</button></div><p class="muted">${nf.road === 'quiet' ? 'Le détour évite les grands axes hors ville.' : 'Le détour peut passer par de grands axes.'} Ce choix se règle dans « Créer un trajet ».</p><p class="nf-m" role="status">${esc(nv.len.msg || '')}</p></form>`;
     const card = (e) => {
       const on = e.key === nv.sel, n = e.list.length, kept = e.p && e.p.base ? `garde ${Math.round(e.p.base.s * 100)} % de « ${e.p.base.n} »${e.p.base.v ? `, avec ${e.p.base.v}` : ''}` : '';
-      const sub = e.gen ? [rdTxt(e.rd), e.elev ? '+' + F.int(e.elev) + ' m' : '', easyT ? 'environ ' + hmin(Math.round(e.dist / 1000 * easyT / 300) * 5) : '', e.gen.two ? 'deux circuits connus' : n ? `couru ${n} fois` : `${Math.round(e.known * 100)} % déjà courus`, e.gen.rep > .1 ? `${Math.round(e.gen.rep * 100)} % en aller-retour` : '', e.gen.lab ? 'depuis ' + e.gen.lab : '', kept].filter(Boolean).join(' · ') : [e.sport, rdTxt(e.rd), e.elev ? '+' + F.int(e.elev) + ' m' : '', e.plan ? (n ? `déjà couru ${n} fois` : 'jamais couru') : n > 1 ? n + ' fois' : '', n ? 'le ' + F.date(last(e)) : '', kept].filter(Boolean).join(' · ');
+      const sub = e.gen ? [rdTxt(e.rd), e.elev ? '+' + F.int(e.elev) + ' m' : '', easyT ? 'environ ' + hmin(Math.round(e.dist / 1000 * easyT / 300) * 5) : '', e.gen.two ? 'deux circuits connus' : n ? `couru ${n} fois` : `${Math.round(e.known * 100)} % déjà courus`, e.gen.rep > .1 ? `${Math.round(e.gen.rep * 100)} % en aller-retour` : '', e.gen.lab ? 'depuis ' + e.gen.lab : '', e.gen.ea ? 'aller simple' : '', kept].filter(Boolean).join(' · ') : [e.sport, rdTxt(e.rd), e.elev ? '+' + F.int(e.elev) + ' m' : '', e.plan ? (n ? `déjà couru ${n} fois` : 'jamais couru') : n > 1 ? n + ' fois' : '', n ? 'le ' + F.date(last(e)) : '', kept].filter(Boolean).join(' · ');
       let more = '';
       if (on) {
         const best = e.list.filter(a => paceOf(a) && a.type === 'run' && a.dist > .9 * e.dist).reduce((m, a) => !m || paceOf(a) < paceOf(m) ? a : m, null), solo = !e.plan && n === 1 && C.isStray(e.list[0]);
         more = `<div class="nv-more">${best ? `<p>Meilleure allure : <b>${F.pace(paceOf(best))}</b> le ${F.date(best.date)}</p>` : ''}${n ? `<p class="nv-d">${e.list.slice(0, 8).map(a => `<button type="button" class="btn sm" data-open="${a.id}">${F.date(a.date)}</button>`).join(' ')}${n > 8 ? ` <span class="muted">et ${n - 8} autres</span>` : ''}</p>` : ''}
           ${nv.len && nv.len.k === e.key ? lenBox(e) : ''}${e.rd && e.rd.s && e.rd.s.length ? '<p class="nv-rd"><i></i>Passages sur un grand axe, en rouge sur la carte <button type="button" class="btn sm" data-do="okr">Les autoriser</button></p>' : ''}<div class="pf-w"></div><p class="nv-act">${e.gen ? '<button type="button" class="btn sm primary" data-do="keep">Ranger dans « À faire »</button>' : ''}</p></div>
           <button type="button" class="nv-m" data-do="menu" aria-haspopup="menu" aria-expanded="${nv.menu === e.key}" aria-label="Autres actions pour ${esc(e.name)}" title="Rallonger, renommer, GPX…"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
-          ${nv.menu === e.key ? `<div class="nv-mn" role="menu">${[n && ['ses', n > 1 ? `Voir les ${n} séances` : 'Voir la séance'], ['len', 'Rallonger ou raccourcir…'], ['ren', 'Renommer'], ['gpx', 'Télécharger en GPX'], solo && ['plan', 'Ce n’est pas ma sortie : à faire']].filter(Boolean).map(q => `<button type="button" role="menuitem" data-do="${q[0]}">${q[1]}</button>`).join('')}</div>` : ''}`;
+          ${nv.menu === e.key ? `<div class="nv-mn" role="menu">${[n && ['ses', n > 1 ? `Voir les ${n} séances` : 'Voir la séance'], ['len', 'Rallonger ou raccourcir…'], ['end', 'Changer le départ ou l’arrivée…'], ['ren', 'Renommer'], ['gpx', 'Télécharger en GPX'], solo && ['plan', 'Ce n’est pas ma sortie : à faire']].filter(Boolean).map(q => `<button type="button" role="menuitem" data-do="${q[0]}">${q[1]}</button>`).join('')}</div>` : ''}`;
       }
       return `<li class="${on ? 'on' : ''}${e.plan ? ' px' : ''}${on && !e.plan ? ' pm' : ''}" data-k="${e.key}"><button type="button" class="nv-i" aria-expanded="${on}"><i class="${e.plan ? 'plan' : 'done'}"></i><span><b>${esc(e.name)}</b><small>${esc(sub)}</small></span><em>${F.km(e.dist, 1)} km</em></button>${e.plan ? `<button type="button" class="nv-x" data-do="del" aria-label="Supprimer ${esc(e.name)}" title="Supprimer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>` : ''}${more}</li>`;
     };
@@ -5205,7 +5404,7 @@ function renderNav(root) {
       if (document.activeElement !== mi) mi.value = nv.min == null ? '' : nv.min; if (document.activeElement !== ma) ma.value = nv.max == null ? '' : nv.max;
       g('#nv-sp').value = nv.sp; g('#nv-sort').value = nv.sort; g('#nv-zone').checked = nv.zone; if (document.activeElement !== g('#nv-txt')) g('#nv-txt').value = nv.q;
     };
-    const pick = (k, go) => { ctl.unprev(); nv.sel = k; nv.menu = null; if (!nf.busy) nv.len = null; if (map) map._sel(k, go); paint(); const li = k && $(`#nv-l li[data-k="${k}"]`, w), ul = g('#nv-l'); if (li && !go) { ul.scrollTop = li.offsetTop - ul.offsetTop - 8; if (nv.make && window.innerWidth > 860) li.scrollIntoView({ block: 'nearest' }); } };
+    const pick = (k, go) => { if (nf.pick === 'ends') { ctl.stop(); ctl.pins(); } ctl.unprev(); nv.sel = k; nv.menu = null; if (!nf.busy) nv.len = null; if (map) map._sel(k, go); paint(); const li = k && $(`#nv-l li[data-k="${k}"]`, w), ul = g('#nv-l'); if (li && !go) { ul.scrollTop = li.offsetTop - ul.offsetTop - 8; if (nv.make && window.innerWidth > 860) li.scrollIntoView({ block: 'nearest' }); } };
     const nl = needAlti(); if (nl.length && !altiBusy) g('.nv-bar').after(altiBox(nl, true));
     if (E.length) {
       let lay = 'plan'; try { lay = localStorage.getItem('suivi-footing-carte') || 'plan'; } catch (e) { /* stockage refusé */ }
@@ -5267,6 +5466,7 @@ function renderNav(root) {
       if (k === 'menu') { nv.menu = nv.menu === e.key ? null : e.key; again(); const b = $(nv.menu ? '.nv-mn button' : '.nv-m', ul); if (b) b.focus({ preventScroll: true }); if (nv.menu) $('.nv-mn', ul).scrollIntoView({ block: 'nearest' }); return; }
       if (nv.menu) { nv.menu = null; again(); }
       if (k === 'len') { const N = nextRuns(Date.now()), x = N && N.foot && N.foot.x, d = e.dist / 1000; nv.len = { k: e.key, km: x > d + .5 && x <= d * 1.6 ? x : Math.round((d + 2) * 10) / 10, msg: '' }; again(); lenOwn(e, 1); const f = $('.nv-ln', ul); f.scrollIntoView({ block: 'nearest' }); $('input', f).focus({ preventScroll: true }); return; }
+      if (k === 'end') { ctl.ends(e); return; }
       if (k === 'lenx') { nv.len = null; again(); return; }
       if (k === 'ses') { openRoute(e); return; }
       if (k === 'okr') { const old = state.okr, N = []; for (const l of e.rd.s) for (let i = 0; i + 3 < l.length; i += 2) N.push(l.slice(i, i + 4)); state.okr = old.concat(N).slice(0, 6000); save(); keepScroll(render); toast('Ces passages sont autorisés pour les prochaines recherches.', () => { state.okr = old; save(); keepScroll(render); }); return; }
@@ -6082,7 +6282,7 @@ async function renderSession(root, a) {
   const S = rec && C.buildSeries(rec, a);
   if (!S || !(S.D || S.H)) { body.appendChild(noTrack(a)); w.appendChild(effortBox(a)); return; }
   if (a.type === 'run') {
-    if (!a.m || a.m.v !== 3) { a.m = C.metrics(S, a); if (redetect(a, S)) { C.classify(state.acts); save(); return render(); } save(); }
+    if (!a.m || a.m.v !== 4) { a.m = C.metrics(S, a); if (redetect(a, S)) { C.classify(state.acts); save(); return render(); } save(); }
     if (gapPace(a) && Math.abs(a.m.gf - 1) >= .005) $('.s-stats', w).insertAdjacentHTML('beforeend', `<div title="Allure équivalente sur le plat, d'après les pentes du parcours. C'est une estimation."><dt>Allure corrigée</dt><dd>${F.pace(gapPace(a))} <small>relief</small></dd></div>`);
     if (a.m.dr) $('.s-stats', w).insertAdjacentHTML('beforeend', `<div title="Efficacité perdue entre les deux moitiés, sans les 10 premières minutes. FC ${a.m.dr.h1} → ${a.m.dr.h2}, allure ${F.pace(a.m.dr.p1)} → ${F.pace(a.m.dr.p2)}"><dt>Dérive FC</dt><dd>${dec(a.m.dr.p, 1)} %</dd></div>`);
   }
@@ -6536,14 +6736,33 @@ function trendBox(P, o, key, axes) {
 
 /* ---------- VO2max et VMA ---------- */
 const VO2K = 3.5; // relation usuelle : VO2max ≈ 3,5 × VMA (km/h)
-function vmaAt(ms) { const L = state.vma.slice().sort((a, b) => a.date < b.date ? -1 : 1), d = new Date(ms + 86400000).getTime(); return L.filter(x => new Date(x.date + 'T00:00').getTime() <= d).pop() || L[0] || null; }
+/* VMA à une date. Un test de moins de 4 mois est la mesure la plus directe ; sinon la page l'estime d'après les sorties. */
+const vmaPref = () => { try { return localStorage.getItem('suivi-footing-vma') === 'test' ? 'test' : 'auto'; } catch (e) { return 'auto'; } };
+function testAt(ms) { const L = state.vma.slice().sort((a, b) => a.date < b.date ? -1 : 1), d = new Date(ms + 86400000).getTime(); return L.filter(x => new Date(x.date + 'T00:00').getTime() <= d).pop() || L[0] || null; }
+const autoVma = { k: '', m: new Map() };
+function vmaAt(ms) {
+  const T = testAt(ms); if (T && (vmaPref() === 'test' || Math.abs(ms - new Date(T.date + 'T12:00').getTime()) < 120 * 86400000)) return T;
+  const e = estAt(ms); return e ? { v: Math.round(e.v * 10) / 10, auto: 1, n: e.n } : T;
+}
+function estAt(ms) { // FC et allure des 10 dernières sorties sur 10 semaines, sans descendre sous ce que prouve un passage rapide
+  const Z = hrSet(), k = [state.acts.length, state.acts.reduce((n, a) => n + (a.m ? a.m.v : 0) + (a.hrAvg || 0), 0), Z && Z.max, Z && Z.rest].join(), d = new Date(ms).setHours(0, 0, 0, 0); if (k !== autoVma.k) { autoVma.k = k; autoVma.m.clear(); }
+  if (!autoVma.m.has(d)) {
+    const end = d + 86400000, R = state.acts.filter(a => a.type === 'run' && a.date < end && a.date > end - 84 * 86400000).sort((a, b) => a.date - b.date), h = Z ? R.filter(a => a.date > end - 70 * 86400000).map(a => vmaOf(a, Z.max, Z.rest)).filter(Boolean).slice(-10) : [], hr = h.length >= 3 ? wMed(h) : null, p = hr && perfBest(R), v = hr ? Math.max(hr, p ? Math.min(p.v, hr * 1.15) : 0) : null;
+    autoVma.m.set(d, v ? { v, hr, n: h.length, perf: p && p.v > hr ? p : null } : null);
+  }
+  return autoVma.m.get(d);
+}
+const wMed = (l) => { const s = l.slice().sort((a, b) => a.v - b.v), T = s.reduce((n, q) => n + q.w, 0); let c = 0; for (const q of s) { c += q.w; if (c >= T / 2) return q.v; } return null; };
 const dayTxt = (d) => F.date(new Date(d + 'T12:00').getTime());
 /* VMA déduite de la FC : la part de la réserve cardiaque utilisée (FC − repos) / (max − repos) vaut à peu près la part de VMA. Sorties régulières de 20 min et plus. */
-function vmaFromHr(a, max, rest) {
-  rest = rest || 60;
-  if (a.type !== 'run' || a.kind === 'interval' || !max || !(a.hrAvg > 80) || !(a.moving >= 1200) || !(a.dist >= 3000)) return null;
-  const p = gapPace(a) || paceOf(a), f = (a.hrAvg - rest) / (max - rest); if (!p || f < .45 || f > 1.02) return null;
-  const v = 3600 / p / f; return v >= 6 && v <= 26 ? v : null;
+function vmaFromHr(a, max, rest) { const q = vmaOf(a, max, rest); return q && q.v; }
+function vmaOf(a, max, rest) { // { v, w : poids, st : passage régulier utilisé }
+  rest = rest || 60; if (a.type !== 'run' || !max) return null;
+  const st = a.m && a.m.st, on = st && st.h && st.hv; let h, kmh, w;
+  if (on) { h = st.h; kmh = st.hv; w = Math.min(45, (st.t1 - st.t0) / 60); } // le plus long passage régulier
+  else { if (a.kind === 'interval' || !(a.hrAvg > 80) || !(a.moving >= 1200) || !(a.dist >= 3000)) return null; const p = gapPace(a) || paceOf(a); if (!p) return null; h = a.hrAvg; kmh = 3600 / p; w = 10; } // pas de courbe de FC : moyenne de la sortie, moins fiable
+  const f = (h - rest) / (max - rest); if (f < .45 || f > 1.02 || kmh < 6) return null; // moins de 6 km/h : de la marche
+  const v = kmh / f; return v >= 6 && v <= 26 ? { v, w: w * f, st: on ? st : null } : null;
 }
 /* VMA minimale prouvée par un passage : part de VO2max tenable selon la durée (Daniels et Gilbert) */
 // Constantes publiées de Daniels et Gilbert (−0,012778 et −0,1932605), contrôlées sur leurs tables : 1500 m en 5:24 et marathon en 3:10:49 donnent tous deux VDOT 50.
@@ -6559,9 +6778,9 @@ function perfBest(l) {
 }
 function vmaCheck(runs) {
   const L = runs.filter(a => a.type === 'run').sort((a, b) => a.date - b.date); if (!L.length) return null;
-  const Z = hrSet(), max = Z && Z.max, rest = Z && Z.rest, end = L[L.length - 1].date, D7 = 7 * 86400000, all = L.map(a => ({ a, v: vmaFromHr(a, max, rest) })).filter(q => q.v);
-  const near = all.filter(q => q.a.date > end - 10 * D7).slice(-10), hr = near.length >= 3 ? median(near.map(q => q.v)) : null;
-  const shift = (d) => median(near.map(q => vmaFromHr(q.a, max + d, rest)).filter(Boolean));
+  const Z = hrSet(), max = Z && Z.max, rest = Z && Z.rest, end = L[L.length - 1].date, D7 = 7 * 86400000, all = L.map(a => Object.assign({ a }, vmaOf(a, max, rest) || {})).filter(q => q.v);
+  const near = all.filter(q => q.a.date > end - 10 * D7).slice(-10), hr = near.length >= 3 ? wMed(near) : null;
+  const shift = (d) => wMed(near.map(q => vmaOf(q.a, max + d, rest)).filter(Boolean));
   const wl = L.filter(a => a.vo2 && a.date > end - 10 * D7).slice(-5), watch = wl.length ? median(wl.map(a => a.vo2)) / VO2K : null;
   const both = all.filter(q => q.a.vo2), gap = both.length >= 5 ? both.reduce((s, q) => s + q.a.vo2 - q.v * VO2K, 0) / both.length : null;
   const T = state.vma.slice().sort((a, b) => a.date < b.date ? -1 : 1).pop() || null;
@@ -6581,7 +6800,7 @@ function vmaVerdict(k) {
 }
 function vmaCheckBox(k) {
   const d = document.createElement('div'), row = (n, v, how, pre) => `<tr><td>${n}</td><td class="num strong">${pre || ''}${dec(v, 1)} km/h</td><td class="num">${pre || ''}${dec(v * VO2K, 0)}</td><td>${how}</td></tr>`;
-  const R = [k.hr ? row('FC et allure', k.hr, `${k.near.length} dernières sorties`) : '', k.perf ? row('Meilleur passage', k.perf.v, `<button type="button" class="wk-a" data-open="${k.perf.a.id}">${k.perf.n}</button>`, '≥ ') : '', k.watch ? row('Montre', k.watch, `${k.wl.length} dernière${k.wl.length > 1 ? 's' : ''} sortie${k.wl.length > 1 ? 's' : ''}`) : '', k.T ? row('Test VMA', k.T.v, dayTxt(k.T.date)) : ''].filter(Boolean);
+  const R = [k.hr ? row('FC et allure', k.hr, `passages réguliers de ${k.near.length} sorties`) : '', k.perf ? row('Meilleur passage', k.perf.v, `<button type="button" class="wk-a" data-open="${k.perf.a.id}">${k.perf.n}</button>`, '≥ ') : '', k.watch ? row('Montre', k.watch, `${k.wl.length} dernière${k.wl.length > 1 ? 's' : ''} sortie${k.wl.length > 1 ? 's' : ''}`) : '', k.T ? row('Test VMA', k.T.v, dayTxt(k.T.date)) : ''].filter(Boolean);
   if (!R.length) return null;
   d.innerHTML = `<h4>Est-ce cohérent ?</h4><p class="chart-hint">Plusieurs façons d’estimer la même chose. « FC et allure » et « Meilleur passage » sont calculés sur vos relevés, sans l’estimation de la montre.</p><div class="tbl-wrap"><table class="tbl compact static"><thead><tr><th>Méthode</th><th class="num">VMA</th><th class="num">VO2max</th><th>D’après</th></tr></thead><tbody>${R.join('')}</tbody></table></div><ul class="facts">${vmaVerdict(k).map(t => `<li>${t}</li>`).join('')}</ul>`;
   const Q = new Map(), qk = (ms) => { const x = new Date(ms); return x.getFullYear() * 4 + Math.floor(x.getMonth() / 3); };
@@ -6591,16 +6810,21 @@ function vmaCheckBox(k) {
   return d;
 }
 function vo2Section(runs, W) {
-  const sec = section('VO2max et VMA', 'La VO2max mesure la quantité d’oxygène que votre corps peut utiliser à l’effort maximal. Certaines montres l’estiment d’après la vitesse et le pouls ; un test VMA la donne par le calcul (VMA × 3,5). La page la recalcule aussi sur l’ensemble de vos sorties, pour vérifier. Regardez la tendance sur plusieurs mois, pas l’écart d’une sortie à l’autre.');
+  const sec = section('VO2max et VMA', 'La VO2max mesure la quantité d’oxygène que votre corps peut utiliser à l’effort maximal. Certaines montres l’estiment d’après la vitesse et le pouls ; un test VMA la donne par le calcul (VMA × 3,5). La page la calcule aussi à partir de vos sorties, sans rien vous demander. Regardez la tendance sur plusieurs mois, pas l’écart d’une sortie à l’autre.');
   const mi = runs.filter(a => a.vo2), T = state.vma.slice().sort((a, b) => a.date < b.date ? -1 : 1), last = T[T.length - 1];
   const med = (l) => { const s = l.slice().sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null; }, now = med(mi.slice(-5).map(a => a.vo2));
-  const chk = vmaCheck(runs), calc = chk ? chk.all : [];
+  const chk = vmaCheck(runs), calc = chk ? chk.all : [], use = vmaAt(Date.now()), est = estAt(Date.now());
   if (now || last || (chk && chk.hr)) {
     const c = document.createElement('div'); c.className = 'cards flat';
-    c.innerHTML = (chk && chk.hr ? cardHTML('', 'VO2max, calculée', dec(chk.hr * VO2K, 1), `VMA ${dec(chk.hr, 1)} km/h, ${chk.near.length} dernières sorties`) : '') + (now ? cardHTML('', 'VO2max, montre', dec(now, 0), 'médiane des 5 dernières sorties, ml/kg/min') : '') + (last ? cardHTML('', 'VO2max, d’après le test', dec(last.v * VO2K, 1), dec(last.v, 2) + ' × 3,5, ml/kg/min') + cardHTML('', 'Dernière VMA', dec(last.v, 2) + ' km/h', F.pace(3600 / last.v) + ' · ' + dayTxt(last.date)) : '');
+    c.innerHTML = (use ? cardHTML('', 'VMA utilisée par la page', dec(use.v, use.auto ? 1 : 2) + ' km/h', use.auto ? `${est && est.perf ? `minimum prouvé par ${est.perf.n}` : `estimée sur ${use.n} sorties`} · ${F.pace(3600 / use.v)}` : `test du ${dayTxt(use.date)} · ${F.pace(3600 / use.v)}`) : '') + (chk && chk.hr ? cardHTML('', 'VO2max, calculée', dec(chk.hr * VO2K, 1), `sans votre saisie, ${chk.near.length} dernières sorties`) : '') + (now ? cardHTML('', 'VO2max, montre', dec(now, 0), 'médiane des 5 dernières sorties, ml/kg/min') : '') + (last ? cardHTML('', 'VO2max, d’après le test', dec(last.v * VO2K, 1), dec(last.v, 2) + ' × 3,5, ml/kg/min') + cardHTML('', 'Dernier test VMA', dec(last.v, 2) + ' km/h', F.pace(3600 / last.v) + ' · ' + dayTxt(last.date)) : '');
     sec.appendChild(c);
   }
-  const P = calc.map(q => ({ id: q.a.id, date: q.a.date, v: q.v * VO2K, kind: 'easy', calc: 1, tip: `${F.date(q.a.date)}\nVO2max calculée : ${dec(q.v * VO2K, 1)} (VMA ${dec(q.v, 1)})\n${F.km(q.a.dist || 0, 1)} km · ${paceStr(q.a)} · FC ${Math.round(q.a.hrAvg)}` })).concat(mi.map(a => ({ id: a.id, date: a.date, v: a.vo2, kind: 'long', tip: `${F.date(a.date)}\nVO2max selon la montre : ${dec(a.vo2, 0)}\n${F.km(a.dist || 0, 1)} km · ${paceStr(a)}` }))).concat(T.map(t => ({ date: new Date(t.date + 'T12:00').getTime(), v: t.v * VO2K, kind: 'race', test: 1, tip: `Test VMA du ${dayTxt(t.date)}\n${dec(t.v, 2)} km/h · ${F.pace(3600 / t.v)}\nVO2max ≈ ${dec(t.v * VO2K, 1)}` }))).sort((x, y) => x.date - y.date);
+  if (T.length && est) {
+    const pf = vmaPref(), p = document.createElement('p'); p.className = 'vma-u'; p.innerHTML = `<label>VMA à utiliser pour les allures conseillées <select id="v-pref"><option value="auto"${pf === 'auto' ? ' selected' : ''}>Automatique : test de moins de 4 mois, sinon estimation</option><option value="test"${pf === 'test' ? ' selected' : ''}>Toujours mon dernier test</option></select></label>`;
+    $('select', p).addEventListener('change', e => { try { localStorage.setItem('suivi-footing-vma', e.target.value); } catch (x) { /* stockage refusé */ } keepScroll(render); }); sec.appendChild(p);
+  }
+  if (!use || !est) sec.insertAdjacentHTML('beforeend', `<p class="g-note">Pour estimer votre VMA sans test, la page a besoin d’au moins 3 sorties avec fréquence cardiaque sur les 10 dernières semaines.</p>`);
+  const P = calc.map(q => ({ id: q.a.id, date: q.a.date, v: q.v * VO2K, kind: 'easy', calc: 1, tip: `${F.date(q.a.date)}\nVO2max calculée : ${dec(q.v * VO2K, 1)} (VMA ${dec(q.v, 1)})\n${F.km(q.a.dist || 0, 1)} km · ${paceStr(q.a)}${q.st ? `\nPassage régulier : ${F.km(q.st.d, 1)} km, FC ${Math.round(q.st.h)}` : ` · FC ${Math.round(q.a.hrAvg)}`}` })).concat(mi.map(a => ({ id: a.id, date: a.date, v: a.vo2, kind: 'long', tip: `${F.date(a.date)}\nVO2max selon la montre : ${dec(a.vo2, 0)}\n${F.km(a.dist || 0, 1)} km · ${paceStr(a)}` }))).concat(T.map(t => ({ date: new Date(t.date + 'T12:00').getTime(), v: t.v * VO2K, kind: 'race', test: 1, tip: `Test VMA du ${dayTxt(t.date)}\n${dec(t.v, 2)} km/h · ${F.pace(3600 / t.v)}\nVO2max ≈ ${dec(t.v * VO2K, 1)}` }))).sort((x, y) => x.date - y.date);
   if (P.length > 1) {
     const g = document.createElement('div'); g.style.marginTop = '14px';
     g.appendChild(CH.legend((calc.length ? [{ shape: 'circle', color: CH.KINDS.easy.color, label: 'Calcul, FC et allure' }] : []).concat(mi.length ? [{ shape: CH.KINDS.long.shape, color: CH.KINDS.long.color, label: 'Montre' }] : [], T.length ? [{ shape: 'diamond', color: CH.KINDS.race.color, label: 'Test VMA (× 3,5)' }] : [], [{ shape: 'line', color: '#1d2733', label: calc.length >= 8 ? 'Médiane de 8 calculs' : 'Médiane de 5 sorties' }])));
@@ -6608,14 +6832,15 @@ function vo2Section(runs, W) {
     sec.appendChild(g);
   }
   const cb = chk && vmaCheckBox(chk); if (cb) sec.appendChild(cb);
+  if (chk && chk.near.length) sec.insertAdjacentHTML('beforeend', `<details class="vma-d"><summary>Voir les passages utilisés</summary><p class="chart-hint">Dans chaque sortie, la page prend le plus long passage couru à allure régulière (10 min au moins, relief corrigé, échauffement et arrêts écartés). Plus il est long, plus il compte. L’allure seule ne suffit pas : c’est le pouls à cette allure qui dit à quelle part de votre maximum vous étiez.</p><div class="tbl-wrap"><table class="tbl compact static"><thead><tr><th>Sortie</th><th class="num">Passage</th><th class="num">Allure</th><th class="num">FC</th><th class="num">VMA</th></tr></thead><tbody>${chk.near.slice().reverse().map(q => `<tr><td><button type="button" class="wk-a" data-open="${q.a.id}">${F.date(q.a.date)}</button></td><td class="num">${q.st ? `${F.km(q.st.d, 1)} km, ${Math.round((q.st.t1 - q.st.t0) / 60)} min` : 'sortie entière'}</td><td class="num">${F.pace(q.st ? 3600 / q.st.hv : gapPace(q.a) || paceOf(q.a))}</td><td class="num">${Math.round(q.st ? q.st.h : q.a.hrAvg)}</td><td class="num strong">${dec(q.v, 1)}</td></tr>`).join('')}</tbody></table></div></details>`);
   if (!mi.length && !calc.length) sec.insertAdjacentHTML('beforeend', '<p class="g-note">Les estimations de la montre sont lues dans l’export Mi Fitness (<code>…hlth_center_sport_record.csv</code>). Avec une autre montre, ajoutez vos tests VMA ci-dessous.</p>');
-  sec.insertAdjacentHTML('beforeend', `<h4>Mes tests VMA</h4>${T.length ? `<ul class="vma-l">${T.map((t, i) => `<li><b>${dec(t.v, 2)} km/h</b> (${F.pace(3600 / t.v)}) le ${dayTxt(t.date)} <button type="button" class="btn sm" data-rm="${i}">Retirer</button></li>`).join('')}</ul>` : ''}
+  sec.insertAdjacentHTML('beforeend', `<h4>Mes tests VMA (facultatif)</h4><p class="chart-hint">Inutile pour avoir une estimation. Un vrai test, couru à fond, reste plus précis : la page l’utilise pendant 4 mois.</p>${T.length ? `<ul class="vma-l">${T.map((t, i) => `<li><b>${dec(t.v, 2)} km/h</b> (${F.pace(3600 / t.v)}) le ${dayTxt(t.date)} <button type="button" class="btn sm" data-rm="${i}">Retirer</button></li>`).join('')}</ul>` : ''}
     <form class="g-form"><label><span>Date du test</span><input type="date" id="v-date" required></label><label><span>VMA (km/h)</span><input type="number" id="v-val" min="6" max="26" step="0.01" placeholder="13,5" required></label><button class="btn primary" type="submit">Ajouter</button></form>`);
   $$('[data-rm]', sec).forEach(b => b.addEventListener('click', () => { const t = T[+b.dataset.rm]; state.vma = state.vma.filter(x => x !== t); save(); keepScroll(render); }));
   $('form', sec).addEventListener('submit', e => { e.preventDefault(); const v = parseFloat($('#v-val', sec).value), d = $('#v-date', sec).value; if (!d || !(v >= 6 && v <= 26)) return; state.vma = state.vma.filter(x => x.date !== d).concat({ date: d, v }); save(); toast('Test VMA ajouté.'); keepScroll(render); });
-  if (last) {
-    const z = [['Footing lent', 60, 70], ['Allure semi', 75, 82], ['Seuil', 82, 88], ['Répétitions longues (1 000 m)', 90, 95], ['Répétitions courtes (200 m)', 100, 105]], pc = (p) => 360000 / (last.v * p);
-    sec.insertAdjacentHTML('beforeend', `<h4>Allures repères, d’après ${dec(last.v, 2)} km/h</h4><p class="chart-hint">Pourcentages courants, à ajuster au ressenti. Si votre programme indique autre chose, suivez-le.</p><div class="tbl-wrap"><table class="tbl compact static"><thead><tr><th>Séance</th><th class="num">% de VMA</th><th class="num">Allure</th><th class="num">Temps sur 200 m</th></tr></thead><tbody>${z.map(q => `<tr><td>${q[0]}</td><td class="num">${q[1]} à ${q[2]} %</td><td class="num strong">${F.pace(pc(q[2])).replace(' /km', '')} à ${F.pace(pc(q[1]))}</td><td class="num">${q[1] >= 90 ? Math.round(pc(q[2]) / 5) + ' à ' + Math.round(pc(q[1]) / 5) + ' s' : '—'}</td></tr>`).join('')}</tbody></table></div>`);
+  if (use) {
+    const z = [['Footing lent', 60, 70], ['Allure semi', 75, 82], ['Seuil', 82, 88], ['Répétitions longues (1 000 m)', 90, 95], ['Répétitions courtes (200 m)', 100, 105]], pc = (p) => 360000 / (use.v * p);
+    sec.insertAdjacentHTML('beforeend', `<h4>Allures repères, d’après ${dec(use.v, use.auto ? 1 : 2)} km/h${use.auto ? ' (VMA estimée)' : ' (test)'}</h4><p class="chart-hint">Pourcentages courants, à ajuster au ressenti. Si votre programme indique autre chose, suivez-le.</p><div class="tbl-wrap"><table class="tbl compact static"><thead><tr><th>Séance</th><th class="num">% de VMA</th><th class="num">Allure</th><th class="num">Temps sur 200 m</th></tr></thead><tbody>${z.map(q => `<tr><td>${q[0]}</td><td class="num">${q[1]} à ${q[2]} %</td><td class="num strong">${F.pace(pc(q[2])).replace(' /km', '')} à ${F.pace(pc(q[1]))}</td><td class="num">${q[1] >= 90 ? Math.round(pc(q[2]) / 5) + ' à ' + Math.round(pc(q[1]) / 5) + ' s' : '—'}</td></tr>`).join('')}</tbody></table></div>`);
   }
   return sec;
 }
@@ -6711,11 +6936,11 @@ function routesSection(runs) {
 
 /* ---------- mesures calculées une fois par séance ---------- */
 async function ensureMetrics(onStep) {
-  const L = state.acts.filter(a => a.type === 'run' && a.has && (!a.m || a.m.v !== 3));
+  const L = state.acts.filter(a => a.type === 'run' && a.has && (!a.m || a.m.v !== 4));
   let moved = false;
   for (let i = 0; i < L.length; i++) {
     const rec = await TR.get(L[i].uid), S = rec && C.buildSeries(rec, L[i]);
-    L[i].m = S ? C.metrics(S, L[i]) : { v: 3, b: {}, dr: null };
+    L[i].m = S ? C.metrics(S, L[i]) : { v: 4, b: {}, dr: null };
     if (S && redetect(L[i], S)) moved = true;
     if (i % 12 === 11) { if (onStep) onStep(i, L.length); await new Promise(r => setTimeout(r)); }
   }
@@ -6864,7 +7089,7 @@ function renderGoal(root) {
   if (long6) li.push(`<b>Sortie longue :</b> ${F.km(long6.dist, 1)} km. ${long6.dist >= low * 1000 ? `Vous avez atteint le repère habituel de ${low} à ${peak} km.` : `Le repère habituel avant la course est de ${low} à ${peak} km : il reste ${dec(low - long6.dist / 1000, 1)} km à gagner.`}`);
   if (gp) { const ok = past.filter(a => a.date > ref - 8 * WEEK).reduce((m, a) => { if (a.m && a.m.b) [1000, 5000, 10000, 21098].forEach(X => { const e = a.m.b[X]; if (e && e[0] / (X / 1000) <= gp && X > m) m = X; }); if (a.moving && a.moving / (a.dist / 1000) <= gp) m = Math.max(m, a.dist); return m; }, 0); li.push(`<b>Allure visée (${F.pace(gp)}) :</b> ${ok ? `tenue sur ${F.km(ok, ok % 1000 ? 1 : 0)} km au cours des 8 dernières semaines.` : 'pas encore tenue sur une sortie ou un kilomètre mesuré, dans les 8 dernières semaines.'}`); }
   const vt = vmaAt(now), pc = (t) => Math.round(G.dist * 360 / t / vt.v);
-  if (vt && (gp || est)) li.push(`<b>Part de la VMA (${dec(vt.v, 2)} km/h) :</b> ${gp ? `votre temps visé demande de tenir <b>${pc(G.time)} %</b>` : `l’estimation correspond à <b>${pc(est.hi)} à ${pc(est.lo)} %</b>`}${semi ? ', pour un repère courant de 75 à 82 % sur semi' : ''}.`);
+  if (vt && (gp || est)) li.push(`<b>Part de la VMA (${dec(vt.v, vt.auto ? 1 : 2)} km/h${vt.auto ? ', estimée' : ''}) :</b> ${gp ? `votre temps visé demande de tenir <b>${pc(G.time)} %</b>` : `l’estimation correspond à <b>${pc(est.hi)} à ${pc(est.lo)} %</b>`}${semi ? ', pour un repère courant de 75 à 82 % sur semi' : ''}.`);
   const dr = past.filter(a => a.m && a.m.dr && a.kind !== 'interval' && a.kind !== 'race' && a.date > ref - 8 * WEEK).slice(-3);
   if (dr.length) { const m = dr.reduce((s, a) => s + a.m.dr.p, 0) / dr.length; li.push(`<b>Dérive cardiaque :</b> ${dec(m, 1)} % en moyenne sur vos ${dr.length} dernier${dr.length > 1 ? 's' : ''} footing${dr.length > 1 ? 's' : ''} de 40 min ou plus. ${m < 5 ? 'Votre endurance tient bien.' : 'Au-dessus du repère de 5 % : du footing lent régulier la fait baisser.'}`); }
   const act = Array.from({ length: 6 }, (_, i) => past.filter(a => a.date >= wk(i + 1) && a.date < wk(i)).length);
@@ -7062,12 +7287,14 @@ function renderHelp(root) {
     <p><b>Fusionner :</b> deux séances du même type qui se chevauchent dans le temps sont réunies toutes seules ; la plus longue distance est gardée, avec sa durée. Pour les autres, cliquez sur « Même jour : fusionner ? » ou sur ⧉ au bout de la ligne, et choisissez les mesures à garder ou à additionner.</p>
     <p><b>Dénivelé :</b> certaines montres ne l'enregistrent pas. Le bouton « Calculer le dénivelé » (Importer, Carte ou page d'une séance) interroge le relief de l'IGN le long de vos trajets, en France uniquement. Les montées de moins de 3 m sont ignorées, donc le total peut différer de celui de Strava.</p>
     <p><b>Carte :</b> tous vos circuits sur une seule carte, en bleu ceux déjà faits, en orange pointillé ceux à faire. Filtrez par longueur, cliquez sur un tracé pour l'ouvrir ; s'il y en a plusieurs au même endroit, cliquez encore pour passer au suivant. « Ajouter un parcours à faire » range un GPX sans créer de séance : il ne compte pas dans vos kilomètres.</p>
+    <p><b>Changer le départ ou l'arrivée :</b> menu ⋮ d'un circuit. Touchez la carte : sur le circuit, la page le fait simplement commencer là (sans Internet) ; à côté, jusqu'à 5 km, l'IGN trace la liaison, si possible par deux chemins différents à l'aller et au retour. Une arrivée différente donne un aller simple. Dans « Créer un trajet », le départ et l'arrivée peuvent aussi être l'un des départs de vos autres sorties, un parking par exemple.</p>
+    <p><b>Combiner deux circuits :</b> la page supprime les passages en trop. Un même chemin, ou deux chemins à moins de 20 m environ, n'est jamais pris plus de deux fois.</p>
     <p><b>Créer un trajet :</b> dans l'onglet Carte, choisissez « Créer un trajet », puis indiquez une distance et un départ. « Passer par un endroit » vous laisse poser jusqu'à trois repères sur la carte ; le départ peut aussi se poser au doigt. Avec un relief « plutôt plat » ou « plutôt vallonné », la page compare jusqu'à six boucles et garde les trois qui s'en approchent le plus : dans une région vallonnée, la plus plate peut rester vallonnée. « Éviter les grands axes » écarte, hors agglomération, les grandes départementales et au-dessus, d'après le classement de l'IGN : la page préfère les petites routes et les chemins, remplace les passages gênants par un détour quand il existe, et indique ce qui reste, en rouge sur la carte. En ville, toutes les rues sont permises. Un grand axe a une piste cyclable ou un large bas-côté ? Autorisez-le : « Colorier sur la carte » affiche les grands axes en rouge ; touchez un tronçon, ou passez le pinceau dessus, et il devient vert. La gomme ou un second toucher le retire. Sur téléphone, un doigt colorie et deux doigts déplacent la carte. La page peut aussi autoriser d'elle-même les axes où vous avez couru trois fois ou plus (en pointillé vert) ; décochez la case si vous préférez tout choisir. Sur un trajet trouvé, « Les autoriser » accepte d'un coup ses passages en rouge. La recherche est un peu plus longue. Vos propres circuits, eux, ne sont pas vérifiés. La page demande à l'IGN des boucles à pied de cette longueur dans plusieurs directions, et écarte les impasses. Avant cela, elle propose sans Internet vos circuits proches de cette longueur, ou des combinaisons de vos circuits, même si la distance ne tombe pas juste. Les trajets trouvés sont enregistrés dans l'onglet « Générés », et dans la sauvegarde : si vous redemandez la même longueur au même départ, la page vous les montre sans interroger l'IGN. « Ranger dans À faire » garde ceux qui vous plaisent. La corbeille supprime un parcours, avec quelques secondes pour annuler ; en bas de liste, un bouton supprime tous ceux qui sont affichés. Vos séances ne sont jamais touchées ; le GPX se charge dans une montre ou une application de navigation. En France uniquement.</p>
     <p><b>Retrouver les séances d'un circuit :</b> dans la Carte, choisissez un circuit, puis les trois petits points et « Voir les séances ». L'onglet Séances n'affiche plus que celles-là ; « Voir toutes les séances » enlève ce filtre.</p>
     <p><b>Rallonger ou raccourcir un circuit :</b> choisissez un circuit dans la liste de la Carte, puis les trois petits points. La page cherche d'abord, sans Internet, si un autre de vos circuits le croise et peut servir de détour ; touchez une proposition pour la voir sur la carte, puis « Garder ». Sinon, l'IGN peut trouver un nouveau détour ou un raccourci. Le circuit d'origine n'est pas modifié ; il reste affiché en gris bleu sous la variante, pour comparer.</p>
     <p><b>Profil d'un parcours :</b> touchez un parcours dans la liste de la Carte pour voir ses montées. Faites glisser le doigt sur la courbe : le point correspondant s'affiche sur la carte.</p>
     <p><b>Ajouter un tracé :</b> déposez un fichier GPX, TCX ou FIT dans Importer. La page lit la date et le type d'activité, retrouve la séance et y range le tracé. Si la séance en a déjà un autre, elle vous demande avant de le remplacer. Vous pouvez aussi ouvrir la séance et cliquer sur « Ajouter un tracé à cette séance ».</p>
-    <p><b>VO2max et VMA :</b> celle de la montre est lue dans l'export Mi Fitness. La page la recalcule de deux façons : d'après la FC et l'allure corrigée du relief de chaque sortie régulière d'au moins 20 minutes (la part de réserve cardiaque utilisée équivaut à peu près à la part de VMA ; la FC de repos se règle dans la rubrique Effort), et d'après vos passages les plus rapides (courbe de Daniels), qui donnent un minimum. La chaleur, la fatigue et des FC maximale ou de repos mal réglées faussent le premier calcul. Ajoutez vos tests VMA dans l'onglet Analyses : ils servent aussi à afficher la part de VMA de chaque répétition.</p>
+    <p><b>VO2max et VMA :</b> celle de la montre est lue dans l'export Mi Fitness. La page la recalcule de deux façons : d'après le plus long passage à allure régulière de chaque sortie, sa FC et son allure corrigée du relief (la part de réserve cardiaque utilisée équivaut à peu près à la part de VMA ; la FC de repos se règle dans la rubrique Effort), et d'après vos passages les plus rapides (courbe de Daniels), qui donnent un minimum. La chaleur, la fatigue et des FC maximale ou de repos mal réglées faussent le premier calcul. La VMA estimée sert aux allures conseillées et à la part de VMA de chaque répétition. Si vous saisissez un test VMA (facultatif), il la remplace pendant 4 mois.</p>
     <p><b>Segments :</b> dans une séance, mesurez une portion et cliquez sur <b>Segment</b>. Tous vos passages au même endroit et dans le même sens sont retrouvés et classés, dans l'onglet Analyses.</p>
     <h3>Comparer</h3>
     <p><b>Dans une séance :</b> faites une sélection, cliquez sur <b>Garder</b>, puis recommencez (six au maximum). Le tableau et les courbes superposées apparaissent sous les graphiques. Les étapes d'un fractionné ont aussi un bouton <b>Garder</b>.</p>
@@ -7281,7 +7508,7 @@ window.addEventListener('resize', () => {
   _rzT = setTimeout(() => { if ((state.view === 'dashboard' || state.view === 'analysis' || state.view === 'goal' || state.detail || state.compare) && (window.innerWidth !== _lastW || (state.detail && window.innerWidth >= 1000 && Math.abs(window.innerHeight - _lastH) > 40))) { _lastW = window.innerWidth; _lastH = window.innerHeight; render(); } }, 200);
 });
 
-window.SFUi = { TR, sidesOf, relate, openActSides, state, render, init, save, nextRuns, nf, nv, ownVariants, ownIdeas, navEntries, roadOk, handOk, oftenOk, liveRd, bigSegs, loadBig, homeOf, stretch, repeatShare, footRoute, roadLine, roadRisk, calm, rdOf, distTo, profileOf, peakFor, estimate, curvePlan, polyDecode, trimSpurs, lineLen, vmaFromHr, vmaFromPerf, vmaCheck };
+window.SFUi = { TR, sidesOf, relate, openActSides, state, render, init, save, nextRuns, nf, nv, ownVariants, ownIdeas, netOf, passMax, untangle, seenFrom, startsOf, startOf, endOf, oneWays, keepOwn, navEntries, roadOk, handOk, oftenOk, liveRd, bigSegs, loadBig, homeOf, stretch, repeatShare, footRoute, roadLine, roadRisk, calm, rdOf, distTo, profileOf, peakFor, estimate, curvePlan, polyDecode, trimSpurs, lineLen, vmaFromHr, vmaFromPerf, vmaCheck };
 })();
 
 </script>
